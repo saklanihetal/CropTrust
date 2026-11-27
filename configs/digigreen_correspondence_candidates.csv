@@ -1,0 +1,12 @@
+digigreen_crop,digigreen_diagnosis,plantvillage_label,n_images,status,allowed_use_if_approved
+potato,Healthy,Potato___healthy,27,PROPOSED (needs approval),cross-dataset external evaluation only
+tomato,Healthy,Tomato___healthy,11,PROPOSED (needs approval),cross-dataset external evaluation only
+potato,Early Blight,Potato___Early_blight,11,PROPOSED (needs approval),cross-dataset external evaluation only
+maize,Healthy,Corn_(maize)___healthy,10,PROPOSED (needs approval),cross-dataset external evaluation only
+potato,Late Blight,Potato___Late_blight,8,PROPOSED (needs approval),cross-dataset external evaluation only
+tomato,Late Blight,Tomato___Late_blight,2,PROPOSED (needs approval),cross-dataset external evaluation only
+tomato,Early Blight,Tomato___Early_blight,2,PROPOSED (needs approval),cross-dataset external evaluation only
+bell pepper,Healthy,"Pepper,_bell___healthy",1,PROPOSED (needs approval),cross-dataset external evaluation only
+soybean,Healthy,Soybean___healthy,1,PROPOSED (needs approval),cross-dataset external evaluation only
+squash,Powdery Mildew,Squash___Powdery_mildew,1,PROPOSED (needs approval),cross-dataset external evaluation only
+strawberry,Healthy,Strawberry___healthy,1,PROPOSED (needs approval),cross-dataset external evaluation only

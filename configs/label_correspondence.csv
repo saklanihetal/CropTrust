@@ -1,0 +1,5 @@
+source_dataset,source_label,target_dataset,target_label,relation,status,allowed_use,evidence
+plant_pathology_2020,scab,plantvillage,Apple___Apple_scab,same crop + same disease,APPROVED 2026-11-25,cross-dataset external evaluation only (never training; datasets never merged),"Thapa et al. 2020: pilot set of apple scab, cedar apple rust and healthy leaves"
+plant_pathology_2020,rust,plantvillage,Apple___Cedar_apple_rust,same crop + same disease,APPROVED 2026-11-25,cross-dataset external evaluation only (never training; datasets never merged),"Thapa et al. 2020: the rust class is cedar apple rust"
+plant_pathology_2020,healthy,plantvillage,Apple___healthy,same crop + same condition,NOT APPROVED (not in the 2026-11-25 decision; awaiting a decision),none until approved,"Both are healthy apple leaves"
+plant_pathology_2020,multiple_diseases,plantvillage,,no counterpart,N/A,treated as outside the PlantVillage label space (OOD/ambiguous probe),"PlantVillage has no multi-disease class"

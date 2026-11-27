@@ -1,0 +1,40 @@
+﻿# Downloaded datasets and archives
+data/
+*.zip
+
+# Python environments
+.venv/
+venv/
+env/
+
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+.kaggle/
+kaggle.json
+access_token
+credentials.json
+*.pem
+*.key
+
+# Python cache and test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Large generated audit outputs (reproducible; do not commit)
+reports/audit/audited_manifest.csv
+reports/audit/unified_manifest.csv
+reports/audit/near_duplicate_pairs.csv
+reports/audit/cache/
+reports/audit/download_attempt_log.txt
+*.egg-info/
