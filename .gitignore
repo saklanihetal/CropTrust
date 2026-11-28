@@ -38,3 +38,6 @@ reports/audit/near_duplicate_pairs.csv
 reports/audit/cache/
 reports/audit/download_attempt_log.txt
 *.egg-info/
+
+# Model checkpoints (store outside GitHub)
+artifacts/**/*.pt
