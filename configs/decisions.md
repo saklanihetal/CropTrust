@@ -35,3 +35,14 @@ Additional requirements recorded the same day:
   The exact category list is read from the annotation files and written into the audit report. A random sample of the remaining images is then inspected by eye.
 - **Digital Green.** Label-compatible pairs with PlantVillage are only *proposed* automatically, by exact crop plus disease-name agreement (`configs/digigreen_correspondence_candidates.csv`). They need your approval before use, just like the apple mapping.
 - **Cassava.** Cassava is not a PlantVillage crop, so no Cassava label is compatible. Cassava is used for unfamiliar-crop OOD and dataset-shift evaluation only.
+
+## 2026-11-28: Phase 2 near-OOD class hold-out approved (student)
+
+The following four PlantVillage disease classes are held out from supervised training and reserved for near-OOD evaluation:
+
+- `Apple___Black_rot` (621 audited images)
+- `Corn_(maize)___Common_rust_` (1,192 audited images)
+- `Grape___Esca_(Black_Measles)` (1,383 audited images)
+- `Tomato___Target_Spot` (1,404 audited images)
+
+The remaining 34 PlantVillage classes form the in-distribution pool (49,705 audited images, 17,000 unique `split_group`s, verified against `reports/audit/audited_manifest.csv`). All splits must respect `split_group` to prevent known duplicate or near-duplicate leakage. The held-out classes must not be used for model training or model selection.
