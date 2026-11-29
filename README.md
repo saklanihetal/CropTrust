@@ -7,8 +7,8 @@ Advanced Algorithms course project. Built in phases. Every phase is run and chec
 | 1 | Dataset discovery, download, verification, audit, unified manifest | **Code implemented; 20 tests passed in the last recorded test run. All five datasets downloaded and publisher/file-integrity checks passed locally. COCO visual review and some dataset licence details remain to be finalised.** |
 | 2 | Preprocessing, ConvNeXt-Tiny/ViT-Small baseline | **Done. Leakage-safe 70/10/10/10 split on the 34 in-distribution PlantVillage classes. Both trained on Kaggle (Tesla T4): ConvNeXt-Tiny best val_acc 0.9956 (epoch 6); ViT-Small test_accuracy 0.9944, macro_f1 0.9909.** |
 | 3 | Softmax confidence, energy, kNN and Mahalanobis OOD detection | **Done. Both checkpoints evaluated against near-OOD (held-out PlantVillage classes) and far-OOD (Plant Pathology 2020, Cassava, Digital Green, COCO). See `reports/phase3/`.** |
-| 4 | Temperature scaling, split conformal prediction | **Code implemented and tested (synthetic data, 24 tests). Not yet run on the real caches: run `notebooks/phase4_kaggle.ipynb`. Also includes the selective-classification baseline (risk-coverage, AURC) from PHASE4_HANDOFF 4.3.** |
-| 5 | Selective classification, threshold optimisation | not started (risk-coverage/AURC baseline already in Phase 4; Phase 5 = choosing operating thresholds) |
+| 4 | Temperature scaling, split conformal prediction | **Done. Run on Kaggle (Tesla T4) for both models via `notebooks/phase4_kaggle.ipynb`. See results below.** |
+| 5 | Selective classification, threshold optimisation | risk-coverage/AURC baseline done as part of Phase 4; choosing operating thresholds not started |
 | 6 | Comparative experiments | not started |
 | 7 | Streamlit app and dashboard | not started |
 | 8 | Documentation, tests, viva preparation | not started |
@@ -227,7 +227,26 @@ python -m croptrust.evaluate_calibration --arch convnext --features-dir reports/
 python -m croptrust.evaluate_calibration --compare reports/phase4/convnext reports/phase4/vit
 ```
 
-Outputs per model in `reports/phase4/<arch>/`: `phase4_report_<arch>.md`, `calibration_metrics.csv`, `conformal_metrics.csv`, `selective_metrics.csv`, `temperature.json`, `conformal_qhat.json`, `summary.json`, `fig_reliability.png`, `fig_risk_coverage.png`; plus `reports/phase4/comparison.md`.
+Outputs per model in `reports/phase4/<arch>/`: `phase4_report_<arch>.md`, `calibration_metrics.csv`, `conformal_metrics.csv`, `selective_metrics.csv`, `temperature.json`, `conformal_qhat.json`, `summary.json`, `fig_reliability.png`, `fig_risk_coverage.png`; plus `reports/phase4/comparison.md`. (Not yet downloaded from Kaggle into this repo; the measured results below come directly from that run's console output.)
+
+### Phase 4 results (measured, Kaggle Tesla T4)
+
+Both models: `T` fitted on `fit_val` (5,021 images), `q̂` fitted on `fit_calib` (4,897 images) — separate sets, so the conformal coverage guarantee is not broken by reusing data that already fit the temperature.
+
+| Metric | ConvNeXt-Tiny | ViT-Small |
+|---|---|---|
+| Temperature T | 1.1545 | 0.9788 |
+| Accuracy, `id_test` | 0.9976 | 0.9901 |
+| ECE, `id_test` (uncalibrated → T-scaled) | 0.0010 → 0.0011 | 0.0027 → 0.0028 |
+| **Accuracy, `external_plant_pathology`** | **0.4621** | **0.4728** |
+| ECE, `external_plant_pathology` (uncalibrated → T-scaled) | 0.1196 → 0.0632 | 0.1656 → 0.1735 |
+| LAC coverage (target 0.90), `id_test` | 0.9067 | 0.9089 |
+| **LAC coverage (target 0.90), `external_plant_pathology`** | **0.0000** | **0.0000** |
+| APS coverage (target 0.90), `external_plant_pathology` | 1.0000 (mean set size 32.6) | 1.0000 (mean set size 31.0) |
+| AURC (Mahalanobis), `id_test` | 0.0000 | 0.0009 |
+| AURC (Mahalanobis), `external_plant_pathology` | 0.3664 | 0.2744 |
+
+The central result: both models are accurate and well-calibrated in-distribution, but **accuracy collapses to under 50% under real domain shift** (Plant Pathology 2020 field photos vs. PlantVillage lab photos), and the **LAC conformal coverage guarantee completely fails under that shift** (0.0000 vs. the 0.90 target), exactly as split conformal theory predicts once the calibration and test data stop being exchangeable. APS stays trivially "covered" only by inflating prediction sets to near the full 34-class label space. This is the project's core trustworthiness finding: strong raw accuracy and good OOD separation (Phase 3) do not by themselves mean a confidence score or a coverage guarantee can be trusted off-distribution.
 
 ## Dataset citations
 
