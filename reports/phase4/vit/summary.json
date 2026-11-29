@@ -1,0 +1,169 @@
+{
+  "arch": "vit",
+  "temperature": 0.9787606110233386,
+  "protocol": "T fitted on fit_val (PlantVillage val split); q_hat fitted on fit_calib.",
+  "accuracy": {
+    "id_test": 0.9901249496170899,
+    "external_plant_pathology": 0.4728171334431631
+  },
+  "n": {
+    "fit_calib": 4897,
+    "id_test": 4962,
+    "external_plant_pathology": 1214,
+    "near_ood": 4600,
+    "far_ood_cassava": 21397,
+    "far_ood_digigreen": 677,
+    "far_ood_coco": 2469,
+    "fit_val": 5021
+  },
+  "calibration": {
+    "id_test/uncalibrated": {
+      "ece_15_width": 0.0027302991682448406,
+      "nll": 0.03366625573790623,
+      "brier": 0.015767056688738165,
+      "mean_confidence": 0.9893382989288849
+    },
+    "id_test/temperature_scaled": {
+      "ece_15_width": 0.002751325709477082,
+      "nll": 0.03352931640478299,
+      "brier": 0.01573414272817527,
+      "mean_confidence": 0.9898500575661806
+    },
+    "external_plant_pathology/uncalibrated": {
+      "ece_15_width": 0.16560113072712995,
+      "nll": 2.117951002532563,
+      "brier": 0.6891698363998146,
+      "mean_confidence": 0.638418264170293
+    },
+    "external_plant_pathology/temperature_scaled": {
+      "ece_15_width": 0.17346715099243618,
+      "nll": 2.1362743316281,
+      "brier": 0.6931591249250343,
+      "mean_confidence": 0.6462842844355994
+    }
+  },
+  "conformal": {
+    "lac@0.05/id_test": {
+      "coverage": 0.9538492543329302,
+      "mean_size": 0.9562676340185409,
+      "frac_singleton": 0.9562676340185409
+    },
+    "lac@0.05/external_plant_pathology": {
+      "coverage": 0.19110378912685339,
+      "mean_size": 0.2026359143327842,
+      "frac_singleton": 0.2026359143327842
+    },
+    "lac@0.05/near_ood": {
+      "coverage": NaN,
+      "mean_size": 0.3023913043478261,
+      "frac_singleton": 0.3023913043478261
+    },
+    "lac@0.1/id_test": {
+      "coverage": 0.9089076985086658,
+      "mean_size": 0.9099153567110037,
+      "frac_singleton": 0.9099153567110037
+    },
+    "lac@0.1/external_plant_pathology": {
+      "coverage": 0.07660626029654036,
+      "mean_size": 0.07660626029654036,
+      "frac_singleton": 0.07660626029654036
+    },
+    "lac@0.1/near_ood": {
+      "coverage": NaN,
+      "mean_size": 0.16717391304347826,
+      "frac_singleton": 0.16717391304347826
+    },
+    "aps@0.05/id_test": {
+      "coverage": 0.9590890769850866,
+      "mean_size": 12.957879887142282,
+      "frac_singleton": 0.044135429262394194
+    },
+    "aps@0.05/external_plant_pathology": {
+      "coverage": 1.0,
+      "mean_size": 31.352553542009886,
+      "frac_singleton": 0.0
+    },
+    "aps@0.05/near_ood": {
+      "coverage": NaN,
+      "mean_size": 29.877391304347825,
+      "frac_singleton": 0.0
+    },
+    "aps@0.1/id_test": {
+      "coverage": 0.9012494961708988,
+      "mean_size": 11.203143893591294,
+      "frac_singleton": 0.05461507456670697
+    },
+    "aps@0.1/external_plant_pathology": {
+      "coverage": 1.0,
+      "mean_size": 31.047775947281714,
+      "frac_singleton": 0.0
+    },
+    "aps@0.1/near_ood": {
+      "coverage": NaN,
+      "mean_size": 29.340217391304346,
+      "frac_singleton": 0.0002173913043478261
+    }
+  },
+  "selective": {
+    "id_test/softmax": {
+      "aurc": 0.00034715174358876665,
+      "eaurc": 0.0002972371390770019,
+      "acc@90%cov": 0.9993282579489476,
+      "cov@1%risk": 1.0
+    },
+    "id_test/softmax_T": {
+      "aurc": 0.0003453420165241515,
+      "eaurc": 0.0002954274120123868,
+      "acc@90%cov": 0.9993282579489476,
+      "cov@1%risk": 1.0
+    },
+    "id_test/energy": {
+      "aurc": 0.000615910798286662,
+      "eaurc": 0.0005659961937748973,
+      "acc@90%cov": 0.9982086878638603,
+      "cov@1%risk": 1.0
+    },
+    "id_test/knn_distance": {
+      "aurc": 0.0008605790279203058,
+      "eaurc": 0.0008106644234085411,
+      "acc@90%cov": 0.9968652037617555,
+      "cov@1%risk": 1.0
+    },
+    "id_test/mahalanobis": {
+      "aurc": 0.0009041248616441601,
+      "eaurc": 0.0008542102571323953,
+      "acc@90%cov": 0.9968652037617555,
+      "cov@1%risk": 1.0
+    },
+    "external_plant_pathology/softmax": {
+      "aurc": 0.2573360887805814,
+      "eaurc": 0.08409824323936319,
+      "acc@90%cov": 0.5196706312900274,
+      "cov@1%risk": 0.09390444810543658
+    },
+    "external_plant_pathology/softmax_T": {
+      "aurc": 0.2576566510445295,
+      "eaurc": 0.0844188055033113,
+      "acc@90%cov": 0.5196706312900274,
+      "cov@1%risk": 0.09308072487644152
+    },
+    "external_plant_pathology/energy": {
+      "aurc": 0.2472146772582613,
+      "eaurc": 0.07397683171704308,
+      "acc@90%cov": 0.515096065873742,
+      "cov@1%risk": 0.11532125205930807
+    },
+    "external_plant_pathology/knn_distance": {
+      "aurc": 0.2584746839715519,
+      "eaurc": 0.08523683843033367,
+      "acc@90%cov": 0.5215004574565416,
+      "cov@1%risk": 0.11449752883031301
+    },
+    "external_plant_pathology/mahalanobis": {
+      "aurc": 0.27440124851634023,
+      "eaurc": 0.10116340297512202,
+      "acc@90%cov": 0.5169258920402562,
+      "cov@1%risk": 0.08484349258649095
+    }
+  }
+}
