@@ -4,6 +4,7 @@
 |---|---|
 | fit_train | 34,825 |
 | far_ood_cassava | 21,397 |
+| fit_val | 5,021 |
 | id_test | 4,962 |
 | fit_calib | 4,897 |
 | near_ood | 4,600 |

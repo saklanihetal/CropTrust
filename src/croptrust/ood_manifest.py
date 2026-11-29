@@ -8,11 +8,23 @@ One row per image, assigned to exactly one `ood_group`:
   far_ood_cassava            Cassava (no compatible label; unfamiliar crop)
   far_ood_digigreen          Digital Green (no approved label pairs yet; unfamiliar-crop OOD)
   far_ood_coco               COCO 2017 val, only images that passed the plant filter
+  fit_train / fit_val / fit_calib
+                             PlantVillage train/val/calib rows (not evaluation rows): fit_train
+                             fits k-NN/Mahalanobis (Phase 3); fit_val fits temperature scaling
+                             and fit_calib fits split conformal (Phase 4), kept separate per
+                             EXPERIMENTAL_DESIGN.md section 3 so the conformal coverage
+                             guarantee isn't broken by reusing data that already fit T.
 
 Images whose correct status is undecided are excluded, not guessed at (configs/decisions.md,
 EXPERIMENTAL_DESIGN.md section 4): Plant Pathology `healthy`/`multiple_diseases`, and Digital
 Green images whose crop overlaps PlantVillage but whose disease label has no approved mapping
 (ambiguous: could be in-distribution, counting them as OOD would distort AUROC).
+
+`external_plant_pathology` rows carry a `translated_label` column (via the APPROVED rows of
+configs/label_correspondence.csv), since their raw label (`scab`/`rust`) is not a class the
+model's head was trained on -- `translated_label` is the PlantVillage class name
+(`Apple___Apple_scab`/`Apple___Cedar_apple_rust`) that row corresponds to, needed to measure
+accuracy/ECE/coverage on this group at all. It is None for every other row.
 
 Never re-derives dataset roles: reuses the columns already produced by the Phase 1 audit
 (reports/audit/audited_manifest.csv) and the approved correspondence files in configs/.
@@ -27,7 +39,12 @@ from croptrust.config import DATA_ROOT
 from croptrust.data.unified import norm_crop
 from croptrust.splits import HELD_OUT_CLASSES
 
-APPROVED_PLANT_PATHOLOGY_LABELS = ("scab", "rust")  # configs/label_correspondence.csv, APPROVED rows only
+# configs/label_correspondence.csv, APPROVED 2026-11-25 rows only (never the NOT APPROVED /
+# N/A rows): source label -> the PlantVillage class it translates to for external evaluation.
+APPROVED_PLANT_PATHOLOGY_LABELS = {
+    "scab": "Apple___Apple_scab",
+    "rust": "Apple___Cedar_apple_rust",
+}
 
 
 def _add_rel_path(df: pd.DataFrame, data_root: Path) -> pd.DataFrame:
@@ -62,6 +79,7 @@ def _plant_pathology_group(manifest: pd.DataFrame) -> pd.DataFrame:
     pp = pp[pp["label"].isin(APPROVED_PLANT_PATHOLOGY_LABELS) & (pp["decode_ok"] == True)]  # noqa: E712
     pp["ood_group"] = "external_plant_pathology"
     pp["ood_label"] = 0
+    pp["translated_label"] = pp["label"].map(APPROVED_PLANT_PATHOLOGY_LABELS)
     return pp
 
 
@@ -96,10 +114,13 @@ def _coco_group(manifest: pd.DataFrame) -> pd.DataFrame:
 
 
 def _fit_groups(split_csv: pd.DataFrame, variant: str = "color") -> list[pd.DataFrame]:
-    """PlantVillage train/calib rows, needed to FIT the k-NN and Mahalanobis detectors.
-    Not an OOD evaluation set, but carried in the same table for a single extraction pass."""
+    """PlantVillage train/val/calib rows, needed to FIT Phase 3 detectors (k-NN, Mahalanobis,
+    on fit_train) and Phase 4 calibration (temperature scaling on fit_val, split conformal on
+    fit_calib -- kept separate so fitting T doesn't contaminate the conformal coverage
+    guarantee; see EXPERIMENTAL_DESIGN.md section 3). Not an OOD evaluation set, but carried in
+    the same table for a single extraction pass."""
     out = []
-    for split_name, group_name in (("train", "fit_train"), ("calib", "fit_calib")):
+    for split_name, group_name in (("train", "fit_train"), ("val", "fit_val"), ("calib", "fit_calib")):
         rows = split_csv[split_csv["split"] == split_name].copy()
         rows["dataset"] = "plantvillage"
         rows["path"] = None
@@ -111,7 +132,7 @@ def _fit_groups(split_csv: pd.DataFrame, variant: str = "color") -> list[pd.Data
     return out
 
 
-KEEP_COLUMNS = ["dataset", "image_id", "rel_path", "label", "crop", "ood_group", "ood_label"]
+KEEP_COLUMNS = ["dataset", "image_id", "rel_path", "label", "translated_label", "crop", "ood_group", "ood_label"]
 
 
 def build_ood_manifest(audited_manifest_path: Path | str, split_csv_path: Path | str,
