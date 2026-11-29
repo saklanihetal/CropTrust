@@ -7,8 +7,8 @@ Advanced Algorithms course project. Built in phases. Every phase is run and chec
 | 1 | Dataset discovery, download, verification, audit, unified manifest | **Code implemented; 20 tests passed in the last recorded test run. All five datasets downloaded and publisher/file-integrity checks passed locally. COCO visual review and some dataset licence details remain to be finalised.** |
 | 2 | Preprocessing, ConvNeXt-Tiny/ViT-Small baseline | **Done. Leakage-safe 70/10/10/10 split on the 34 in-distribution PlantVillage classes. Both trained on Kaggle (Tesla T4): ConvNeXt-Tiny best val_acc 0.9956 (epoch 6); ViT-Small test_accuracy 0.9944, macro_f1 0.9909.** |
 | 3 | Softmax confidence, energy, kNN and Mahalanobis OOD detection | **Done. Both checkpoints evaluated against near-OOD (held-out PlantVillage classes) and far-OOD (Plant Pathology 2020, Cassava, Digital Green, COCO). See `reports/phase3/`.** |
-| 4 | Temperature scaling, split conformal prediction | not started |
-| 5 | Selective classification, threshold optimisation | not started |
+| 4 | Temperature scaling, split conformal prediction | **Code implemented and tested (synthetic data, 24 tests). Not yet run on the real caches: run `notebooks/phase4_kaggle.ipynb`. Also includes the selective-classification baseline (risk-coverage, AURC) from PHASE4_HANDOFF 4.3.** |
+| 5 | Selective classification, threshold optimisation | not started (risk-coverage/AURC baseline already in Phase 4; Phase 5 = choosing operating thresholds) |
 | 6 | Comparative experiments | not started |
 | 7 | Streamlit app and dashboard | not started |
 | 8 | Documentation, tests, viva preparation | not started |
@@ -193,6 +193,41 @@ Images with an undecided in/out-of-distribution status (Plant Pathology `healthy
 Results (`reports/phase3/ood_eval_convnext_report.md`, `reports/phase3/ood_eval_vit_report.md`): both models separate far-OOD almost perfectly (AUROC 0.98-1.0). The informative comparison is `near_ood`, the genuinely hard case: ViT-Small's best method (Mahalanobis) reaches AUROC 0.966 (FPR@95%TPR 18.1%) versus ConvNeXt-Tiny's best (energy) at AUROC 0.938 (FPR@95%TPR 29.6%). Feature-based methods (k-NN, Mahalanobis) consistently beat logit-based methods (softmax confidence, energy) on the harder OOD groups.
 
 Checkpoints (`best.pt` for each model) are not committed to git (100-260MB each); they live as private Kaggle Datasets (`croptrust-convnext-checkpoint`, `croptrust-vit-checkpoint1`) alongside the raw OOD evaluation datasets (cassava, plant_pathology_2020, digigreen, coco_val2017), all uploaded manually since GitHub never holds raw data for this project.
+
+## Phase 4: calibration, conformal prediction, selective classification
+
+```
+src/croptrust/val_manifest.py         PlantVillage val split in ood_manifest format (ood_group = fit_val)
+src/croptrust/calibration.py          temperature scaling (exact NLL minimum), ECE / NLL / Brier, reliability
+src/croptrust/conformal.py            split conformal: LAC, APS (inclusive, as in the handoff), randomised APS
+src/croptrust/selective.py            risk-coverage curve, AURC, E-AURC, accuracy at fixed coverage
+src/croptrust/evaluate_calibration.py runs all three per model from the Phase 3 cache; --compare for the side-by-side table
+src/croptrust/kaggle_setup.py         finds attached Kaggle inputs and builds the data_root symlink layout
+notebooks/phase4_kaggle.ipynb         the whole Phase 4 run on Kaggle
+```
+
+Data roles (nothing is fitted on evaluation rows):
+
+| Fitted / evaluated | Rows |
+|---|---|
+| temperature T | `fit_val`: PlantVillage **val** split (5,021), extracted once with `val_manifest.csv` |
+| conformal q̂ | `fit_calib` (4,897) |
+| k-NN / Mahalanobis scores for 4.3 | `fit_train` (as Phase 3) |
+| coverage guarantee holds | `id_test` |
+| coverage measured under domain shift | `external_plant_pathology`, labels translated via the APPROVED pairs |
+| set sizes only | `near_ood`, `far_ood_*` |
+
+Fitting T and q̂ on the same `fit_calib` rows would break the exchangeability that conformal coverage relies on, so T uses the val split (design section 3). Fallback without a GPU: `--temperature-on calib_half` splits `fit_calib` by `split_group` instead; the report states which protocol ran.
+
+Run on Kaggle: open `notebooks/phase4_kaggle.ipynb`, attach the two checkpoints, PlantVillage and the Phase 3 feature caches, GPU on, Run All. Locally, with the caches downloaded:
+
+```powershell
+python -m croptrust.evaluate_calibration --arch convnext --features-dir reports/phase3/features/convnext `
+    --val-features-dir reports/phase4/features_val/convnext --out-dir reports/phase4/convnext
+python -m croptrust.evaluate_calibration --compare reports/phase4/convnext reports/phase4/vit
+```
+
+Outputs per model in `reports/phase4/<arch>/`: `phase4_report_<arch>.md`, `calibration_metrics.csv`, `conformal_metrics.csv`, `selective_metrics.csv`, `temperature.json`, `conformal_qhat.json`, `summary.json`, `fig_reliability.png`, `fig_risk_coverage.png`; plus `reports/phase4/comparison.md`.
 
 ## Dataset citations
 

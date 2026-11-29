@@ -50,3 +50,9 @@ The remaining 34 PlantVillage classes form the in-distribution pool (49,705 audi
 ## 2026-11-29: model comparison re-approved (student)
 
 The earlier decision that ConvNeXt-Tiny is the only model is revised: **both ConvNeXt-Tiny and ViT-Small are approved as a two-model comparison** for Phase 2/3/4. A ViT-Small training and evaluation pipeline (`src/croptrust/vit.py`, `train_vit.py`, `evaluate_vit.py`) was already merged into `main` (PR #1, branch `feature/vit-small`) using the same 34-class in-distribution split as ConvNeXt-Tiny. Phase 3 (OOD detection) and Phase 4 (calibration/conformal) run against both checkpoints, reported side by side per method and per OOD set. No other architectures are added without a further dated decision here.
+
+## 2026-11-29: Phase 4 protocol (PROPOSED, please confirm)
+
+- **Temperature is fitted on the PlantVillage validation split (`fit_val`), conformal thresholds on `fit_calib`.** PHASE4_HANDOFF.md proposed fitting both on `fit_calib`; that reuses the same images for two fitted quantities and breaks the exchangeability split-conformal coverage relies on, and it contradicts EXPERIMENTAL_DESIGN.md section 3. The val split is added via `reports/phase4/val_manifest.csv` (one extra ~1-2 min GPU pass per model). Fallback (`--temperature-on calib_half`): split `fit_calib` by `split_group`.
+- Conformal: LAC and APS (cumulative mass including the true class, as in the handoff; conservative) are the headline methods; randomised APS reported alongside. α ∈ {0.01, 0.05, 0.10, 0.20}. Coverage is claimed only on `id_test`; on `external_plant_pathology` it is measured under shift; OOD groups get set sizes only.
+- Selective classification (handoff 4.3) uses softmax, temperature-scaled softmax, energy, k-NN (k = 10, as Phase 3) and Mahalanobis; reported as risk-coverage, AURC, E-AURC. Choosing operating thresholds stays in Phase 5.
