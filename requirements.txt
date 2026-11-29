@@ -9,5 +9,10 @@ kaggle>=1.6         # Kaggle competition downloads (needs your own kaggle.json)
 huggingface_hub>=0.23
 pytest>=8
 
-# Phase 2+ (training, OOD, calibration, app) - added and pinned when those phases are built
-# torch, torchvision, timm, scikit-learn, streamlit
+# Phase 2-4 (training, feature extraction). Phases 3-4 analysis itself needs only numpy/pandas/matplotlib.
+torch>=2.1
+torchvision>=0.16
+timm>=1.0
+
+# Phase 7 (app) - added when built
+# streamlit
