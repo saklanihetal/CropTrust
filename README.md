@@ -5,8 +5,8 @@ Advanced Algorithms course project. Built in phases. Every phase is run and chec
 | Phase | Content | Status |
 |---|---|---|
 | 1 | Dataset discovery, download, verification, audit, unified manifest | **Code implemented; 20 tests passed in the last recorded test run. All five datasets downloaded and publisher/file-integrity checks passed locally. COCO visual review and some dataset licence details remain to be finalised.** |
-| 2 | Preprocessing, ConvNeXt/ViT baseline | not started |
-| 3 | Energy, kNN and Mahalanobis OOD detection | not started |
+| 2 | Preprocessing, ConvNeXt-Tiny/ViT-Small baseline | **Done. Leakage-safe 70/10/10/10 split on the 34 in-distribution PlantVillage classes. Both trained on Kaggle (Tesla T4): ConvNeXt-Tiny best val_acc 0.9956 (epoch 6); ViT-Small test_accuracy 0.9944, macro_f1 0.9909.** |
+| 3 | Softmax confidence, energy, kNN and Mahalanobis OOD detection | **Done. Both checkpoints evaluated against near-OOD (held-out PlantVillage classes) and far-OOD (Plant Pathology 2020, Cassava, Digital Green, COCO). See `reports/phase3/`.** |
 | 4 | Temperature scaling, split conformal prediction | not started |
 | 5 | Selective classification, threshold optimisation | not started |
 | 6 | Comparative experiments | not started |
@@ -146,6 +146,53 @@ Category names are matched against the files themselves. Without the stuff file,
 **8. Metadata check.** The label file's actual columns are searched for farm, farmer, orchard, field, village, district, GPS, location, state and country. The report states whether a farm ID exists. **Leave-one-farm-out evaluation is only implemented if a real farm ID column is found.**
 
 References: Zauner, C. (2010) *Implementation and Benchmarking of Perceptual Image Hash Functions*, MSc thesis, Upper Austria Univ. of Applied Sciences. Tarjan, R. E. (1975) Efficiency of a good but not linear set union algorithm, *J. ACM* 22(2). Kaufman et al. (2012) Leakage in data mining, *ACM TKDD* 6(4).
+
+## Phase 2: ConvNeXt-Tiny / ViT-Small baselines
+
+Both models are approved for a two-model comparison (`configs/decisions.md`, 2026-11-29). Training ran on Kaggle (Tesla T4 GPU), not locally, since this machine has no CUDA GPU.
+
+```
+src/croptrust/splits.py            leakage-safe 70/10/10/10 split, respects split_group, excludes the 4 held-out classes
+src/croptrust/model.py             ConvNeXt-Tiny (timm), with pretrained-weight verification against random init
+src/croptrust/vit.py               ViT-Small (timm)
+src/croptrust/dataset.py           PlantVillage Dataset/DataLoader, whitespace-robust filename resolution
+src/croptrust/training_config.py   shared TrainingConfig (img size, batch size, LR schedule, seed, ...)
+src/croptrust/checkpoint.py        full resumable checkpoint (model/optimizer/scheduler/scaler/RNG state)
+src/croptrust/train.py             ConvNeXt-Tiny training loop
+src/croptrust/train_vit.py         ViT-Small training loop
+scripts/verify_pretrained_init.py  CLI: confirms pretrained weights actually loaded (not random init)
+```
+
+Held-out near-OOD classes (never trained on): `Apple___Black_rot`, `Corn_(maize)___Common_rust_`, `Grape___Esca_(Black_Measles)`, `Tomato___Target_Spot`.
+
+Results: `reports/phase2/training_log.json`, `reports/phase2/training_summary.md`, `reports/phase2/init_verification_report.md`.
+
+## Phase 3: OOD detection
+
+```
+src/croptrust/ood_manifest.py      builds reports/phase3/ood_manifest.csv: one row per image, one ood_group
+src/croptrust/extract_features.py runs a checkpoint once over the manifest, caches logits.npy/features.npy/rows.csv
+src/croptrust/ood_scores.py        softmax confidence, energy, k-NN distance, Mahalanobis distance
+src/croptrust/evaluate_ood.py      AUROC + FPR@95%TPR per method, per OOD group, per model
+```
+
+`ood_group` values:
+
+| Group | Meaning |
+|---|---|
+| `id_test` | PlantVillage test split, 34 in-distribution classes |
+| `near_ood` | PlantVillage held-out disease classes (hardest case: same dataset, unseen classes) |
+| `external_plant_pathology` | Plant Pathology 2020, approved labels only (`scab`, `rust`) |
+| `far_ood_cassava` | Cassava (unfamiliar crop) |
+| `far_ood_digigreen` | Digital Green, unfamiliar-crop images only |
+| `far_ood_coco` | COCO 2017 val, non-plant images only |
+| `fit_train` / `fit_calib` | PlantVillage train/calib rows, used to fit k-NN/Mahalanobis (not evaluation rows) |
+
+Images with an undecided in/out-of-distribution status (Plant Pathology `healthy`/`multiple_diseases`, Digital Green crops that overlap PlantVillage with no approved label mapping) are excluded, not guessed at.
+
+Results (`reports/phase3/ood_eval_convnext_report.md`, `reports/phase3/ood_eval_vit_report.md`): both models separate far-OOD almost perfectly (AUROC 0.98-1.0). The informative comparison is `near_ood`, the genuinely hard case: ViT-Small's best method (Mahalanobis) reaches AUROC 0.966 (FPR@95%TPR 18.1%) versus ConvNeXt-Tiny's best (energy) at AUROC 0.938 (FPR@95%TPR 29.6%). Feature-based methods (k-NN, Mahalanobis) consistently beat logit-based methods (softmax confidence, energy) on the harder OOD groups.
+
+Checkpoints (`best.pt` for each model) are not committed to git (100-260MB each); they live as private Kaggle Datasets (`croptrust-convnext-checkpoint`, `croptrust-vit-checkpoint1`) alongside the raw OOD evaluation datasets (cassava, plant_pathology_2020, digigreen, coco_val2017), all uploaded manually since GitHub never holds raw data for this project.
 
 ## Dataset citations
 

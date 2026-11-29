@@ -46,3 +46,7 @@ The following four PlantVillage disease classes are held out from supervised tra
 - `Tomato___Target_Spot` (1,404 audited images)
 
 The remaining 34 PlantVillage classes form the in-distribution pool (49,705 audited images, 17,000 unique `split_group`s, verified against `reports/audit/audited_manifest.csv`). All splits must respect `split_group` to prevent known duplicate or near-duplicate leakage. The held-out classes must not be used for model training or model selection.
+
+## 2026-11-29: model comparison re-approved (student)
+
+The earlier decision that ConvNeXt-Tiny is the only model is revised: **both ConvNeXt-Tiny and ViT-Small are approved as a two-model comparison** for Phase 2/3/4. A ViT-Small training and evaluation pipeline (`src/croptrust/vit.py`, `train_vit.py`, `evaluate_vit.py`) was already merged into `main` (PR #1, branch `feature/vit-small`) using the same 34-class in-distribution split as ConvNeXt-Tiny. Phase 3 (OOD detection) and Phase 4 (calibration/conformal) run against both checkpoints, reported side by side per method and per OOD set. No other architectures are added without a further dated decision here.
