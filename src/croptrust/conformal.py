@@ -62,9 +62,13 @@ def aps_sets(probs, qhat: float, randomised: bool = True, seed: int = 1) -> np.n
     return _aps_all(probs, _u(len(probs), randomised, seed)) <= qhat
 
 
+# "aps" follows PHASE4_HANDOFF.md 4.2: cumulative mass up to AND including the true class
+# (u = 1, deterministic, conservative: coverage >= target, sometimes above it).
+# "aps_rand" is the randomised version of Romano et al. (2020), whose coverage is closer to exact.
 METHODS = {
     "lac": (lambda p, y: lac_scores(p, y), lambda p, q: lac_sets(p, q)),
-    "aps": (lambda p, y: aps_scores(p, y, True, 0), lambda p, q: aps_sets(p, q, True, 1)),
+    "aps": (lambda p, y: aps_scores(p, y, False), lambda p, q: aps_sets(p, q, False)),
+    "aps_rand": (lambda p, y: aps_scores(p, y, True, 0), lambda p, q: aps_sets(p, q, True, 1)),
 }
 
 

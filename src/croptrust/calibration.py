@@ -14,7 +14,13 @@ from __future__ import annotations
 
 import numpy as np
 
-from croptrust.ood import softmax
+
+def softmax(logits, temperature: float = 1.0) -> np.ndarray:
+    """Numerically stable softmax of logits / temperature (float64)."""
+    z = np.asarray(logits, dtype=np.float64) / temperature
+    z = z - z.max(axis=1, keepdims=True)
+    e = np.exp(z)
+    return e / e.sum(axis=1, keepdims=True)
 
 
 def nll(logits, labels, temperature: float = 1.0) -> float:

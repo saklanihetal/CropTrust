@@ -1,4 +1,4 @@
-# Downloaded datasets and archives (root folder only: a bare `data/` also ignored src/croptrust/data/)
+# Downloaded datasets and archives
 /data/
 *.zip
 
@@ -46,3 +46,7 @@ artifacts/**/*.pt
 artifacts/features/
 reports/phase3/eval_sets.csv
 reports/phase3/*/scores.npz
+
+# Cached model outputs (large; kept as private Kaggle Datasets)
+reports/phase3/features/
+reports/phase4/features_val/
