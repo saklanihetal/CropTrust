@@ -219,7 +219,7 @@ Data roles (nothing is fitted on evaluation rows):
 
 Fitting T and q̂ on the same `fit_calib` rows would break the exchangeability that conformal coverage relies on, so T uses the val split (design section 3). Fallback without a GPU: `--temperature-on calib_half` splits `fit_calib` by `split_group` instead; the report states which protocol ran.
 
-Run on Kaggle: open `notebooks/phase4_kaggle.ipynb`, attach the two checkpoints, PlantVillage and the Phase 3 feature caches, GPU on, Run All. Locally, with the caches downloaded:
+Run on Kaggle: open `notebooks/phase4_kaggle.ipynb`, attach the code (`git archive` of this branch uploaded as a Kaggle Dataset, or turn Internet on), the two checkpoints, PlantVillage and the Phase 3 feature caches, GPU on, Run All. Nothing is pip-installed. Locally, with the caches downloaded:
 
 ```powershell
 python -m croptrust.evaluate_calibration --arch convnext --features-dir reports/phase3/features/convnext `
