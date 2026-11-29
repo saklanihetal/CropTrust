@@ -5,9 +5,9 @@ Advanced Algorithms course project. Built in phases. Every phase is run and chec
 | Phase | Content | Status |
 |---|---|---|
 | 1 | Dataset discovery, download, verification, audit, unified manifest | **Code implemented; 20 tests passed in the last recorded test run. All five datasets downloaded and publisher/file-integrity checks passed locally. COCO visual review and some dataset licence details remain to be finalised.** |
-| 2 | Preprocessing, ConvNeXt/ViT baseline | not started |
-| 3 | Energy, kNN and Mahalanobis OOD detection | not started |
-| 4 | Temperature scaling, split conformal prediction | not started |
+| 2 | Preprocessing, ConvNeXt/ViT baseline | **ConvNeXt-Tiny trained (best val acc 99.56%, `reports/phase2/`); ViT-Small trained (test acc 99.44%, `artifacts/vit_small/evaluation/`). Checkpoints are on Kaggle, not in git.** |
+| 3 | Energy, kNN and Mahalanobis OOD detection | **Code implemented and unit-tested (synthetic data only). Not yet run on the real checkpoints: see "Phases 3 and 4" below.** |
+| 4 | Temperature scaling, split conformal prediction | **Code implemented and unit-tested (synthetic data only). Not yet run on the real checkpoints.** |
 | 5 | Selective classification, threshold optimisation | not started |
 | 6 | Comparative experiments | not started |
 | 7 | Streamlit app and dashboard | not started |
@@ -146,6 +146,76 @@ Category names are matched against the files themselves. Without the stuff file,
 **8. Metadata check.** The label file's actual columns are searched for farm, farmer, orchard, field, village, district, GPS, location, state and country. The report states whether a farm ID exists. **Leave-one-farm-out evaluation is only implemented if a real farm ID column is found.**
 
 References: Zauner, C. (2010) *Implementation and Benchmarking of Perceptual Image Hash Functions*, MSc thesis, Upper Austria Univ. of Applied Sciences. Tarjan, R. E. (1975) Efficiency of a good but not linear set union algorithm, *J. ACM* 22(2). Kaufman et al. (2012) Leakage in data mining, *ACM TKDD* 6(4).
+
+## Phases 3 and 4: OOD detection, temperature scaling, conformal prediction
+
+Three steps. Only step 2 needs a GPU. Steps 1 and 3 run on a laptop.
+
+```
+src/croptrust/
+  eval_sets.py            step 1: every evaluation image, one CSV (sets follow EXPERIMENTAL_DESIGN.md section 4)
+  features.py             step 2: run a checkpoint once over every set; cache logits + penultimate features
+  ood.py, ood_metrics.py  Phase 3: MSP, energy, kNN, Mahalanobis; AUROC, AUPR, FPR@95%TPR, bootstrap CIs
+  phase3_ood.py           Phase 3 runner -> reports/phase3/<model>/
+  calibration.py          Phase 4: temperature scaling (exact NLL minimum), ECE, NLL, Brier
+  conformal.py            Phase 4: split conformal, LAC and APS
+  phase4_calibration.py   Phase 4 runner -> reports/phase4/<model>/
+```
+
+**Step 1: build the evaluation sets.** Run this locally, where Phase 1 wrote `reports/audit/audited_manifest.csv`:
+
+```powershell
+python -m croptrust.eval_sets          # writes reports/phase3/eval_sets.csv + eval_sets_report.md
+```
+
+| Set | Contents | Role |
+|---|---|---|
+| `pv_train/val/calib/test` | the committed Phase 2 split | in-distribution (detectors fitted on train, T on val, conformal on calib, metrics on test) |
+| `near_ood_pv_heldout` | the 4 held-out PlantVillage diseases | near-OOD |
+| `ext_pp_apple` | Plant Pathology scab and rust (APPROVED pairs) | external, label-compatible: accuracy, calibration and coverage under shift |
+| `far_plant_pp_multiple` | Plant Pathology `multiple_diseases` | far-OOD, plant |
+| `far_plant_cassava` | Cassava | far-OOD, unfamiliar crop |
+| `far_plant_digigreen` | Digital Green crops that the audit found absent from PlantVillage | far-OOD, unfamiliar crop |
+| `far_nonplant_coco` | COCO images that pass the plant filter | far-OOD, non-plant |
+
+Left out on purpose, and counted in the report: Plant Pathology `healthy`, and Digital Green crops that PlantVillage also has. In both cases the mapping is not approved yet.
+
+**Step 2: extract features (Kaggle, GPU).** Upload `reports/phase3/eval_sets.csv` with the repo. Pass one `--root` per dataset you have mounted. Image lookup tolerates a different folder layout above the class folder, and Kaggle's dropped spaces in file names.
+
+```bash
+python -m croptrust.features --arch convnext --checkpoint <path>/best.pt \
+  --root plantvillage=<PV folder containing the class folders> \
+  --root plant_pathology_2020=<folder> --root cassava=<folder> \
+  --root digigreen=<folder> --root coco_val2017=<folder> \
+  --out-dir artifacts/features/convnext
+python -m croptrust.features --arch vit --checkpoint <path>/vit_small/best.pt ... --out-dir artifacts/features/vit
+```
+
+Missing images stop the run and list examples (`--allow-missing` records them instead). Download `artifacts/features/<model>/` afterwards: about 0.2 GB per model.
+
+**Step 3: Phases 3 and 4 (CPU).**
+
+```powershell
+python -m croptrust.phase3_ood --features artifacts/features/convnext --out-dir reports/phase3/convnext
+python -m croptrust.phase4_calibration --features artifacts/features/convnext --out-dir reports/phase4/convnext
+```
+
+What is fixed before looking at any result (so no OOD data leaks into model choices):
+- Energy uses T = 1 and k-NN uses k = 50. Mahalanobis uses the raw penultimate features with a shared covariance.
+- k-NN and Mahalanobis are fitted on `pv_train` only. The k-sensitivity table is for transparency and is not used to choose k.
+- The temperature is fitted on `pv_val`. The conformal q̂ is fitted on `pv_calib` with temperature-scaled probabilities. α ∈ {0.01, 0.05, 0.10, 0.20}.
+- Guaranteed coverage is claimed on `pv_test` only. On `ext_pp_apple`, coverage is *measured*. On OOD sets, only set sizes are reported.
+
+Outputs:
+- Phase 3: `ood_report.md`, `ood_metrics.csv`, `flag_rates_at_val_tpr95.csv`, `knn_k_sensitivity.csv`, `fig_score_histograms.png`, and `scores.npz` for Phase 5.
+- Phase 4: `phase4_report.md`, `calibration_metrics.csv`, `conformal_metrics.csv`, `temperature.json`, `conformal_qhat.json`, `fig_reliability.png`.
+
+**For the viva.**
+- *Energy:* −E(x) = T·logsumexp(f(x)/T). Unlike the max softmax, it uses all the logits, and softmax saturation does not squash it.
+- *k-NN:* exact cosine search in blocks. O(n_query · n_train · d) time, O(block · n_train) memory. No density assumption.
+- *Mahalanobis:* one Gaussian per class with a shared covariance. Score = −min_c (f−μ_c)ᵀΣ⁺(f−μ_c), computed as fᵀPf − 2fᵀPμ_c + μ_cᵀPμ_c for all classes at once.
+- *Temperature scaling:* the NLL is convex in β = 1/T. Newton's method on β uses gradient mean(E_p[z] − z_y) and curvature mean(Var_p[z]) ≥ 0, so it reaches the exact minimum without a learning rate. It cannot change the predicted class.
+- *Split conformal:* q̂ is the ⌈(n+1)(1−α)⌉-th smallest calibration score. C(x) = {y : s(x,y) ≤ q̂}, and P(y ∈ C(x)) ≥ 1−α under exchangeability. LAC: s = 1 − p_y. APS: s = the probability mass ranked above y, plus u·p_y.
 
 ## Dataset citations
 

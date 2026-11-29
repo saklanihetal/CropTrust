@@ -1,5 +1,5 @@
-﻿# Downloaded datasets and archives
-data/
+# Downloaded datasets and archives (root folder only: a bare `data/` also ignored src/croptrust/data/)
+/data/
 *.zip
 
 # Python environments
@@ -41,3 +41,8 @@ reports/audit/download_attempt_log.txt
 
 # Model checkpoints (store outside GitHub)
 artifacts/**/*.pt
+
+# Phase 3/4 generated files (reproducible; large)
+artifacts/features/
+reports/phase3/eval_sets.csv
+reports/phase3/*/scores.npz

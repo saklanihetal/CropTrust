@@ -46,3 +46,13 @@ The following four PlantVillage disease classes are held out from supervised tra
 - `Tomato___Target_Spot` (1,404 audited images)
 
 The remaining 34 PlantVillage classes form the in-distribution pool (49,705 audited images, 17,000 unique `split_group`s, verified against `reports/audit/audited_manifest.csv`). All splits must respect `split_group` to prevent known duplicate or near-duplicate leakage. The held-out classes must not be used for model training or model selection.
+
+## 2026-11-29: Phase 3/4 implementation choices (Claude, PROPOSED: please confirm or change)
+
+These were fixed in code before any real OOD result was computed, so no OOD data influences them:
+
+- **Detectors:** MSP (T = 1), energy (T = 1, Liu et al. 2020), kNN with k = 50 on L2-normalised penultimate features (Sun et al. 2022), Mahalanobis on raw penultimate features with shared covariance and pseudo-inverse (Lee et al. 2018, without input pre-processing or feature ensembles). kNN and Mahalanobis are fitted on `pv_train` only.
+- **ID reference** for AUROC / FPR@95%TPR is `pv_test`; the operating threshold for flag rates comes from `pv_val`.
+- **Temperature** fitted on `pv_val` (design section 3). **Conformal** q̂ fitted on `pv_calib` with temperature-scaled probabilities; methods LAC and randomised APS; α ∈ {0.01, 0.05, 0.10, 0.20}.
+- **Evaluation sets** exactly as design section 4, with the undecided items excluded and counted: Plant Pathology `healthy`, and Digital Green images of crops shared with PlantVillage (candidate pairs not yet approved). Digital Green far-OOD crops are the `unseen_crops_vs_primary` list measured in `reports/audit/audit_summary.json`.
+- **Both Phase 2 models** (ConvNeXt-Tiny and ViT-Small) can be evaluated with the same code (`--arch convnext|vit`). `model.py` states ConvNeXt-Tiny is the only project model; decide whether ViT-Small is reported as a comparison or dropped.
