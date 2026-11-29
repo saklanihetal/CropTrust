@@ -1,0 +1,8 @@
+{
+  "model": "ViT-Small",
+  "test_images": 4962,
+  "test_accuracy": 0.9943571140669085,
+  "test_loss": 0.018111295106235915,
+  "macro_f1": 0.9909127300308394,
+  "weighted_f1": 0.9943621484329283
+}

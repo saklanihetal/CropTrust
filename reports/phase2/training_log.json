@@ -1,0 +1,47 @@
+{
+  "run_environment": {
+    "platform": "Kaggle notebook",
+    "gpu": "Tesla T4",
+    "torch_version": "2.11.0+cu130",
+    "timm_version": "1.0.30"
+  },
+  "config": {
+    "img_size": 224,
+    "batch_size": 64,
+    "eval_batch_size": 128,
+    "epochs": 12,
+    "early_stopping_patience": 3,
+    "optimizer": "adamw",
+    "lr": 1e-4,
+    "warmup_epochs": 1,
+    "scheduler": "cosine",
+    "seed": 42,
+    "mixed_precision": true,
+    "num_workers": 4,
+    "num_classes": 34
+  },
+  "model": "convnext_tiny.fb_in22k_ft_in1k",
+  "data": {
+    "split_csv": "reports/splits/plantvillage_indist_splits.csv",
+    "train_images": 34825,
+    "val_images": 5021
+  },
+  "history": [
+    {"epoch": 0, "train_loss": 0.6929907283868969, "train_acc": 0.8370289522058824, "val_loss": 0.05547588133731524, "val_acc": 0.9862577175861382, "seconds": 742.1417229175568, "peak_gpu_memory_mb": 4354.2822265625},
+    {"epoch": 1, "train_loss": 0.021723040386431795, "train_acc": 0.9945714613970589, "val_loss": 0.03640816903127229, "val_acc": 0.9888468432583151, "seconds": 173.48702812194824, "peak_gpu_memory_mb": 4354.2822265625},
+    {"epoch": 2, "train_loss": 0.008534752917886875, "train_acc": 0.9981043198529411, "val_loss": 0.03893278065784724, "val_acc": 0.9874526986656045, "seconds": 172.23575091362, "peak_gpu_memory_mb": 4354.2822265625},
+    {"epoch": 3, "train_loss": 0.00689544461955152, "train_acc": 0.9980181525735294, "val_loss": 0.01812596847498899, "val_acc": 0.9944234216291575, "seconds": 171.8456530570984, "peak_gpu_memory_mb": 4354.2822265625},
+    {"epoch": 4, "train_loss": 0.005002255438525668, "train_acc": 0.9987362132352942, "val_loss": 0.026039843284093724, "val_acc": 0.9924317864967138, "seconds": 171.6252908706665, "peak_gpu_memory_mb": 4354.2822265625},
+    {"epoch": 5, "train_loss": 0.004185445870354991, "train_acc": 0.9987074908088235, "val_loss": 0.018924243432120767, "val_acc": 0.9944234216291575, "seconds": 171.318297624588, "peak_gpu_memory_mb": 4354.2822265625},
+    {"epoch": 6, "train_loss": 0.0010804298354367562, "train_acc": 0.9997414981617647, "val_loss": 0.016914054807783765, "val_acc": 0.9956184027086238, "seconds": 170.4005868434906, "peak_gpu_memory_mb": 4354.2822265625},
+    {"epoch": 7, "train_loss": 0.0002028721706558238, "train_acc": 1.0, "val_loss": 0.01323932921819966, "val_acc": 0.995220075682135, "seconds": 170.39589285850525, "peak_gpu_memory_mb": 4354.2822265625},
+    {"epoch": 8, "train_loss": 0.00012964799466049846, "train_acc": 1.0, "val_loss": 0.01383080432743125, "val_acc": 0.9956184027086238, "seconds": 169.76273155212402, "peak_gpu_memory_mb": 4354.2822265625},
+    {"epoch": 9, "train_loss": 0.00011988724102540051, "train_acc": 1.0, "val_loss": 0.01377941399153854, "val_acc": 0.9950209121688907, "seconds": 169.92730712890625, "peak_gpu_memory_mb": 4354.2822265625}
+  ],
+  "early_stopped": true,
+  "early_stop_epoch": 9,
+  "best_epoch": 6,
+  "best_val_acc": 0.9956184027086238,
+  "peak_gpu_memory_mb": 4354.2822265625,
+  "checkpoints_location": "reports/phase2/checkpoints (best.pt, last.pt) - saved on Kaggle, not committed to git (large binaries)"
+}
