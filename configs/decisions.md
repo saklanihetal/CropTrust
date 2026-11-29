@@ -47,12 +47,27 @@ The following four PlantVillage disease classes are held out from supervised tra
 
 The remaining 34 PlantVillage classes form the in-distribution pool (49,705 audited images, 17,000 unique `split_group`s, verified against `reports/audit/audited_manifest.csv`). All splits must respect `split_group` to prevent known duplicate or near-duplicate leakage. The held-out classes must not be used for model training or model selection.
 
-## 2026-11-29: Phase 3/4 implementation choices (Claude, PROPOSED: please confirm or change)
+## 2026-11-29: model comparison re-approved (student)
 
-These were fixed in code before any real OOD result was computed, so no OOD data influences them:
+The earlier decision that ConvNeXt-Tiny is the only model is revised: **both ConvNeXt-Tiny and ViT-Small are approved as a two-model comparison** for Phase 2/3/4. A ViT-Small training and evaluation pipeline (`src/croptrust/vit.py`, `train_vit.py`, `evaluate_vit.py`) was already merged into `main` (PR #1, branch `feature/vit-small`) using the same 34-class in-distribution split as ConvNeXt-Tiny. Phase 3 (OOD detection) and Phase 4 (calibration/conformal) run against both checkpoints, reported side by side per method and per OOD set. No other architectures are added without a further dated decision here.
 
-- **Detectors:** MSP (T = 1), energy (T = 1, Liu et al. 2020), kNN with k = 50 on L2-normalised penultimate features (Sun et al. 2022), Mahalanobis on raw penultimate features with shared covariance and pseudo-inverse (Lee et al. 2018, without input pre-processing or feature ensembles). kNN and Mahalanobis are fitted on `pv_train` only.
-- **ID reference** for AUROC / FPR@95%TPR is `pv_test`; the operating threshold for flag rates comes from `pv_val`.
-- **Temperature** fitted on `pv_val` (design section 3). **Conformal** q̂ fitted on `pv_calib` with temperature-scaled probabilities; methods LAC and randomised APS; α ∈ {0.01, 0.05, 0.10, 0.20}.
-- **Evaluation sets** exactly as design section 4, with the undecided items excluded and counted: Plant Pathology `healthy`, and Digital Green images of crops shared with PlantVillage (candidate pairs not yet approved). Digital Green far-OOD crops are the `unseen_crops_vs_primary` list measured in `reports/audit/audit_summary.json`.
-- **Both Phase 2 models** (ConvNeXt-Tiny and ViT-Small) can be evaluated with the same code (`--arch convnext|vit`). `model.py` states ConvNeXt-Tiny is the only project model; decide whether ViT-Small is reported as a comparison or dropped.
+## 2026-11-29: Phase 4 protocol (PROPOSED, please confirm)
+
+- **Temperature is fitted on the PlantVillage validation split (`fit_val`), conformal thresholds on `fit_calib`.** PHASE4_HANDOFF.md proposed fitting both on `fit_calib`; that reuses the same images for two fitted quantities and breaks the exchangeability split-conformal coverage relies on, and it contradicts EXPERIMENTAL_DESIGN.md section 3. The val split is added via `reports/phase4/val_manifest.csv` (one extra ~1-2 min GPU pass per model). Fallback (`--temperature-on calib_half`): split `fit_calib` by `split_group`.
+- Conformal: LAC and APS (cumulative mass including the true class, as in the handoff; conservative) are the headline methods; randomised APS reported alongside. α ∈ {0.01, 0.05, 0.10, 0.20}. Coverage is claimed only on `id_test`; on `external_plant_pathology` it is measured under shift; OOD groups get set sizes only.
+- Selective classification (handoff 4.3) uses softmax, temperature-scaled softmax, energy, k-NN (k = 10, as Phase 3) and Mahalanobis; reported as risk-coverage, AURC, E-AURC. Choosing operating thresholds stays in Phase 5.
+
+## 2026-11-29: Phase 3 detector and evaluation settings
+
+The following settings preserve the original experimental design:
+
+- **MSP:** Maximum softmax probability, using T = 1.
+- **Energy:** Energy-based OOD score, using T = 1 (Liu et al., 2020).
+- **k-NN:** k = 50 on L2-normalised penultimate features.
+- **Mahalanobis:** Raw penultimate features, shared covariance and pseudo-inverse (Lee et al., 2018).
+- **Fitting:** k-NN and Mahalanobis are fitted using `fit_train` only.
+- **Evaluation reference:** `id_test` is the in-distribution reference for AUROC and FPR@95%TPR. Validation data is used for operating-threshold selection where applicable.
+- **Evaluation scope:** Near-OOD, external Plant Pathology and far-OOD datasets are evaluated separately. Unapproved label mappings and undecided samples remain excluded.
+
+These settings are documented separately from the Phase 4 calibration protocol and Phase 5 selective-classification operating-threshold decisions.
+

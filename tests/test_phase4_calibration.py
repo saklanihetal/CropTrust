@@ -5,7 +5,7 @@ import pytest
 from croptrust.calibration import calibration_metrics, ece, fit_temperature, nll
 from croptrust.conformal import (aps_scores, aps_sets, calibrate, conformal_quantile, lac_sets,
                                  predict_sets, set_metrics)
-from croptrust.ood import softmax
+from croptrust.calibration import softmax
 
 
 def _synthetic(n, K=10, true_T=1.0, seed=0):
