@@ -216,7 +216,7 @@ def main(argv=None) -> int:
         df, paths = df[keep].reset_index(drop=True), [p for p in paths if p is not None]
 
         unknown = set(df["pv_label"]) - set(class_to_idx) - {""}
-        if unknown:
+        if unknown and s != "near_ood":
             raise ValueError(f"set {s}: labels not in the checkpoint's classes: {sorted(unknown)[:5]}")
         labels = np.array([class_to_idx.get(l, -1) for l in df["pv_label"]], dtype=np.int64)
 

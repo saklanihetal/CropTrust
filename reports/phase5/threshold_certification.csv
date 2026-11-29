@@ -1,0 +1,3 @@
+architecture,method,target_risk,threshold,selection_samples,selection_coverage,selection_empirical_risk,certification_samples,certification_accepted,certification_errors,certification_coverage,certification_empirical_risk,risk_upper_bound,alpha,certified
+convnext,MSP,0.05,0.39033132791519165,2448,1.0,0.004084967320261438,2449,2448,12,0.9995916700694161,0.004901960784313725,0.00793015154511644,0.05,True
+vit,MSP,0.05,0.2689727544784546,2448,1.0,0.01511437908496732,2449,2448,35,0.9995916700694161,0.014297385620915032,0.018911703236464995,0.05,True

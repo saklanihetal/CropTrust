@@ -1,0 +1,11 @@
+architecture,method,dataset,samples,accepted,coverage,known_label_samples,accepted_known,selective_accuracy,selective_risk
+convnext,MSP,id_test,4962,4962,1.0,4962,4962,0.9975816203143894,0.00241837968561065
+convnext,MSP,near_ood,4600,4504,0.9791304347826087,0,0,,
+convnext,MSP,far_ood_cassava,21397,13671,0.6389213441136607,0,0,,
+convnext,MSP,far_ood_coco,2469,232,0.09396516808424463,0,0,,
+convnext,MSP,external_plant_pathology,1214,355,0.29242174629324547,0,0,,
+vit,MSP,id_test,4962,4962,1.0,4962,4962,0.9901249496170899,0.009875050382910144
+vit,MSP,near_ood,4600,4544,0.9878260869565217,0,0,,
+vit,MSP,far_ood_cassava,21397,20763,0.9703696779922419,0,0,,
+vit,MSP,far_ood_coco,2469,959,0.3884163628999595,0,0,,
+vit,MSP,external_plant_pathology,1214,659,0.542833607907743,0,0,,
