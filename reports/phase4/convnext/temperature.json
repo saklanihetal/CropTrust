@@ -1,0 +1,6 @@
+{
+  "arch": "convnext",
+  "temperature": 1.1544801596630052,
+  "protocol": "T fitted on fit_val (PlantVillage val split); q_hat fitted on fit_calib.",
+  "n_fit": 5021
+}

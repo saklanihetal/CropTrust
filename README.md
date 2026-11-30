@@ -5,10 +5,10 @@ Advanced Algorithms course project. Built in phases. Every phase is run and chec
 | Phase | Content | Status |
 |---|---|---|
 | 1 | Dataset discovery, download, verification, audit, unified manifest | **Code implemented; 20 tests passed in the last recorded test run. All five datasets downloaded and publisher/file-integrity checks passed locally. COCO visual review and some dataset licence details remain to be finalised.** |
-| 2 | Preprocessing, ConvNeXt/ViT baseline | not started |
-| 3 | Energy, kNN and Mahalanobis OOD detection | not started |
-| 4 | Temperature scaling, split conformal prediction | not started |
-| 5 | Selective classification, threshold optimisation | not started |
+| 2 | Preprocessing, ConvNeXt-Tiny/ViT-Small baseline | **Done. Leakage-safe 70/10/10/10 split on the 34 in-distribution PlantVillage classes. Both trained on Kaggle (Tesla T4): ConvNeXt-Tiny best val_acc 0.9956 (epoch 6); ViT-Small test_accuracy 0.9944, macro_f1 0.9909.** |
+| 3 | Softmax confidence, energy, kNN and Mahalanobis OOD detection | **Done. Both checkpoints evaluated against near-OOD (held-out PlantVillage classes) and far-OOD (Plant Pathology 2020, Cassava, Digital Green, COCO). See `reports/phase3/`.** |
+| 4 | Temperature scaling, split conformal prediction | **Done. Run on Kaggle (Tesla T4) for both models via `notebooks/phase4_kaggle.ipynb`. See results below.** |
+| 5 | Selective classification, threshold optimisation | risk-coverage/AURC baseline done as part of Phase 4; choosing operating thresholds not started |
 | 6 | Comparative experiments | not started |
 | 7 | Streamlit app and dashboard | not started |
 | 8 | Documentation, tests, viva preparation | not started |
@@ -146,6 +146,107 @@ Category names are matched against the files themselves. Without the stuff file,
 **8. Metadata check.** The label file's actual columns are searched for farm, farmer, orchard, field, village, district, GPS, location, state and country. The report states whether a farm ID exists. **Leave-one-farm-out evaluation is only implemented if a real farm ID column is found.**
 
 References: Zauner, C. (2010) *Implementation and Benchmarking of Perceptual Image Hash Functions*, MSc thesis, Upper Austria Univ. of Applied Sciences. Tarjan, R. E. (1975) Efficiency of a good but not linear set union algorithm, *J. ACM* 22(2). Kaufman et al. (2012) Leakage in data mining, *ACM TKDD* 6(4).
+
+## Phase 2: ConvNeXt-Tiny / ViT-Small baselines
+
+Both models are approved for a two-model comparison (`configs/decisions.md`, 2026-11-29). Training ran on Kaggle (Tesla T4 GPU), not locally, since this machine has no CUDA GPU.
+
+```
+src/croptrust/splits.py            leakage-safe 70/10/10/10 split, respects split_group, excludes the 4 held-out classes
+src/croptrust/model.py             ConvNeXt-Tiny (timm), with pretrained-weight verification against random init
+src/croptrust/vit.py               ViT-Small (timm)
+src/croptrust/dataset.py           PlantVillage Dataset/DataLoader, whitespace-robust filename resolution
+src/croptrust/training_config.py   shared TrainingConfig (img size, batch size, LR schedule, seed, ...)
+src/croptrust/checkpoint.py        full resumable checkpoint (model/optimizer/scheduler/scaler/RNG state)
+src/croptrust/train.py             ConvNeXt-Tiny training loop
+src/croptrust/train_vit.py         ViT-Small training loop
+scripts/verify_pretrained_init.py  CLI: confirms pretrained weights actually loaded (not random init)
+```
+
+Held-out near-OOD classes (never trained on): `Apple___Black_rot`, `Corn_(maize)___Common_rust_`, `Grape___Esca_(Black_Measles)`, `Tomato___Target_Spot`.
+
+Results: `reports/phase2/training_log.json`, `reports/phase2/training_summary.md`, `reports/phase2/init_verification_report.md`.
+
+## Phase 3: OOD detection
+
+```
+src/croptrust/ood_manifest.py      builds reports/phase3/ood_manifest.csv: one row per image, one ood_group
+src/croptrust/extract_features.py runs a checkpoint once over the manifest, caches logits.npy/features.npy/rows.csv
+src/croptrust/ood_scores.py        softmax confidence, energy, k-NN distance, Mahalanobis distance
+src/croptrust/evaluate_ood.py      AUROC + FPR@95%TPR per method, per OOD group, per model
+```
+
+`ood_group` values:
+
+| Group | Meaning |
+|---|---|
+| `id_test` | PlantVillage test split, 34 in-distribution classes |
+| `near_ood` | PlantVillage held-out disease classes (hardest case: same dataset, unseen classes) |
+| `external_plant_pathology` | Plant Pathology 2020, approved labels only (`scab`, `rust`) |
+| `far_ood_cassava` | Cassava (unfamiliar crop) |
+| `far_ood_digigreen` | Digital Green, unfamiliar-crop images only |
+| `far_ood_coco` | COCO 2017 val, non-plant images only |
+| `fit_train` / `fit_calib` | PlantVillage train/calib rows, used to fit k-NN/Mahalanobis (not evaluation rows) |
+
+Images with an undecided in/out-of-distribution status (Plant Pathology `healthy`/`multiple_diseases`, Digital Green crops that overlap PlantVillage with no approved label mapping) are excluded, not guessed at.
+
+Results (`reports/phase3/ood_eval_convnext_report.md`, `reports/phase3/ood_eval_vit_report.md`): both models separate far-OOD almost perfectly (AUROC 0.98-1.0). The informative comparison is `near_ood`, the genuinely hard case: ViT-Small's best method (Mahalanobis) reaches AUROC 0.966 (FPR@95%TPR 18.1%) versus ConvNeXt-Tiny's best (energy) at AUROC 0.938 (FPR@95%TPR 29.6%). Feature-based methods (k-NN, Mahalanobis) consistently beat logit-based methods (softmax confidence, energy) on the harder OOD groups.
+
+Checkpoints (`best.pt` for each model) are not committed to git (100-260MB each); they live as private Kaggle Datasets (`croptrust-convnext-checkpoint`, `croptrust-vit-checkpoint1`) alongside the raw OOD evaluation datasets (cassava, plant_pathology_2020, digigreen, coco_val2017), all uploaded manually since GitHub never holds raw data for this project.
+
+## Phase 4: calibration, conformal prediction, selective classification
+
+```
+src/croptrust/val_manifest.py         PlantVillage val split in ood_manifest format (ood_group = fit_val)
+src/croptrust/calibration.py          temperature scaling (exact NLL minimum), ECE / NLL / Brier, reliability
+src/croptrust/conformal.py            split conformal: LAC, APS (inclusive, as in the handoff), randomised APS
+src/croptrust/selective.py            risk-coverage curve, AURC, E-AURC, accuracy at fixed coverage
+src/croptrust/evaluate_calibration.py runs all three per model from the Phase 3 cache; --compare for the side-by-side table
+src/croptrust/kaggle_setup.py         finds attached Kaggle inputs and builds the data_root symlink layout
+notebooks/phase4_kaggle.ipynb         the whole Phase 4 run on Kaggle
+```
+
+Data roles (nothing is fitted on evaluation rows):
+
+| Fitted / evaluated | Rows |
+|---|---|
+| temperature T | `fit_val`: PlantVillage **val** split (5,021), extracted once with `val_manifest.csv` |
+| conformal q̂ | `fit_calib` (4,897) |
+| k-NN / Mahalanobis scores for 4.3 | `fit_train` (as Phase 3) |
+| coverage guarantee holds | `id_test` |
+| coverage measured under domain shift | `external_plant_pathology`, labels translated via the APPROVED pairs |
+| set sizes only | `near_ood`, `far_ood_*` |
+
+Fitting T and q̂ on the same `fit_calib` rows would break the exchangeability that conformal coverage relies on, so T uses the val split (design section 3). Fallback without a GPU: `--temperature-on calib_half` splits `fit_calib` by `split_group` instead; the report states which protocol ran.
+
+Run on Kaggle: open `notebooks/phase4_kaggle.ipynb`, attach the code (`git archive` of this branch uploaded as a Kaggle Dataset, or turn Internet on), the two checkpoints, PlantVillage and the Phase 3 feature caches, GPU on, Run All. Nothing is pip-installed. Locally, with the caches downloaded:
+
+```powershell
+python -m croptrust.evaluate_calibration --arch convnext --features-dir reports/phase3/features/convnext `
+    --val-features-dir reports/phase4/features_val/convnext --out-dir reports/phase4/convnext
+python -m croptrust.evaluate_calibration --compare reports/phase4/convnext reports/phase4/vit
+```
+
+Outputs per model in `reports/phase4/<arch>/`: `phase4_report_<arch>.md`, `calibration_metrics.csv`, `conformal_metrics.csv`, `selective_metrics.csv`, `temperature.json`, `conformal_qhat.json`, `summary.json`, `fig_reliability.png`, `fig_risk_coverage.png`; plus `reports/phase4/comparison.md`. (Not yet downloaded from Kaggle into this repo; the measured results below come directly from that run's console output.)
+
+### Phase 4 results (measured, Kaggle Tesla T4)
+
+Both models: `T` fitted on `fit_val` (5,021 images), `q̂` fitted on `fit_calib` (4,897 images) — separate sets, so the conformal coverage guarantee is not broken by reusing data that already fit the temperature.
+
+| Metric | ConvNeXt-Tiny | ViT-Small |
+|---|---|---|
+| Temperature T | 1.1545 | 0.9788 |
+| Accuracy, `id_test` | 0.9976 | 0.9901 |
+| ECE, `id_test` (uncalibrated → T-scaled) | 0.0010 → 0.0011 | 0.0027 → 0.0028 |
+| **Accuracy, `external_plant_pathology`** | **0.4621** | **0.4728** |
+| ECE, `external_plant_pathology` (uncalibrated → T-scaled) | 0.1196 → 0.0632 | 0.1656 → 0.1735 |
+| LAC coverage (target 0.90), `id_test` | 0.9067 | 0.9089 |
+| **LAC coverage (target 0.90), `external_plant_pathology`** | **0.0000** | **0.0000** |
+| APS coverage (target 0.90), `external_plant_pathology` | 1.0000 (mean set size 32.6) | 1.0000 (mean set size 31.0) |
+| AURC (Mahalanobis), `id_test` | 0.0000 | 0.0009 |
+| AURC (Mahalanobis), `external_plant_pathology` | 0.3664 | 0.2744 |
+
+The central result: both models are accurate and well-calibrated in-distribution, but **accuracy collapses to under 50% under real domain shift** (Plant Pathology 2020 field photos vs. PlantVillage lab photos), and the **LAC conformal coverage guarantee completely fails under that shift** (0.0000 vs. the 0.90 target), exactly as split conformal theory predicts once the calibration and test data stop being exchangeable. APS stays trivially "covered" only by inflating prediction sets to near the full 34-class label space. This is the project's core trustworthiness finding: strong raw accuracy and good OOD separation (Phase 3) do not by themselves mean a confidence score or a coverage guarantee can be trusted off-distribution.
 
 ## Dataset citations
 

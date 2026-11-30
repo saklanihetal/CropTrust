@@ -1,0 +1,678 @@
+set,dataset,rel_path,pv_label,source_label,ood_kind
+far_ood_digigreen,digigreen,digigreen/images/00001.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00002.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00004.jpg,,Boron Deficiency,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00005.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00009.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00010.jpg,,Aphids,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00012.jpg,,Collar Rot,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00013.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00015.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00016.jpg,,Mites,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00018.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00019.jpg,,Leaf Spot,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00022.jpg,,Powdery Mildew,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00023.jpg,,Downy Mildew,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00024.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00025.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00027.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00030.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00031.jpg,,Papaya Ring Spot Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00032.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00033.jpg,,Leaf Curl Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00034.jpg,,Nitrogen Deficiency,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00035.jpg,,Thrips,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00036.jpg,,Leaf Miner,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00037.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00038.jpg,,Mites,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00039.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00040.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00041.jpg,,Mosaic Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00042.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00043.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00045.jpg,,Shoot and Fruit Borer,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00048.jpg,,Powdery Mildew,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00049.jpg,,Thrips,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00050.jpg,,Mites,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00051.jpg,,Aphids,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00053.jpg,,Thrips,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00054.jpg,,Powdery Mildew,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00056.jpg,,Potassium Deficiency,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00057.jpg,,Nitrogen Deficiency,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00059.jpg,,Aphids,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00064.jpg,,Nitrogen Deficiency,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00065.jpg,,Stem Borer,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00066.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00068.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00069.jpg,,Anthracnose,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00070.jpg,,Leaf Curl Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00071.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00072.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00074.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00076.jpg,,Blast,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00077.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00078.jpg,,Powdery Mildew,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00079.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00081.jpg,,Armyworm,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00085.jpg,,Bollworm,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00087.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00088.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00089.jpg,,Papaya Ring Spot Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00090.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00093.jpg,,Whiteflies,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00094.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00096.jpg,,Aphids,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00098.jpg,,Thrips,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00099.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00100.jpg,,Aphids,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00101.jpg,,Papaya Mealybug,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00102.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00103.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00104.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00106.jpg,,Mealybugs,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00107.jpg,,Anthracnose,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00109.jpg,,Papaya Ring Spot Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00110.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00111.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00112.jpg,,Nitrogen Deficiency,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00114.jpg,,Jassids,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00116.jpg,,Leaf Curl Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00117.jpg,,Mites,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00118.jpg,,Powdery Mildew,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00119.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00121.jpg,,Thrips,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00122.jpg,,Wilt,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00123.jpg,,Downy Mildew,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00124.jpg,,Shoot and Fruit Borer,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00125.jpg,,Powdery Mildew,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00127.jpg,,Aphids,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00128.jpg,,Mites,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00129.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00131.jpg,,Sigatoka Leaf Spot,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00132.jpg,,Mosaic Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00134.jpg,,Papaya Mealybug,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00136.jpg,,Boron Deficiency,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00137.jpg,,Botrytis Gray Mold,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00138.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00139.jpg,,Thrips,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00143.jpg,,Downy Mildew,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00144.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00146.jpg,,Powdery Mildew,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00147.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00148.jpg,,Anthracnose,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00149.jpg,,Thrips,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00153.jpg,,Papaya Ring Spot Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00154.jpg,,Anthracnose,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00155.jpg,,Blast,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00156.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00157.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00158.jpg,,Mites,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00159.jpg,,Fusarium Wilt,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00160.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00161.jpg,,Shoot and Fruit Borer,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00162.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00163.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00164.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00165.jpg,,Leaf Curl Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00166.jpg,,Mites,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00168.jpg,,Shoot and Fruit Borer,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00171.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00174.jpg,,Powdery Mildew,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00175.jpg,,Mango Hopper,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00178.jpg,,Downy Mildew,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00179.jpg,,Leaf Curl Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00180.jpg,,Downy Mildew,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00181.jpg,,Blast,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00182.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00184.jpg,,Thrips,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00185.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00186.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00188.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00189.jpg,,Mites,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00190.jpg,,Blast,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00193.jpg,,Thrips,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00194.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00196.jpg,,Tobacco Mosaic Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00197.jpg,,Shoot and Fruit Borer,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00199.jpg,,Anthracnose,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00202.jpg,,Powdery Mildew,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00205.jpg,,Anthracnose,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00206.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00207.jpg,,Downy Mildew,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00209.jpg,,Shoot and Fruit Borer,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00210.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00211.jpg,,Aphids,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00212.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00213.jpg,,Tobacco Mosaic Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00214.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00216.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00217.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00218.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00219.jpg,,Mites,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00220.jpg,,Wilt,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00221.jpg,,Wilt,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00222.jpg,,Mealybugs,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00224.jpg,,Mites,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00225.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00226.jpg,,Tobacco Mosaic Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00231.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00232.jpg,,Shoot and Fruit Borer,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00234.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00235.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00238.jpg,,Powdery Mildew,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00239.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00240.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00241.jpg,,Potassium Deficiency,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00244.jpg,,Leaf Curl Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00245.jpg,,Downy Mildew,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00247.jpg,,Aphids,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00248.jpg,,Potassium Deficiency,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00251.jpg,,Powdery Mildew,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00252.jpg,,Thrips,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00255.jpg,,Papaya Ring Spot Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00256.jpg,,Mango Hopper,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00257.jpg,,Mango Hopper,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00258.jpg,,Papaya Ring Spot Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00259.jpg,,Mites,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00260.jpg,,Sigatoka Leaf Spot,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00264.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00267.jpg,,Powdery Mildew,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00268.jpg,,Mango Hopper,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00269.jpg,,Scale Insects,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00271.jpg,,Shoot and Fruit Borer,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00273.jpg,,Bacterial Canker,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00274.jpg,,Mites,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00275.jpg,,Cabbage Looper,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00277.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00278.jpg,,Cutworms,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00279.jpg,,Powdery Mildew,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00280.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00281.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00282.jpg,,Thrips,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00283.jpg,,Powdery Mildew,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00284.jpg,,Citrus Psyllid,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00286.jpg,,Anthracnose,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00288.jpg,,Leaf Spot,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00290.jpg,,Leaf Curl Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00291.jpg,,Thrips,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00292.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00293.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00294.jpg,,Shoot and Fruit Borer,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00295.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00296.jpg,,Mosaic Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00297.jpg,,Anthracnose,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00298.jpg,,Powdery Mildew,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00299.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00300.jpg,,Leaf Miner,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00301.jpg,,Powdery Mildew,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00302.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00305.jpg,,Diamondback Moth,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00307.jpg,,Thrips,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00309.jpg,,Powdery Mildew,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00310.jpg,,Leaf Curl Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00311.jpg,,Aphids,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00312.jpg,,Leaf Miner,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00314.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00316.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00317.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00318.jpg,,Cutworms,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00320.jpg,,Powdery Mildew,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00322.jpg,,Papaya Ring Spot Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00323.jpg,,Rust,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00324.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00325.jpg,,Leaf Curl Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00327.jpg,,Collar Rot,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00329.jpg,,Leaf Curl Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00330.jpg,,Anthracnose,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00332.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00334.jpg,,Powdery Mildew,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00335.jpg,,Potassium Deficiency,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00336.jpg,,Powdery Mildew,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00337.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00338.jpg,,Potassium Deficiency,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00339.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00340.jpg,,Papaya Ring Spot Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00341.jpg,,Rice Bug,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00343.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00344.jpg,,Scale Insects,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00345.jpg,,Anthracnose,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00346.jpg,,Citrus Canker,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00347.jpg,,Squash Bug,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00352.jpg,,Aphids,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00353.jpg,,Aphids,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00354.jpg,,Shoot and Fruit Borer,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00355.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00360.jpg,,Tobacco Mosaic Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00361.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00363.jpg,,Leaf Curl Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00365.jpg,,Mites,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00366.jpg,,Leaf Curl Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00367.jpg,,Mosaic Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00368.jpg,,Leaf Curl Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00369.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00370.jpg,,Mites,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00371.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00373.jpg,,Aphids,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00374.jpg,,Leaf Curl Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00375.jpg,,Wilt,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00377.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00379.jpg,,Leaf Curl Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00382.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00383.jpg,,Thrips,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00384.jpg,,Thrips,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00385.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00386.jpg,,Scale Insects,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00387.jpg,,Thrips,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00390.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00391.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00392.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00393.jpg,,Papaya Ring Spot Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00394.jpg,,Fruit Fly,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00396.jpg,,Shoot and Fruit Borer,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00397.jpg,,Anthracnose,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00398.jpg,,Leaf Miner,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00399.jpg,,Shoot and Fruit Borer,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00400.jpg,,Anthracnose,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00403.jpg,,Leaf Miner,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00404.jpg,,Mosaic Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00405.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00407.jpg,,Powdery Mildew,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00408.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00409.jpg,,Mosaic Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00411.jpg,,Boron Deficiency,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00414.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00416.jpg,,Leaf Curl Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00417.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00418.jpg,,Wilt,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00419.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00422.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00424.jpg,,Bacterial Blight,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00425.jpg,,Purple Blotch,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00427.jpg,,Stripe Rust,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00429.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00430.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00431.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00432.jpg,,Whiteflies,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00433.jpg,,Loose Smut,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00434.jpg,,Papaya Ring Spot Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00437.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00440.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00441.jpg,,Leaf Curl Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00443.jpg,,Powdery Mildew,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00448.jpg,,Powdery Mildew,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00449.jpg,,Anthracnose,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00450.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00451.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00452.jpg,,Leaf Curl Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00453.jpg,,Papaya Ring Spot Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00454.jpg,,Nitrogen Deficiency,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00455.jpg,,Anthracnose,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00458.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00459.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00463.jpg,,Powdery Mildew,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00465.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00469.jpg,,Downy Mildew,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00470.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00471.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00472.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00473.jpg,,Aphids,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00474.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00475.jpg,,Phosphorus Deficiency,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00476.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00478.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00479.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00480.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00482.jpg,,Mites,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00483.jpg,,Scale Insects,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00484.jpg,,Potassium Deficiency,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00486.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00487.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00488.jpg,,Thrips,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00492.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00493.jpg,,Anthracnose,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00495.jpg,,Leaf Curl Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00496.jpg,,Leaf Curl Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00497.jpg,,Powdery Mildew,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00498.jpg,,Mealybugs,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00499.jpg,,Powdery Mildew,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00500.jpg,,Mosaic Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00501.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00502.jpg,,Mites,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00503.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00504.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00505.jpg,,Aphids,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00507.jpg,,Citrus Psyllid,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00509.jpg,,Powdery Mildew,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00511.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00512.jpg,,Shoot and Fruit Borer,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00513.jpg,,Panama Wilt,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00514.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00515.jpg,,Botrytis Gray Mold,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00517.jpg,,Leaf Curl Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00518.jpg,,Panama Wilt,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00520.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00521.jpg,,Mosaic Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00522.jpg,,Stem Borer,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00523.jpg,,Powdery Mildew,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00524.jpg,,Sigatoka Leaf Spot,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00525.jpg,,Mites,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00526.jpg,,Mosaic Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00528.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00530.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00532.jpg,,Leaf Curl Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00533.jpg,,Leaf Miner,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00534.jpg,,Leaf Curl Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00538.jpg,,Mosaic Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00540.jpg,,Tobacco Mosaic Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00542.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00543.jpg,,Nitrogen Deficiency,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00544.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00546.jpg,,Powdery Mildew,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00547.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00548.jpg,,Brown Spot,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00550.jpg,,Dry Root Rot,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00551.jpg,,Anthracnose,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00552.jpg,,Mites,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00553.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00554.jpg,,Wilt,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00555.jpg,,Leaf Miner,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00557.jpg,,Anthracnose,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00558.jpg,,Thrips,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00559.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00560.jpg,,Leaf Curl Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00564.jpg,,Citrus Psyllid,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00565.jpg,,Shoot and Fruit Borer,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00567.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00569.jpg,,Mango Hopper,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00571.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00572.jpg,,Leaf Spot,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00573.jpg,,Leaf Curl Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00574.jpg,,Mosaic Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00575.jpg,,Leaf Curl Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00576.jpg,,Fruit Fly,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00577.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00578.jpg,,Leaf Miner,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00582.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00583.jpg,,Leaf Curl Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00584.jpg,,Leaf Spot,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00585.jpg,,Mites,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00586.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00588.jpg,,Tobacco Mosaic Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00589.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00590.jpg,,Thrips,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00592.jpg,,Thrips,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00594.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00595.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00596.jpg,,Fusarium Wilt,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00598.jpg,,Phomopsis Blight,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00599.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00600.jpg,,Banana Weevil,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00601.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00602.jpg,,Mosaic Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00604.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00605.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00606.jpg,,Mites,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00607.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00608.jpg,,Anthracnose,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00609.jpg,,Thrips,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00611.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00612.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00614.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00615.jpg,,Anthracnose,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00616.jpg,,Papaya Mealybug,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00617.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00619.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00620.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00621.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00622.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00624.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00625.jpg,,Smut,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00627.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00629.jpg,,Rust,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00630.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00631.jpg,,Cercospora Leaf Spot,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00632.jpg,,Black Rot,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00634.jpg,,Thrips,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00637.jpg,,Shoot and Fruit Borer,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00638.jpg,,Leaf Curl Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00641.jpg,,Thrips,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00642.jpg,,Nitrogen Deficiency,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00643.jpg,,Powdery Mildew,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00644.jpg,,Mites,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00645.jpg,,Panama Wilt,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00646.jpg,,Papaya Ring Spot Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00647.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00648.jpg,,Leaf Curl Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00649.jpg,,Phomopsis Blight,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00652.jpg,,Powdery Mildew,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00653.jpg,,Shoot and Fruit Borer,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00654.jpg,,Stem Borer,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00658.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00660.jpg,,Thrips,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00662.jpg,,Shoot and Fruit Borer,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00663.jpg,,Cucumber Beetle,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00665.jpg,,Rust,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00666.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00667.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00668.jpg,,Rice Bug,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00670.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00672.jpg,,Leaf Curl Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00675.jpg,,Thrips,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00676.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00677.jpg,,Thrips,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00678.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00679.jpg,,Red Pumpkin Beetle,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00680.jpg,,Phosphorus Deficiency,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00681.jpg,,Nitrogen Deficiency,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00682.jpg,,Leaf Spot,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00684.jpg,,Mealybugs,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00687.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00688.jpg,,Root Rot,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00689.jpg,,Leaf Curl Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00690.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00693.jpg,,Leaf Miner,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00694.jpg,,Aphids,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00700.jpg,,Cucumber Beetle,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00701.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00702.jpg,,Calcium Deficiency,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00703.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00706.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00708.jpg,,Whiteflies,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00709.jpg,,Powdery Mildew,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00712.jpg,,Mites,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00715.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00716.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00717.jpg,,Aphids,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00718.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00720.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00721.jpg,,Anthracnose,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00723.jpg,,Powdery Mildew,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00724.jpg,,Anthracnose,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00725.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00726.jpg,,Powdery Mildew,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00728.jpg,,Mites,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00729.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00731.jpg,,Mites,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00732.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00733.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00735.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00736.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00738.jpg,,Anthracnose,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00739.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00740.jpg,,Sterility Mosaic,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00742.jpg,,Phomopsis Blight,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00743.jpg,,Leaf Curl Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00745.jpg,,Shoot and Fruit Borer,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00746.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00747.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00748.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00750.jpg,,Shoot and Fruit Borer,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00751.jpg,,Leaf Curl Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00752.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00753.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00754.jpg,,Black Rot,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00759.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00760.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00761.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00762.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00763.jpg,,Thrips,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00764.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00767.jpg,,Mealybugs,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00768.jpg,,Shoot and Fruit Borer,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00770.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00771.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00773.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00774.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00775.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00776.jpg,,Thrips,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00777.jpg,,Jassids,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00778.jpg,,Shoot and Fruit Borer,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00779.jpg,,Papaya Ring Spot Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00780.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00781.jpg,,Leaf Curl Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00782.jpg,,Powdery Mildew,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00783.jpg,,Powdery Mildew,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00784.jpg,,Collar Rot,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00786.jpg,,Aphids,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00787.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00788.jpg,,Leaf Miner,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00792.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00793.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00794.jpg,,Wilt,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00797.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00798.jpg,,Wilt,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00801.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00802.jpg,,Anthracnose,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00803.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00804.jpg,,Mosaic Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00807.jpg,,Powdery Mildew,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00808.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00809.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00812.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00813.jpg,,Citrus Psyllid,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00817.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00818.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00819.jpg,,Boron Deficiency,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00820.jpg,,Shoot and Fruit Borer,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00821.jpg,,Thrips,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00822.jpg,,Ascochyta Blight,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00824.jpg,,Rust,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00825.jpg,,Tobacco Caterpillar,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00826.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00829.jpg,,Wilt,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00830.jpg,,Mites,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00831.jpg,,Papaya Ring Spot Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00832.jpg,,Mites,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00836.jpg,,Anthracnose,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00837.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00838.jpg,,Mango Hopper,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00839.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00840.jpg,,Shoot and Fruit Borer,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00841.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00843.jpg,,Wilt,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00844.jpg,,Bark Eating Caterpillar,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00845.jpg,,Mango Hopper,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00847.jpg,,Leaf Curl Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00848.jpg,,White Rust,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00850.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00853.jpg,,Mosaic Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00854.jpg,,Sigatoka Leaf Spot,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00855.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00856.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00858.jpg,,Leaf Curl Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00859.jpg,,Phomopsis Blight,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00860.jpg,,Powdery Mildew,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00861.jpg,,Powdery Mildew,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00862.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00863.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00864.jpg,,Thrips,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00865.jpg,,Mosaic Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00866.jpg,,Mites,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00867.jpg,,Thrips,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00868.jpg,,Leaf Curl Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00871.jpg,,Thrips,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00872.jpg,,Leaf Spot,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00874.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00877.jpg,,Alternaria Blight,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00881.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00882.jpg,,Tobacco Mosaic Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00884.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00885.jpg,,Aphids,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00889.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00890.jpg,,Tobacco Mosaic Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00891.jpg,,Tobacco Mosaic Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00893.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00894.jpg,,Leaf Curl Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00895.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00897.jpg,,Diamondback Moth,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00898.jpg,,Thrips,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00899.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00900.jpg,,Powdery Mildew,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00901.jpg,,Alternaria Blight,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00902.jpg,,Mealybugs,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00903.jpg,,Phytophthora Blight,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00904.jpg,,Shoot and Fruit Borer,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00905.jpg,,Blast,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00908.jpg,,Leaf Curl Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00909.jpg,,Thrips,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00910.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00911.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00912.jpg,,Banana Aphid,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00913.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00914.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00915.jpg,,Thrips,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00916.jpg,,Anthracnose,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00918.jpg,,Leaf Curl Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00919.jpg,,Thrips,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00922.jpg,,Pod Borer,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00923.jpg,,Shoot and Fruit Borer,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00924.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00925.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00926.jpg,,Thrips,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00927.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00928.jpg,,Thrips,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00929.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00931.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00933.jpg,,Blast,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00934.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00935.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00936.jpg,,Mites,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00937.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00940.jpg,,Nitrogen Deficiency,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00941.jpg,,Leaf Curl Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00942.jpg,,Jassids,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00943.jpg,,Powdery Mildew,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00944.jpg,,Nitrogen Deficiency,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00946.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00948.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00949.jpg,,Wilt,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00950.jpg,,Papaya Mealybug,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00951.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00952.jpg,,Rust,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00953.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00954.jpg,,Mites,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00955.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00957.jpg,,Pod Borer,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00958.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00960.jpg,,Leaf Curl Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00962.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00964.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00965.jpg,,Phomopsis Blight,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00967.jpg,,Leaf Curl Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00968.jpg,,Mites,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00969.jpg,,Thrips,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00970.jpg,,Sigatoka Leaf Spot,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00971.jpg,,Leaf Spot,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00972.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00974.jpg,,Leaf Curl Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00976.jpg,,Papaya Ring Spot Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00977.jpg,,Black Rot,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00978.jpg,,Papaya Mealybug,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00979.jpg,,Mosaic Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00980.jpg,,Anthracnose,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00981.jpg,,Healthy,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00982.jpg,,Leaf Curl Virus,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00984.jpg,,Thrips,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00985.jpg,,Thrips,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00986.jpg,,Leaf Spot,far_plant
+far_ood_digigreen,digigreen,digigreen/images/00989.jpg,,Mosaic Virus,far_plant

@@ -46,3 +46,28 @@ The following four PlantVillage disease classes are held out from supervised tra
 - `Tomato___Target_Spot` (1,404 audited images)
 
 The remaining 34 PlantVillage classes form the in-distribution pool (49,705 audited images, 17,000 unique `split_group`s, verified against `reports/audit/audited_manifest.csv`). All splits must respect `split_group` to prevent known duplicate or near-duplicate leakage. The held-out classes must not be used for model training or model selection.
+
+## 2026-11-29: model comparison re-approved (student)
+
+The earlier decision that ConvNeXt-Tiny is the only model is revised: **both ConvNeXt-Tiny and ViT-Small are approved as a two-model comparison** for Phase 2/3/4. A ViT-Small training and evaluation pipeline (`src/croptrust/vit.py`, `train_vit.py`, `evaluate_vit.py`) was already merged into `main` (PR #1, branch `feature/vit-small`) using the same 34-class in-distribution split as ConvNeXt-Tiny. Phase 3 (OOD detection) and Phase 4 (calibration/conformal) run against both checkpoints, reported side by side per method and per OOD set. No other architectures are added without a further dated decision here.
+
+## 2026-11-29: Phase 4 protocol (PROPOSED, please confirm)
+
+- **Temperature is fitted on the PlantVillage validation split (`fit_val`), conformal thresholds on `fit_calib`.** PHASE4_HANDOFF.md proposed fitting both on `fit_calib`; that reuses the same images for two fitted quantities and breaks the exchangeability split-conformal coverage relies on, and it contradicts EXPERIMENTAL_DESIGN.md section 3. The val split is added via `reports/phase4/val_manifest.csv` (one extra ~1-2 min GPU pass per model). Fallback (`--temperature-on calib_half`): split `fit_calib` by `split_group`.
+- Conformal: LAC and APS (cumulative mass including the true class, as in the handoff; conservative) are the headline methods; randomised APS reported alongside. α ∈ {0.01, 0.05, 0.10, 0.20}. Coverage is claimed only on `id_test`; on `external_plant_pathology` it is measured under shift; OOD groups get set sizes only.
+- Selective classification (handoff 4.3) uses softmax, temperature-scaled softmax, energy, k-NN (k = 10, as Phase 3) and Mahalanobis; reported as risk-coverage, AURC, E-AURC. Choosing operating thresholds stays in Phase 5.
+
+## 2026-11-29: Phase 3 detector and evaluation settings
+
+The following settings preserve the original experimental design:
+
+- **MSP:** Maximum softmax probability, using T = 1.
+- **Energy:** Energy-based OOD score, using T = 1 (Liu et al., 2020).
+- **k-NN:** k = 50 on L2-normalised penultimate features.
+- **Mahalanobis:** Raw penultimate features, shared covariance and pseudo-inverse (Lee et al., 2018).
+- **Fitting:** k-NN and Mahalanobis are fitted using `fit_train` only.
+- **Evaluation reference:** `id_test` is the in-distribution reference for AUROC and FPR@95%TPR. Validation data is used for operating-threshold selection where applicable.
+- **Evaluation scope:** Near-OOD, external Plant Pathology and far-OOD datasets are evaluated separately. Unapproved label mappings and undecided samples remain excluded.
+
+These settings are documented separately from the Phase 4 calibration protocol and Phase 5 selective-classification operating-threshold decisions.
+
