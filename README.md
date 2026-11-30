@@ -10,7 +10,7 @@ Advanced Algorithms course project. Built in phases. Every phase is run and chec
 | 4 | Temperature scaling, split conformal prediction | **Done. Run on Kaggle (Tesla T4) for both models via `notebooks/phase4_kaggle.ipynb`. See results below.** |
 | 5 | Selective classification, threshold optimisation | risk-coverage/AURC baseline done as part of Phase 4; choosing operating thresholds not started |
 | 6 | Comparative experiments | not started |
-| 7 | Streamlit app and dashboard | not started |
+| 7 | Web app (upload, classify or abstain) | **Web app implemented (`python -m croptrust.app`); tested with a stand-in model. Not yet run with the trained checkpoints.** |
 | 8 | Documentation, tests, viva preparation | not started |
 
 Approved decisions: `configs/decisions.md`. Revised design and limitations: `docs/EXPERIMENTAL_DESIGN.md`.
@@ -247,6 +247,25 @@ Both models: `T` fitted on `fit_val` (5,021 images), `q̂` fitted on `fit_calib`
 | AURC (Mahalanobis), `external_plant_pathology` | 0.3664 | 0.2744 |
 
 The central result: both models are accurate and well-calibrated in-distribution, but **accuracy collapses to under 50% under real domain shift** (Plant Pathology 2020 field photos vs. PlantVillage lab photos), and the **LAC conformal coverage guarantee completely fails under that shift** (0.0000 vs. the 0.90 target), exactly as split conformal theory predicts once the calibration and test data stop being exchangeable. APS stays trivially "covered" only by inflating prediction sets to near the full 34-class label space. This is the project's core trustworthiness finding: strong raw accuracy and good OOD separation (Phase 3) do not by themselves mean a confidence score or a coverage guarantee can be trusted off-distribution.
+
+## Phase 7: web app
+
+Upload a leaf photo in the browser and get one of three answers: the condition with its calibrated confidence, "Not confident enough", or "Unrecognised image". The backend (`src/croptrust/app/`) runs the evaluated layers with the measured values, re-fitting nothing:
+
+1. backbone forward pass (the Phase 2 checkpoint);
+2. familiarity gate: k-NN distance (k = 10) to the training features, against the Phase 5 certified k-NN threshold → "Unrecognised image" if it fails;
+3. certified confidence threshold: max softmax probability against the Phase 5 certified MSP threshold → "Not confident enough" if it fails;
+4. otherwise the class, with its Phase 4 temperature-scaled confidence.
+
+Run locally (CPU is fine), from the repo root:
+
+```powershell
+pip install -r requirements.txt
+python -m croptrust.app --arch convnext --checkpoint <path>\best.pt --feature-bank <path>\phase3-features\convnext
+# open http://127.0.0.1:8000
+```
+
+`--feature-bank` is the Phase 3 feature cache folder for the same model (`rows.csv` + `features.npy`; only its `fit_train` rows are used). Use `--arch vit` with the ViT-Small checkpoint and cache. `--demo` starts an untrained stand-in model to try the page without a checkpoint; its results carry a "Demo model" tag.
 
 ## Dataset citations
 
