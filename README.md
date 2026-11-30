@@ -10,7 +10,7 @@ Advanced Algorithms course project. Built in phases. Every phase is run and chec
 | 4 | Temperature scaling, split conformal prediction | **Done. Run on Kaggle (Tesla T4) for both models via `notebooks/phase4_kaggle.ipynb`. See results below.** |
 | 5 | Selective classification, threshold optimisation | risk-coverage/AURC baseline done as part of Phase 4; choosing operating thresholds not started |
 | 6 | Comparative experiments | not started |
-| 7 | Web app (upload, classify or abstain) | **Web app implemented (`python -m croptrust.app`); tested with a stand-in model. Not yet run with the trained checkpoints.** |
+| 7 | Web app (upload, classify or abstain) | **Done. Run locally with the real ConvNeXt-Tiny checkpoint; verified live on in-distribution, near-OOD and far-OOD images. See below.** |
 | 8 | Documentation, tests, viva preparation | not started |
 
 Approved decisions: `configs/decisions.md`. Revised design and limitations: `docs/EXPERIMENTAL_DESIGN.md`.
@@ -253,9 +253,11 @@ The central result: both models are accurate and well-calibrated in-distribution
 Upload a leaf photo in the browser and get one of three answers: the condition with its calibrated confidence, "Not confident enough", or "Unrecognised image". The backend (`src/croptrust/app/`) runs the evaluated layers with the measured values, re-fitting nothing:
 
 1. backbone forward pass (the Phase 2 checkpoint);
-2. familiarity gate: k-NN distance (k = 10) to the training features, against the Phase 5 certified k-NN threshold → "Unrecognised image" if it fails;
-3. certified confidence threshold: max softmax probability against the Phase 5 certified MSP threshold → "Not confident enough" if it fails;
+2. familiarity gate: k-NN distance (k = 10) to the training features, against the certified k-NN threshold (`reports/phase5/fixed_rule_certification_<arch>.json`) → "Unrecognised image" if it fails;
+3. certified confidence: the 95% LAC conformal prediction set (`croptrust.conformal`, temperature-scaled probabilities) must be a singleton → "Not confident enough" if it has more than one class;
 4. otherwise the class, with its Phase 4 temperature-scaled confidence.
+
+(This replaced an earlier MSP-threshold version of step 3: that threshold turned out to be degenerate — see `configs/decisions.md`, 2026-12-01 — and barely rejected real-world OOD input. See Phase 5 below.)
 
 Run locally (CPU is fine), from the repo root:
 
@@ -266,6 +268,16 @@ python -m croptrust.app --arch convnext --checkpoint <path>\best.pt --feature-ba
 ```
 
 `--feature-bank` is the Phase 3 feature cache folder for the same model (`rows.csv` + `features.npy`; only its `fit_train` rows are used). Use `--arch vit` with the ViT-Small checkpoint and cache. `--demo` starts an untrained stand-in model to try the page without a checkpoint; its results carry a "Demo model" tag.
+
+**Verified live** with the real ConvNeXt-Tiny checkpoint and feature bank on three real images:
+
+| Image | True label | App result |
+|---|---|---|
+| PlantVillage Apple scab (in-distribution) | Apple scab | ✅ Predicted: Apple scab, 99.9% confidence |
+| PlantVillage Apple Black rot (near-OOD, held-out class) | Apple Black rot | ✅ Correctly flagged "Unrecognised image" |
+| Cassava (far-OOD, unfamiliar crop) | not a trained class | ✅ Correctly flagged "Unrecognised image" |
+
+The in-distribution class is still answered confidently and correctly; the near-OOD and far-OOD images, which an earlier (degenerate) version of the confidence gate used to answer confidently and *incorrectly*, are now both correctly refused.
 
 ## Dataset citations
 
