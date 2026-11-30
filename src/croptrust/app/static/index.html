@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CropTrust: classify a leaf</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#16201B; --muted:#56615B; --line:#E2E6E0; --ground:#F5F6F3; --green:#1E6B47; --green-bg:#E7F2EC; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ground); color:var(--ink); font:15px/1.5 Inter, system-ui, sans-serif; }
+  header { background:#fff; border-bottom:1px solid var(--line); }
+  .bar { max-width:1200px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; gap:12px; }
+  .mark { width:36px; height:36px; border-radius:10px; background:var(--green); display:flex; align-items:center; justify-content:center; }
+  .brand, h1, .title { font-family:'Space Grotesk', Inter, sans-serif; font-weight:600; }
+  .brand { font-size:19px; letter-spacing:-.01em; }
+  main { max-width:640px; margin:0 auto; padding:40px 24px 56px; display:flex; flex-direction:column; gap:24px; }
+  .intro { text-align:center; }
+  h1 { margin:0 0 6px; font-size:30px; letter-spacing:-.02em; line-height:1.2; }
+  .intro p { margin:0; color:var(--muted); }
+  .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px; display:flex; flex-direction:column; gap:14px; }
+  .frame { border-radius:12px; overflow:hidden; aspect-ratio:4/3; background:#EEF1EC; display:flex; align-items:center; justify-content:center; text-align:center; color:var(--muted); }
+  .frame.drag { outline:2px dashed var(--green); outline-offset:-2px; background:var(--green-bg); }
+  .frame img { width:100%; height:100%; object-fit:cover; display:block; }
+  .file { position:absolute; width:1px; height:1px; opacity:0; overflow:hidden; }
+  .upload { min-height:44px; display:flex; align-items:center; justify-content:center; gap:8px; border-radius:10px; font-weight:600; cursor:pointer; background:var(--green); color:#fff; }
+  .file:focus-visible + .upload { outline:3px solid var(--green); outline-offset:3px; }
+  .result { border-radius:14px; padding:20px; display:flex; gap:16px; align-items:flex-start; }
+  .result .icon { width:40px; height:40px; border-radius:12px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .result .body { display:flex; flex-direction:column; gap:4px; min-width:0; flex:1; }
+  .eyebrow { font-size:12px; font-weight:600; letter-spacing:.06em; }
+  .title { font-size:28px; line-height:1.2; }
+  .note { font-size:14px; }
+  .tag { font-size:11px; font-weight:600; color:#6B4600; background:#FFF3DE; border-radius:6px; padding:2px 8px; flex-shrink:0; }
+  .ok { background:var(--green-bg); } .ok .icon { background:var(--green); } .ok .eyebrow { color:#14512F; } .ok .note { color:#2D4A3A; }
+  .unsure { background:#FFF3DE; } .unsure .icon { background:#8A5A00; } .unsure .eyebrow { color:#6B4600; } .unsure .note { color:#5A4416; } .unsure .tag { background:#fff; }
+  .unfamiliar { background:#E9EEF7; } .unfamiliar .icon { background:#2F4B7C; } .unfamiliar .eyebrow { color:#243C66; } .unfamiliar .note { color:#2E3E5A; }
+  .working { background:#fff; border:1px solid var(--line); border-radius:14px; padding:22px; display:flex; align-items:center; gap:14px; font-weight:500; }
+  .spin { width:24px; height:24px; border-radius:50%; border:3px solid #D5E8DC; border-top-color:var(--green); animation:spin .8s linear infinite; flex-shrink:0; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .error { margin:0; color:#8A3B12; background:#FCEDE4; border-radius:10px; padding:10px 12px; font-size:14px; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l7-7"/></svg></div>
+  <div class="brand">CropTrust</div>
+</div></header>
+
+<main>
+  <div class="intro">
+    <h1>Classify a leaf</h1>
+    <p>Upload a photo of a leaf to identify its condition.</p>
+  </div>
+
+  <section class="card" aria-label="Image">
+    <div class="frame" id="frame">
+      <span id="placeholder">Drop a leaf photo here</span>
+      <img id="preview" alt="Uploaded leaf photo" hidden>
+    </div>
+    <div>
+      <input class="file" type="file" id="file" accept="image/*">
+      <label class="upload" for="file">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+        Upload photo
+      </label>
+    </div>
+    <p class="error" id="error" role="alert" hidden></p>
+  </section>
+
+  <section aria-label="Result" aria-live="polite">
+    <div class="working" id="working" hidden><span class="spin"></span>Classifying…</div>
+
+    <div class="result ok" id="r-predicted" hidden>
+      <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+      <div class="body"><span class="eyebrow">PREDICTION</span><span class="title" id="label"></span><span class="note">Calibrated confidence <strong id="conf"></strong>.</span></div>
+      <span class="tag demo-tag" hidden>Demo model</span>
+    </div>
+
+    <div class="result unsure" id="r-unsure" hidden>
+      <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 18h.01"/></svg></span>
+      <div class="body"><span class="eyebrow">NOT CLASSIFIED</span><span class="title">Not confident enough</span><span class="note">Please consult an expert for this leaf.</span></div>
+      <span class="tag demo-tag" hidden>Demo model</span>
+    </div>
+
+    <div class="result unfamiliar" id="r-unfamiliar" hidden>
+      <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/><path d="M9 9l4 4M13 9l-4 4"/></svg></span>
+      <div class="body"><span class="eyebrow">NOT CLASSIFIED</span><span class="title">Unrecognised image</span><span class="note">This doesn't look like a leaf CropTrust can classify.</span></div>
+      <span class="tag demo-tag" hidden>Demo model</span>
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const results = ["r-predicted", "r-unsure", "r-unfamiliar"];
+function show(id) { ["working", ...results].forEach((x) => ($(x).hidden = x !== id)); }
+function fail(msg) { show(null); $("error").textContent = msg; $("error").hidden = false; }
+
+async function classify(file) {
+  if (!file) return;
+  $("error").hidden = true;
+  if (!file.type.startsWith("image/")) return fail("Please choose an image file (JPG, PNG or WebP).");
+  $("preview").src = URL.createObjectURL(file);
+  $("preview").hidden = false; $("placeholder").hidden = true;
+  show("working");
+  const body = new FormData(); body.append("file", file);
+  try {
+    const res = await fetch("/api/classify", { method: "POST", body });
+    const data = await res.json();
+    if (!res.ok) return fail(data.detail || "Something went wrong. Please try again.");
+    document.querySelectorAll(".demo-tag").forEach((t) => (t.hidden = !data.demo));
+    if (data.status === "predicted") {
+      $("label").textContent = data.crop + " · " + data.condition;
+      $("conf").textContent = data.confidence >= 0.9995 ? ">99.9%" : (data.confidence * 100).toFixed(1) + "%";
+    }
+    show("r-" + data.status);
+  } catch (e) {
+    fail("Could not reach the CropTrust server. Is it still running?");
+  }
+}
+
+$("file").addEventListener("change", (e) => { classify(e.target.files[0]); e.target.value = ""; });
+const frame = $("frame");
+frame.addEventListener("dragover", (e) => { e.preventDefault(); frame.classList.add("drag"); });
+frame.addEventListener("dragleave", () => frame.classList.remove("drag"));
+frame.addEventListener("drop", (e) => { e.preventDefault(); frame.classList.remove("drag"); classify(e.dataTransfer.files[0]); });
+</script>
+</body>
+</html>
