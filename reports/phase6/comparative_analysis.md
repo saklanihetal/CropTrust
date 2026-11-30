@@ -389,7 +389,48 @@ shift, nor does it establish group-level or farm-level guarantees.
 OOD acceptance coverage is reported separately because the evaluated
 OOD samples do not have labels available for selective-risk measurement.
 
-Digital Green was not included in this Phase 5 threshold evaluation
+Digital Green was subsequently evaluated under the existing Phase 5 certified ID thresholds; see Section 12.5.
 because its per-image feature cache was unavailable during this run.
 Its earlier Phase 3 and Phase 4 results remain in their respective
 reports and are not replaced by this evaluation.
+
+
+### 12.5 Digital Green evaluation under certified ID thresholds
+
+Digital Green was evaluated as an unfamiliar-crop OOD dataset using the
+677 images retained by the Phase 3 manifest. The existing Phase 5 operating
+thresholds were applied unchanged; no threshold was selected or tuned using
+Digital Green images.
+
+| Architecture | Method | Accepted images | Acceptance coverage | Applied threshold |
+|---|---|---:|---:|---:|
+| convnext | MSP | 393/677 | 0.5805 | 0.390331 |
+| convnext | energy | 369/677 | 0.5451 | 4.934162 |
+| convnext | knn | 278/677 | 0.4106 | -1.153599 |
+| convnext | mahalanobis | 386/677 | 0.5702 | -6490.072266 |
+| vit | MSP | 512/677 | 0.7563 | 0.268973 |
+| vit | energy | 677/677 | 1.0000 | 3.906895 |
+| vit | knn | 667/677 | 0.9852 | -1.174403 |
+| vit | mahalanobis | 53/677 | 0.0783 | -2139.719727 |
+
+![Digital Green acceptance coverage](fig_phase5_digigreen_coverage.png)
+
+The results show substantial differences between architectures and scoring
+methods. ConvNeXt acceptance coverage ranges from 0.4106 (kNN) to 0.5805
+(MSP). ViT acceptance coverage ranges from 0.0783 (Mahalanobis) to 1.0000
+(Energy). In particular, ViT Energy accepts every evaluated Digital Green
+image, whereas ViT Mahalanobis rejects most of them. This demonstrates that
+OOD acceptance behaviour depends strongly on both the representation and
+the scoring method.
+
+These values are acceptance coverage under thresholds selected and
+independently certified using in-distribution calibration data. They are
+not Digital Green accuracy, OOD error rates, or an independent risk
+certification on Digital Green. The dataset has no approved mapping to the
+PlantVillage label space, so selective accuracy and selective risk are not
+defined for these images.
+
+The evaluation population follows the existing Phase 3 exclusion policy:
+Digital Green crops overlapping PlantVillage were not treated as far-OOD
+without an approved label correspondence. The results therefore describe
+the 677 retained images, not every image in the raw Digital Green collection.
