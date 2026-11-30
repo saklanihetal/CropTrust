@@ -1,0 +1,9 @@
+architecture,method,dataset,samples,accepted,coverage,known_label_samples,accepted_known,selective_accuracy,selective_risk
+convnext,MSP,far_ood_digigreen,677,393,0.5805022156573116,0,0,,
+convnext,energy,far_ood_digigreen,677,369,0.5450516986706057,0,0,,
+convnext,knn,far_ood_digigreen,677,278,0.41063515509601184,0,0,,
+convnext,mahalanobis,far_ood_digigreen,677,386,0.5701624815361891,0,0,,
+vit,MSP,far_ood_digigreen,677,512,0.7562776957163959,0,0,,
+vit,energy,far_ood_digigreen,677,677,1.0,0,0,,
+vit,knn,far_ood_digigreen,677,667,0.9852289512555391,0,0,,
+vit,mahalanobis,far_ood_digigreen,677,53,0.07828655834564253,0,0,,

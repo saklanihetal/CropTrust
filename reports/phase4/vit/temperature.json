@@ -1,0 +1,6 @@
+{
+  "arch": "vit",
+  "temperature": 0.9787606110233386,
+  "protocol": "T fitted on fit_val (PlantVillage val split); q_hat fitted on fit_calib.",
+  "n_fit": 5021
+}
