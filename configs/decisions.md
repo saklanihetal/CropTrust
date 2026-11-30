@@ -71,3 +71,17 @@ The following settings preserve the original experimental design:
 
 These settings are documented separately from the Phase 4 calibration protocol and Phase 5 selective-classification operating-threshold decisions.
 
+## 2026-12-01: Phase 5 operating rule replaced (degenerate original thresholds)
+
+The 8 single-score thresholds in `reports/phase5/all_method_certification.csv` (one per scoring method × model) were found to be **degenerate**: `select_threshold`'s 5% target risk never binds on in-distribution data (~99.5% accurate), so the maximum-coverage search always collapses to the single least-familiar calibration score. All 8 certified configurations had 100% selection coverage — the target never actually constrained anything. In practice this meant the Phase 7 app's confidence gate (MSP) barely rejected real-world OOD input: ~64-97% of Cassava images and ~29-54% of external Plant Pathology images were still accepted and given a confident (often wrong) answer, architecture-dependent.
+
+**Replacement rule**, certified in `src/croptrust/phase5_fixed_rule.py` (`reports/phase5/fixed_rule_certification_<arch>.json`):
+1. **Familiarity gate**: k-NN distance (k = 10) to the training features, threshold = the 5th percentile of the *selection* half's familiar scores (keeps ~95% of familiar images, independent of any accuracy target — the same quantity as the FPR@95%TPR numbers already measured in Phase 3, using only familiar images, no OOD data involved in setting it).
+2. **Answer only if the 95% LAC conformal prediction set has exactly one class**; q̂ is refit on the selection half only (Phase 4's own `fit_calib`-based q̂ is untouched) so certifying on the disjoint certification half isn't optimistic.
+
+Both models certify cleanly at the original 5% target risk (ConvNeXt: 0 errors, 0.13% risk bound; ViT: 2 errors, 0.28% risk bound), with 92-95% of in-distribution images still answered. Applied unchanged to every evaluation group: ~0% false acceptance on Plant Pathology, Cassava, Digital Green and COCO (vs. 29-97% before); near-OOD answer rate ~20-29% (the honest residual weakness — this is strictly harder than far-OOD by design, not a new problem).
+
+**Caveat, stated plainly**: this rule was chosen *after* seeing the Phase 3/4 OOD and domain-shift results (the k-NN familiarity gate's quantile and the two-step structure were picked because they worked well there). The far-OOD/near-OOD numbers above are therefore an **evaluation of a rule informed by that data**, not an independent, blind guarantee the way the in-distribution certification is (the in-distribution 5% risk bound *is* a genuine, independently-certified guarantee, since it only uses the disjoint certification half). The original 8-threshold results are kept in `reports/phase5/` for the record, not deleted.
+
+The Phase 7 app (`src/croptrust/app/service.py`) now uses this rule instead of the single MSP threshold.
+

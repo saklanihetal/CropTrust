@@ -434,3 +434,9 @@ The evaluation population follows the existing Phase 3 exclusion policy:
 Digital Green crops overlapping PlantVillage were not treated as far-OOD
 without an approved label correspondence. The results therefore describe
 the 677 retained images, not every image in the raw Digital Green collection.
+
+### 12.6 Addendum (2026-12-01): the 8 thresholds above were degenerate
+
+The 8 single-score certifications in sections 12.1-12.5 were found to be degenerate: `select_threshold`'s 5% target risk never binds on in-distribution data, so every one of them collapsed to 100% selection coverage -- the target never actually constrained the threshold. In practice this meant the Phase 7 app's confidence gate (MSP) barely rejected real-world OOD input (see `configs/decisions.md`, 2026-12-01 entry, for the full account).
+
+Both models have since been re-certified under a replacement two-step rule (k-NN familiarity gate at the 95th-percentile-of-familiar-scores, answer only if the 95% LAC conformal set is a singleton; `src/croptrust/phase5_fixed_rule.py`, `reports/phase5/fixed_rule_certification_<arch>.json`, `reports/phase5/fixed_rule_report_<arch>.md`). Both certify cleanly at 5% target risk with 92-95% of in-distribution images answered, and -- applied unchanged, no retuning -- give roughly 0% false acceptance on Plant Pathology, Cassava, Digital Green and COCO (vs. 29-97% under the old rule), with near-OOD answer rate around 20-29%. This is the rule the Phase 7 app actually runs. The original sections 12.1-12.5 are kept for the record, not deleted.

@@ -1,0 +1,19 @@
+{
+  "arch": "convnext",
+  "rule": "knn_familiarity_gate + lac_95pct_singleton",
+  "seed": 42,
+  "temperature": 1.1544801596630052,
+  "knn_threshold": -0.6565291047096252,
+  "knn_familiar_quantile": 5,
+  "conformal_qhat": 0.006292501237577186,
+  "n_selection": 2445,
+  "n_certification": 2452,
+  "n_answered": 2303,
+  "answer_rate": 0.9392332789559543,
+  "n_errors": 0,
+  "empirical_risk": 0.0,
+  "risk_upper_bound": 0.0012999499350524854,
+  "target_risk": 0.05,
+  "alpha": 0.05,
+  "certified": true
+}
