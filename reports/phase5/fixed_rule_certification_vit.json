@@ -1,0 +1,19 @@
+{
+  "arch": "vit",
+  "rule": "knn_familiarity_gate + lac_95pct_singleton",
+  "seed": 42,
+  "temperature": 0.9787606110233386,
+  "knn_threshold": -0.6363946437835694,
+  "knn_familiar_quantile": 5,
+  "conformal_qhat": 0.04530689605689253,
+  "n_selection": 2445,
+  "n_certification": 2452,
+  "n_answered": 2287,
+  "answer_rate": 0.9327079934747146,
+  "n_errors": 2,
+  "empirical_risk": 0.0008745080891998251,
+  "risk_upper_bound": 0.0027502769432026747,
+  "target_risk": 0.05,
+  "alpha": 0.05,
+  "certified": true
+}

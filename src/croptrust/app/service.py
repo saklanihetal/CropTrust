@@ -6,11 +6,19 @@ measured there (nothing is re-fitted here):
 1. Backbone (ConvNeXt-Tiny or ViT-Small checkpoint from Phase 2): logits and penultimate
    features, exactly as croptrust.extract_features computes them.
 2. Familiarity gate: k-NN distance (k = 10, L2-normalised features, croptrust.ood_scores)
-   to the training-split features, compared with the Phase 5 certified k-NN threshold.
-   Fails -> "unfamiliar" (no label is returned).
-3. Certified confidence threshold: maximum softmax probability compared with the Phase 5
-   certified MSP threshold (5% target risk). Fails -> "unsure" (no label is returned).
-4. Otherwise "predicted": the class, with its temperature-scaled confidence (Phase 4 T).
+   to the training-split features, compared with the certified k-NN threshold (the 5th
+   percentile of familiar-image scores; croptrust.phase5_fixed_rule). Fails -> "unfamiliar".
+3. Certified confidence: a label is only returned if the 95% LAC conformal prediction set
+   (temperature-scaled probabilities, Phase 4 T; q-hat from croptrust.phase5_fixed_rule) has
+   exactly one class. More than one class in the set -> "unsure" (no label is returned).
+4. Otherwise "predicted": that one class, with its temperature-scaled confidence (Phase 4 T).
+
+This replaces an earlier version of this gate (single-score MSP threshold from
+reports/phase5/all_method_certification.csv): that threshold's 5% target risk never bound on
+in-distribution data, so it degenerated to "accept everything" and barely rejected real-world
+far-OOD input (e.g. ~64-97% of Cassava images were still accepted, architecture-dependent). The
+two-step rule here is what's actually certified in reports/phase5/fixed_rule_certification_
+<arch>.json, and what this service runs. See configs/decisions.md for the dated record.
 """
 from __future__ import annotations
 
@@ -21,6 +29,8 @@ from pathlib import Path
 
 import numpy as np
 
+from croptrust.calibration import softmax
+from croptrust.conformal import lac_sets
 from croptrust.ood_scores import KNNDistanceScorer
 
 ARCH_MODEL_NAMES = {
@@ -42,21 +52,15 @@ def pretty_label(raw: str) -> tuple[str, str]:
 @dataclass
 class Thresholds:
     temperature: float
-    knn: float   # certified threshold on the k-NN score (score = -distance; accept if score >= knn)
-    msp: float   # certified threshold on the maximum softmax probability (accept if msp >= msp)
+    knn: float      # certified k-NN familiarity floor (accept if score >= knn)
+    qhat: float      # certified LAC conformal quantile (singleton set required to answer)
 
     @classmethod
     def from_reports(cls, arch: str, reports_dir: Path) -> "Thresholds":
-        t = json.loads((reports_dir / "phase4" / arch / "temperature.json").read_text(encoding="utf-8"))
-        cert = {}
-        with open(reports_dir / "phase5" / "all_method_certification.csv", newline="", encoding="utf-8") as f:
-            for row in csv.DictReader(f):
-                if row["architecture"] == arch:
-                    cert[row["method"].lower()] = float(row["threshold"])
-        missing = {"msp", "knn"} - set(cert)
-        if missing:
-            raise ValueError(f"no Phase 5 threshold for {arch}: {sorted(missing)}")
-        return cls(temperature=float(t["temperature"]), knn=cert["knn"], msp=cert["msp"])
+        cert = json.loads(
+            (reports_dir / "phase5" / f"fixed_rule_certification_{arch}.json").read_text(encoding="utf-8"))
+        return cls(temperature=float(cert["temperature"]), knn=float(cert["knn_threshold"]),
+                   qhat=float(cert["conformal_qhat"]))
 
 
 def load_feature_bank(path: Path) -> np.ndarray:
@@ -120,26 +124,20 @@ class CropTrustService:
             pooled = self.model.forward_head(f, pre_logits=True).float().cpu().numpy()
         return logits, pooled
 
-    @staticmethod
-    def _softmax(z: np.ndarray, t: float = 1.0) -> np.ndarray:
-        z = z.astype(np.float64) / t
-        z -= z.max()
-        e = np.exp(z)
-        return e / e.sum()
-
     def classify(self, image) -> dict:
         logits, feats = self._forward(image)
         th = self.thresholds
         knn_score = float(self.knn.score(feats)[0])
-        msp = float(self._softmax(logits).max())
-        p = self._softmax(logits, th.temperature)
+        p = softmax(logits[None, :], th.temperature)[0]
+        pred_set = lac_sets(p[None, :], th.qhat)[0]
+        set_size = int(pred_set.sum())
         k = int(p.argmax())
         out = {"arch": self.arch, "demo": self.demo,
-               "scores": {"knn_distance": -knn_score, "knn_limit": -th.knn, "msp": msp,
-                          "msp_threshold": th.msp, "temperature": th.temperature}}
+               "scores": {"knn_distance": -knn_score, "knn_limit": -th.knn,
+                          "conformal_set_size": set_size, "temperature": th.temperature}}
         if knn_score < th.knn:
             return {**out, "status": "unfamiliar"}
-        if msp < th.msp:
+        if set_size != 1:
             return {**out, "status": "unsure"}
         crop, cond = pretty_label(self.idx_to_class[k])
         return {**out, "status": "predicted", "class": self.idx_to_class[k], "crop": crop,

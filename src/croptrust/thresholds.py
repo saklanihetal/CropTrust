@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import warnings
+
 import numpy as np
 from scipy.stats import beta
 
@@ -52,6 +54,16 @@ def select_threshold(scores, correct, target_risk):
                     "coverage": float(n / len(scores)),
                     "empirical_risk": float(risk),
                 }
+
+    if best["coverage"] == 1.0:
+        warnings.warn(
+            "select_threshold: selected coverage is 100% -- the target_risk never bound, so "
+            "this threshold is degenerate (it is just the minimum observed score, not a "
+            "constraint derived from target_risk). This typically happens when empirical "
+            "accuracy is already far above (1 - target_risk); see "
+            "croptrust.phase5_fixed_rule for a rule that doesn't degenerate this way.",
+            stacklevel=2,
+        )
 
     return best
 

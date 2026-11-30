@@ -50,7 +50,7 @@ def setup(tmp_path_factory):
 def test_thresholds_are_the_measured_ones():
     t = Thresholds.from_reports("convnext", REPORTS)
     assert t.temperature == pytest.approx(1.15448, rel=1e-4)
-    assert t.msp == pytest.approx(0.390331, rel=1e-5) and t.knn == pytest.approx(-1.153599, rel=1e-5)
+    assert t.knn == pytest.approx(-0.656529, rel=1e-5) and t.qhat == pytest.approx(0.0062925, rel=1e-4)
 
 
 def test_pretty_label():
