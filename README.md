@@ -284,9 +284,47 @@ The page has two tabs:
 
 The in-distribution class is still answered confidently and correctly; the near-OOD and far-OOD images, which an earlier (degenerate) version of the confidence gate used to answer confidently and *incorrectly*, are now both correctly refused.
 
+## Phase 9: performance on unseen farms
+
+Phases 3-6 could only test an *unseen-domain* substitute, because none of the five original datasets says which farm a photo came from. Phase 9 tests real farms, using public field datasets that record the farm or site of every photo (`src/croptrust/field_data.py`):
+
+| Preset | Dataset | Farm id from | Classes vs. our 34 |
+|---|---|---|---|
+| `cm_corn` | Corn leaf pests, Cameroon plantations ([Mendeley ymvghfcww7](https://data.mendeley.com/datasets/ymvghfcww7), CC BY 4.0, 1,308 images) | file name (`field_code - condition - stage - date - seq`) | S healthy → trained; M2 Helminthosporium leaf blight → Northern Leaf Blight (trained; `--m2-as-novel` to unmap); M1/M3 insect pests → never seen |
+| `bd_corn` | Seasonal Corn Leaf Disease, Natore, Bangladesh ([Mendeley vy629dngm8](https://data.mendeley.com/datasets/vy629dngm8/1), CC BY 4.0, 2,943 images) | metadata table if it has a site column, else photo GPS (EXIF, ~1 km), else capture month | Healthy, Gray leaf spot → trained; Common rust → held-out; Bacterial leaf streak, MCMV → never seen |
+
+Segmented/augmented copies are skipped (they are derived from the originals and would leak a held-out farm into training). `--inventory-only` prints exactly what was found per class and farm before anything runs.
+
+`src/croptrust/phase9_unseen_farms.py` then measures two things:
+
+- **A. Zero-shot:** the deployed model and the certified Phase 5 rule, unchanged, on every farm.
+- **B. Leave-one-farm-out adaptation:** each farm is held out in turn. The classifier head is re-fitted on frozen backbone features (PlantVillage + the *other* farms' photos of trained classes, anchored to the original head), the trust rule is re-fitted and re-certified on both domains (k-NN bank + threshold, temperature, conformal q̂, Clopper-Pearson), and only then is the held-out farm scored. Never-seen conditions are never used for fitting, so their answer rate is a real test of withholding. Each fold also re-scores PlantVillage test, near-OOD and far-OOD to check nothing regressed.
+
+Run it locally (CPU is fine, a few minutes). Download both datasets from Mendeley ("Download All"), extract them, then from the repo root:
+
+```powershell
+# 1. check what was found (classes, farms) before running anything
+python -m croptrust.phase9_unseen_farms --arch convnext --checkpoint <path>\best.pt `
+    --phase3-cache <path>\phase3-features\convnext `
+    --field cm_corn=data\field\cm_corn --field bd_corn=data\field\bd_corn --inventory-only
+
+# 2. run (then repeat with --arch vit and the ViT checkpoint + cache)
+python -m croptrust.phase9_unseen_farms --arch convnext --checkpoint <path>\best.pt `
+    --phase3-cache <path>\phase3-features\convnext `
+    --field cm_corn=data\field\cm_corn --field bd_corn=data\field\bd_corn
+
+# 3. run the app with the farm-adapted rule
+python -m croptrust.app --arch convnext --checkpoint <path>\best.pt `
+    --feature-bank <path>\phase3-features\convnext --adapted reports\phase9\convnext\adapted_rule.npz
+```
+
+`--phase3-cache` is the same folder as the app's `--feature-bank`, and must contain `logits.npy` as well as `rows.csv` and `features.npy`. Outputs go to `reports/phase9/<arch>/`: `report.md`, `summary.json`, `zero_shot_by_site.csv`, `lofo_by_site.csv`, `lofo_certification.csv`, `lofo_plantvillage_check.csv`, `field_inventory.csv` and `adapted_rule.npz` (fitted on all farms, for the app). Once `summary.json` exists, the app's Model report shows the farm-level numbers instead of the substitute. If a dataset yields only one identifiable farm, it is still scored zero-shot, but it cannot be held out.
+
 ## Dataset citations
 
 - Mohanty, Hughes & Salathé (2016). Using deep learning for image-based plant disease detection. *Front. Plant Sci.* 7:1419. PlantVillage, CC-BY-SA-3.0 as stated on the HF card.
 - Mwebaze et al. (2019). iCassava 2019 Fine-Grained Visual Categorization Challenge. arXiv:1908.02900. Cassava data is used under the Kaggle competition rules.
 - Thapa et al. (2020). The Plant Pathology Challenge 2020 data set to classify foliar disease of apples. *Appl. Plant Sci.* 8(9):e11390. Used under the Kaggle competition rules.
+- Tchokogoué, Noumsi, Atemkeng Teufack & Fono (2024). A Dataset for Early Detection of Corn Leaf Pests in Precision Agriculture. Mendeley Data, doi:10.17632/ymvghfcww7, CC BY 4.0 (Phase 9).
+- Ahmad (2025). Seasonal Corn Leaf Disease Dataset: A Multi-Year Collection for Robust Analysis. Mendeley Data, doi:10.17632/vy629dngm8.1, CC BY 4.0 (Phase 9).
 - Digital Green (2026). Crop Disease Expert Annotations. Hugging Face `DigiGreen/Crop_Disease_Images`, CC-BY-4.0.

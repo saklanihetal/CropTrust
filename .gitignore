@@ -50,3 +50,6 @@ reports/phase3/*/scores.npz
 # Cached model outputs (large; kept as private Kaggle Datasets)
 reports/phase3/features/
 reports/phase4/features_val/
+
+# Phase 9 field-photo feature cache (regenerated from the images)
+reports/phase9/*/field_features/
