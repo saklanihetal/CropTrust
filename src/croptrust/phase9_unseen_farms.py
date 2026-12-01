@@ -163,12 +163,79 @@ def recover_head(feats: np.ndarray, logits: np.ndarray, n: int = 6000) -> tuple[
     return W, b
 
 
+def _device():
+    try:
+        import torch
+        return "cuda" if torch.cuda.is_available() else "cpu"
+    except ImportError:
+        return "cpu"
+
+
+def _unit(x: np.ndarray) -> np.ndarray:
+    return x / np.clip(np.linalg.norm(x, axis=1, keepdims=True), 1e-12, None)
+
+
+def topk_distances(queries: np.ndarray, bank_unit: np.ndarray, k: int, batch: int = 4096) -> np.ndarray:
+    """(n_query, k) smallest L2 distances from unit-normalised queries to a unit-normalised bank,
+    ascending. Same distance as croptrust.ood_scores.KNNDistanceScorer (sqrt(2 - 2 cos))."""
+    q = _unit(queries.astype(np.float32))
+    k = min(k, len(bank_unit))
+    out = np.empty((len(q), k), np.float32)
+    dev = _device()
+    if dev == "cuda":
+        import torch
+        B = torch.from_numpy(bank_unit).to(dev)
+        for i in range(0, len(q), batch):
+            sims = torch.from_numpy(q[i:i + batch]).to(dev) @ B.T
+            top = torch.topk(sims, k, dim=1).values                      # largest cos = smallest dist
+            out[i:i + batch] = torch.sqrt(torch.clamp(2 - 2 * top, min=0)).cpu().numpy()
+        return out
+    for i in range(0, len(q), batch):
+        d = np.sqrt(np.clip(2 - 2 * (q[i:i + batch] @ bank_unit.T), 0, None))
+        part = np.partition(d, k - 1, axis=1)[:, :k]
+        out[i:i + batch] = np.sort(part, axis=1)
+    return out
+
+
+class MergedKNN:
+    """k-NN familiarity score against PlantVillage fit_train + (optionally) field photos.
+    The PlantVillage part never changes between folds, so each query set's top-k distances to
+    it are computed once and cached; per fold only the distances to the small field bank are
+    added. The k-th smallest of (PlantVillage top-k U field distances) is exactly the k-th
+    nearest neighbour in the combined bank, i.e. the same score as KNNDistanceScorer fitted on
+    the concatenation."""
+
+    _pv_cache: dict = {}
+
+    def __init__(self, pv_bank: np.ndarray, field_bank: np.ndarray | None = None, k: int = 10):
+        self.k = k
+        self.pv_unit = _unit(pv_bank.astype(np.float32))
+        self.pv_key = (pv_bank.shape, float(pv_bank[:50].sum()), float(pv_bank[-50:].sum()))
+        self.field_unit = None if field_bank is None or not len(field_bank) else _unit(field_bank.astype(np.float32))
+
+    def _pv_topk(self, X: np.ndarray) -> np.ndarray:
+        import hashlib
+        key = (self.pv_key, X.shape, hashlib.blake2b(np.ascontiguousarray(X).tobytes(), digest_size=16).hexdigest())
+        if key not in MergedKNN._pv_cache:
+            MergedKNN._pv_cache[key] = topk_distances(X, self.pv_unit, self.k)
+        return MergedKNN._pv_cache[key]
+
+    def score(self, X: np.ndarray) -> np.ndarray:
+        if not len(X):
+            return np.zeros(0)
+        d = self._pv_topk(X)
+        if self.field_unit is not None:
+            d = np.concatenate([d, topk_distances(X, self.field_unit, self.k)], axis=1)
+        k = min(self.k, d.shape[1])
+        return -np.partition(d, k - 1, axis=1)[:, k - 1].astype(np.float64)
+
+
 @dataclass
 class Rule:
     W: np.ndarray
     b: np.ndarray
     temperature: float
-    knn: KNNDistanceScorer
+    knn: "MergedKNN | KNNDistanceScorer"
     knn_threshold: float
     qhat: float
 
@@ -187,11 +254,12 @@ def fit_head(W0, b0, X_pv, y_pv, X_f, y_f, steps: int = 300, lr: float = 1e-3,
     import torch
 
     torch.manual_seed(SEED)
-    W = torch.tensor(W0, requires_grad=True)
-    b = torch.tensor(b0, requires_grad=True)
-    W0t, b0t = torch.tensor(W0), torch.tensor(b0)
-    Xp, yp = torch.tensor(X_pv), torch.tensor(y_pv, dtype=torch.long)
-    Xf, yf = torch.tensor(X_f), torch.tensor(y_f, dtype=torch.long)
+    dev = _device()
+    W = torch.tensor(W0, device=dev, requires_grad=True)
+    b = torch.tensor(b0, device=dev, requires_grad=True)
+    W0t, b0t = torch.tensor(W0, device=dev), torch.tensor(b0, device=dev)
+    Xp, yp = torch.tensor(X_pv, device=dev), torch.tensor(y_pv, dtype=torch.long, device=dev)
+    Xf, yf = torch.tensor(X_f, device=dev), torch.tensor(y_f, dtype=torch.long, device=dev)
     opt = torch.optim.Adam([W, b], lr=lr)
     ce = torch.nn.functional.cross_entropy
     for _ in range(steps):
@@ -200,7 +268,7 @@ def fit_head(W0, b0, X_pv, y_pv, X_f, y_f, steps: int = 300, lr: float = 1e-3,
             + anchor * (((W - W0t) ** 2).sum() + ((b - b0t) ** 2).sum())
         loss.backward()
         opt.step()
-    return W.detach().numpy(), b.detach().numpy()
+    return W.detach().cpu().numpy(), b.detach().cpu().numpy()
 
 
 def _split_field(labels: np.ndarray, seed: int = SEED) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
@@ -250,15 +318,14 @@ def fit_rule(pv: PVData, W0, b0, Xf_head=None, yf_head=None, Xf_sel=None, yf_sel
     F = pv.c.feats
     if Xf_head is not None and len(Xf_head):
         W, b = fit_head(W0, b0, F[pv.tr], pv.y(pv.tr), Xf_head, yf_head)
-        bank = np.vstack([F[pv.tr], Xf_head])
+        knn = MergedKNN(F[pv.tr], Xf_head)
     else:
-        W, b, bank = W0, b0, F[pv.tr]
+        W, b, knn = W0, b0, MergedKNN(F[pv.tr])
     lg = lambda X: X @ W.T + b  # noqa: E731
     has_sel = Xf_sel is not None and len(Xf_sel)
     t_logits = np.vstack([lg(F[pv.val])] + ([lg(Xf_sel)] if has_sel else []))
     t_y = np.concatenate([pv.y(pv.val)] + ([yf_sel] if has_sel else []))
     T = float(fit_temperature(t_logits, t_y))
-    knn = KNNDistanceScorer(k=10).fit(bank)
     tau = float(np.percentile(knn.score(F[pv.sel]), KNN_Q))
     qhat = float(conformal_quantile(lac_scores(softmax(lg(F[pv.sel]), T), pv.y(pv.sel)), ALPHA))
     if has_sel:
@@ -335,7 +402,7 @@ def run(arch: str, pv_cache: Cache, field: Cache, cert: dict, out_dir: Path,
     inv.to_csv(out_dir / "field_inventory.csv", index=False)
 
     # A. zero-shot: the deployed rule (Phase 5 values, original head and bank)
-    zs = Rule(W0, b0, float(cert["temperature"]), KNNDistanceScorer(k=10).fit(pv_cache.feats[pv.tr]),
+    zs = Rule(W0, b0, float(cert["temperature"]), MergedKNN(pv_cache.feats[pv.tr]),
               float(cert["knn_threshold"]), float(cert["conformal_qhat"]))
     zrows = []
     for site, idx in rows.groupby("site").groups.items():
