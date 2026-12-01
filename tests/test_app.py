@@ -126,3 +126,42 @@ def test_report_endpoint(setup):
     rep = client.get("/api/report").json()
     assert rep["arch"] == "convnext" and rep["criteria"][1]["facts"][2][1] == "0 of 25,757"
     assert "Model report" in client.get("/").text
+
+
+def test_adapted_rule_is_used(setup, tmp_path):
+    d, cache = setup
+    base = CropTrustService("convnext", d / "best.pt", cache, REPORTS, device="cpu")
+    W = np.zeros((len(CLASSES), base.model.num_features), np.float32)
+    b = np.zeros(len(CLASSES), np.float32); b[1] = 50.0      # adapted head always says class 1
+    np.savez(tmp_path / "a.npz", W=W, b=b, temperature=1.0, knn_threshold=-10.0, qhat=0.05,
+             field_bank=np.ones((3, base.model.num_features), np.float32), classes=np.array(CLASSES))
+    svc = CropTrustService("convnext", d / "best.pt", cache, REPORTS, device="cpu", adapted=tmp_path / "a.npz")
+    assert svc.bank_size == 8 + 3 and svc.thresholds.knn == -10.0
+    r = svc.classify(_img(3))
+    assert r["adapted"] and r["status"] == "predicted" and r["class"] == CLASSES[1]
+    np.savez(tmp_path / "bad.npz", W=W, b=b, temperature=1.0, knn_threshold=-10.0, qhat=0.05,
+             field_bank=np.ones((3, base.model.num_features), np.float32), classes=np.array(CLASSES[::-1]))
+    with pytest.raises(ValueError):
+        CropTrustService("convnext", d / "best.pt", cache, REPORTS, device="cpu", adapted=tmp_path / "bad.npz")
+
+
+def test_report_uses_phase9_when_present(tmp_path):
+    import shutil
+
+    from croptrust.app.report import build_report
+
+    rep = tmp_path / "reports"
+    shutil.copytree(REPORTS / "phase3", rep / "phase3"); shutil.copytree(REPORTS / "phase4", rep / "phase4")
+    shutil.copytree(REPORTS / "phase5", rep / "phase5")
+    (rep / "phase9" / "convnext").mkdir(parents=True)
+    (rep / "phase9" / "convnext" / "summary.json").write_text(json.dumps({
+        "n_images": 1300, "datasets": {"cm_corn": {"images": 1300, "sites": 6, "site_source": ["file_name"]}},
+        "zero_shot": {"trained": {"n": 700, "answered": 7, "answer_rate": 0.01, "accuracy_answered": 0.57}},
+        "lofo": {"n_folds": 6, "folds_certified": 6, "max_risk_upper_bound": 0.01,
+                 "adapted": {"trained": {"n": 700, "answered": 560, "answer_rate": 0.8, "accuracy_answered": 0.95},
+                             "novel": {"n": 600, "answered": 30, "answer_rate": 0.05}},
+                 "zero_shot_same_farms": {}, "plantvillage_check_mean": {}}}))
+    farms = build_report("convnext", rep)["criteria"][3]
+    assert farms["status"] == "met" and farms["headline"] == 0.95
+    assert dict(farms["facts"])["Folds certified"] == "6 / 6"
+    assert build_report("vit", rep)["criteria"][3]["status"] == "substitute"   # no ViT run yet

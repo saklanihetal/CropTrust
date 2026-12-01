@@ -252,7 +252,7 @@ async function loadReport() {
         <div><div class="big"></div><div class="foot"></div></div><p class="sum"></p><dl class="facts"></dl>`;
       el.querySelector(".name").textContent = c.title;
       el.querySelector(".big").textContent = headline(c);
-      el.querySelector(".foot").textContent = CAPTION[c.key] || "";
+      el.querySelector(".foot").textContent = c.caption || CAPTION[c.key] || "";
       el.querySelector(".sum").textContent = c.summary;
       el.querySelector(".facts").replaceChildren(...c.facts.map(([k, v]) => { const d = document.createElement("div"); const dt = document.createElement("dt"); const dd = document.createElement("dd"); dt.textContent = k; dd.textContent = v; d.append(dt, dd); return d; }));
       return el;

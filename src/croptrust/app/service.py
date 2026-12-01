@@ -81,7 +81,8 @@ def load_feature_bank(path: Path) -> np.ndarray:
 
 class CropTrustService:
     def __init__(self, arch: str, checkpoint: Path | None, feature_bank: Path | None,
-                 reports_dir: Path = Path("reports"), device: str | None = None, demo: bool = False):
+                 reports_dir: Path = Path("reports"), device: str | None = None, demo: bool = False,
+                 adapted: Path | None = None):
         import timm
         import torch
 
@@ -108,6 +109,17 @@ class CropTrustService:
         self.idx_to_class = {v: k for k, v in self.class_to_idx.items()}
         self.transform = build_transforms(224, train=False)
         bank = self._demo_bank() if demo else load_feature_bank(feature_bank)
+        # Phase 9 farm-adapted rule (optional): re-fitted head, field photos added to the k-NN
+        # bank, and the re-certified thresholds. The backbone is unchanged.
+        self.adapted = None
+        if adapted is not None:
+            z = np.load(adapted, allow_pickle=False)
+            if list(z["classes"]) != [self.idx_to_class[i] for i in range(len(self.idx_to_class))]:
+                raise ValueError(f"{adapted} was fitted for different classes than this checkpoint")
+            self.adapted = {"W": z["W"], "b": z["b"]}
+            bank = np.vstack([bank, z["field_bank"]])
+            self.thresholds = Thresholds(temperature=float(z["temperature"]), knn=float(z["knn_threshold"]),
+                                         qhat=float(z["qhat"]))
         self.knn = KNNDistanceScorer(k=10).fit(bank)
         self.bank_size = len(bank)
 
@@ -127,6 +139,8 @@ class CropTrustService:
 
     def classify(self, image) -> dict:
         logits, feats = self._forward(image)
+        if self.adapted is not None:
+            logits = (feats @ self.adapted["W"].T + self.adapted["b"])[0]
         th = self.thresholds
         knn_score = float(self.knn.score(feats)[0])
         p = softmax(logits[None, :], th.temperature)[0]
@@ -142,7 +156,7 @@ class CropTrustService:
             "conformal_set_size": set_size,      # classes in the 95% prediction set
             "confident": familiar and set_size == 1,
         }
-        out = {"arch": self.arch, "demo": self.demo, "checks": checks,
+        out = {"arch": self.arch, "demo": self.demo, "adapted": self.adapted is not None, "checks": checks,
                "scores": {"knn_distance": -knn_score, "knn_limit": -th.knn,
                           "conformal_set_size": set_size, "temperature": th.temperature}}
         if not familiar:

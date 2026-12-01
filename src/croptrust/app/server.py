@@ -30,13 +30,14 @@ def create_app(service):
 
     @app.get("/api/health")
     def health():
-        return {"ok": True, "arch": service.arch, "demo": service.demo, "feature_bank": service.bank_size}
+        return {"ok": True, "arch": service.arch, "demo": service.demo, "feature_bank": service.bank_size,
+                "adapted": service.adapted is not None}
 
     @app.get("/api/report")
     def report():
         from croptrust.app.report import build_report
 
-        return build_report(service.arch, service.reports_dir)
+        return build_report(service.arch, service.reports_dir, adapted=service.adapted is not None)
 
     @app.post("/api/classify")
     async def classify(file: UploadFile = File(...)):
@@ -60,6 +61,8 @@ def main(argv=None) -> int:
     ap.add_argument("--feature-bank", type=Path,
                     help="Phase 3 feature cache folder (rows.csv + features.npy) or a .npy of training features")
     ap.add_argument("--reports", type=Path, default=Path("reports"), help="repo reports/ (Phase 4 T, Phase 5 thresholds)")
+    ap.add_argument("--adapted", type=Path,
+                    help="Phase 9 farm-adapted rule (reports/phase9/<arch>/adapted_rule.npz)")
     ap.add_argument("--demo", action="store_true", help="untrained stand-in model, to try the app without a checkpoint")
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8000)
@@ -69,7 +72,7 @@ def main(argv=None) -> int:
 
     from croptrust.app.service import CropTrustService
 
-    service = CropTrustService(a.arch, a.checkpoint, a.feature_bank, a.reports, demo=a.demo)
-    print(f"CropTrust ({a.arch}{', DEMO' if a.demo else ''}) on http://{a.host}:{a.port}")
+    service = CropTrustService(a.arch, a.checkpoint, a.feature_bank, a.reports, demo=a.demo, adapted=a.adapted)
+    print(f"CropTrust ({a.arch}{', DEMO' if a.demo else ''}{', farm-adapted' if a.adapted else ''}) on http://{a.host}:{a.port}")
     uvicorn.run(create_app(service), host=a.host, port=a.port, log_level="warning")
     return 0

@@ -28,7 +28,7 @@ def _rows(path: Path) -> list[dict]:
         return list(csv.DictReader(f))
 
 
-def build_report(arch: str, reports_dir: Path) -> dict:
+def build_report(arch: str, reports_dir: Path, adapted: bool = False) -> dict:
     r = Path(reports_dir)
     p4 = json.loads((r / "phase4" / arch / "summary.json").read_text(encoding="utf-8"))
     cert = json.loads((r / "phase5" / f"fixed_rule_certification_{arch}.json").read_text(encoding="utf-8"))
@@ -92,22 +92,60 @@ def build_report(arch: str, reports_dir: Path) -> dict:
                  ["ECE field photos, before → after", f"{ece(pp, 'uncalibrated'):.4f} → {ece(pp, 'temperature_scaled'):.4f}"],
                  ["95% conformal coverage (familiar)", _pct(lac95["coverage"]) if lac95 else "n/a"],
              ]},
-            {"key": "farms", "title": "Performance on unseen farms", "status": "substitute",
-             "headline": p4["accuracy"][pp], "headline_kind": "percent",
-             "summary": "No public dataset releases farm identifiers, so unseen-domain field photos stand in: "
-                        "Plant Pathology 2020 orchard photos of apple scab and cedar rust, diseases the model was "
-                        "trained on. The model alone is often wrong there; the trust rule withholds instead.",
-             "facts": [
-                 ["Field photos", f"{int(p4['n'][pp]):,}"],
-                 ["Accuracy without the trust rule", _pct(p4["accuracy"][pp])],
-                 ["Answered with the trust rule", _pct(float(rule[pp]["answer_rate"]))],
-                 ["Farm-level test", "Not possible: no farm IDs in public data"],
-             ]},
+            _farms_card(r, arch, p4, rule, pp, adapted),
         ],
         "groups": groups,
         "rule": {"knn_quantile": cert["knn_familiar_quantile"], "alpha": cert["alpha"],
                  "temperature": cert["temperature"], "certified": cert["certified"]},
     }
+
+
+def _farms_card(r: Path, arch: str, p4: dict, rule: dict, pp: str, adapted: bool) -> dict:
+    """Unseen farms: the Phase 9 farm-level results if they have been run, else the substitute."""
+    f9 = r / "phase9" / arch / "summary.json"
+    if f9.exists():
+        s = json.loads(f9.read_text(encoding="utf-8"))
+        n_sites = sum(d["sites"] for d in s["datasets"].values())
+        zs = s["zero_shot"].get("trained", {})
+        lo = s.get("lofo")
+        facts = [["Field photos / farms", f"{s['n_images']:,} / {n_sites}"],
+                 ["Deployed model: answered, accuracy", f"{_pct(zs.get('answer_rate', 0))}, "
+                  + (_pct(zs['accuracy_answered']) if zs.get("accuracy_answered") is not None else "n/a")]]
+        if lo:
+            ad = lo["adapted"].get("trained", {})
+            nov = lo["adapted"].get("novel", lo["adapted"].get("heldout", {}))
+            facts += [["Adapted on other farms: answered", _pct(ad.get("answer_rate", 0))],
+                      ["Adapted: accuracy when answered", _pct(ad["accuracy_answered"], 1)
+                       if ad.get("accuracy_answered") is not None else "n/a"],
+                      ["Untrained conditions answered", _pct(nov.get("answer_rate", 0)) if nov else "n/a"],
+                      ["Folds certified", f"{lo['folds_certified']} / {lo['n_folds']}"]]
+            head = ad.get("accuracy_answered")
+            summary = (f"Leave-one-farm-out over {lo['n_folds']} farms: each farm is scored by a model adapted "
+                       "only on the other farms' photos (re-fitted head and re-certified trust rule, same "
+                       "backbone), and compared with the deployed model.")
+            status, kind = "met", "percent"
+        else:
+            head, summary = zs.get("accuracy_answered"), ("Deployed model scored per farm. Only one farm was "
+                                                          "identified, so no leave-one-farm-out adaptation.")
+            status, kind = "met", "percent"
+        card = {"key": "farms", "title": "Performance on unseen farms", "status": status,
+                "headline": head if head is not None else zs.get("answer_rate", 0), "headline_kind": kind,
+                "summary": summary, "facts": facts,
+                "caption": "accuracy on held-out farms" if lo else "accuracy when answered"}
+        if adapted:
+            card["summary"] += " The app is running the farm-adapted rule."
+        return card
+    return {"key": "farms", "title": "Performance on unseen farms", "status": "substitute",
+            "headline": p4["accuracy"][pp], "headline_kind": "percent",
+            "summary": "No public dataset releases farm identifiers, so unseen-domain field photos stand in: "
+                       "Plant Pathology 2020 orchard photos of apple scab and cedar rust, diseases the model was "
+                       "trained on. The model alone is often wrong there; the trust rule withholds instead.",
+            "facts": [
+                ["Field photos", f"{int(p4['n'][pp]):,}"],
+                ["Accuracy without the trust rule", _pct(p4["accuracy"][pp])],
+                ["Answered with the trust rule", _pct(float(rule[pp]["answer_rate"]))],
+                ["Farm-level test", "Run Phase 9 (croptrust.phase9_unseen_farms)"],
+            ]}
 
 
 def _pct(x: float, digits: int = 1) -> str:

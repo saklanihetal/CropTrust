@@ -85,3 +85,13 @@ Both models certify cleanly at the original 5% target risk (ConvNeXt: 0 errors, 
 
 The Phase 7 app (`src/croptrust/app/service.py`) now uses this rule instead of the single MSP threshold.
 
+
+## 2026-12-01: Phase 9, farm-level evaluation (replaces the unseen-domain substitute)
+
+"Performance on unseen farms" was previously evaluated only through an unseen-domain substitute (Plant Pathology 2020), because none of the five original datasets has farm identifiers. Phase 9 adds two public CC BY 4.0 corn field datasets that do record farm/site (Cameroon corn-pest plantations, farm id in every file name; Natore, Bangladesh seasonal corn, site from metadata/EXIF). They are used for evaluation and for a leave-one-farm-out adaptation of the head and trust layer only; the Phase 2 backbones are not retrained.
+
+Decisions, recorded before the run:
+- Label mapping: Cameroon S → Corn healthy; Cameroon M2 (Helminthosporium leaf blight) → Corn Northern Leaf Blight (Exserohilum turcicum, formerly Helminthosporium turcicum), with `--m2-as-novel` available if the curators' definition turns out to be Southern leaf blight; Bangladesh Healthy / Gray_leaf_spot → the matching trained classes; Bangladesh Common_rust is our held-out near-OOD class; pests, Bacterial leaf streak and MCMV are unmapped (never seen).
+- Segmented and augmented copies are excluded (derived from originals; would leak held-out farms).
+- Adaptation fold: held-out farm fully excluded; other farms' trained-class photos split 50/25/25 per class into head + k-NN bank / selection (T, threshold, q̂) / certification. k-NN threshold = min of the PlantVillage and field 5th percentiles; q̂ = max of the two domains' LAC quantiles (per-domain 95% coverage). Head re-fit: Adam, 300 full-batch steps, lr 1e-3, L2 anchor 1e-3 to the original head, equal weight on the PlantVillage and field cross-entropy. These values were fixed before seeing any field result and must not be tuned on held-out farms.
+- Reported per farm and pooled: zero-shot vs adapted answer rate and accuracy on trained conditions; answer rate on untrained conditions; certification per fold; PlantVillage re-check per fold.
