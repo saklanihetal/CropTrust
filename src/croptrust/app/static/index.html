@@ -76,6 +76,56 @@
   .meter i { display:block; height:100%; }
   .scroll { overflow-x:auto; }
   .foot { font-size:13px; color:var(--muted); margin:0; }
+  main.mid { max-width:880px; }
+  .drop { border-radius:12px; border:1.5px dashed #C9D3CC; background:#F8FAF7; padding:28px 16px; display:flex; flex-direction:column; align-items:center; gap:6px; text-align:center; }
+  .drop.drag { border-color:var(--green); background:var(--green-bg); }
+  .drop .hint { color:var(--muted); font-size:13px; }
+  .pick { margin-top:6px; min-height:44px; padding:0 22px; display:inline-flex; align-items:center; gap:8px; border-radius:10px; font-weight:600; cursor:pointer; background:var(--green); color:#fff; }
+  .file:focus-visible + .drop .pick { outline:3px solid var(--green); outline-offset:3px; }
+  .qline { margin:0; color:var(--muted); font-size:14px; text-align:center; }
+  #cards { display:flex; flex-direction:column; gap:20px; }
+  .pcard { background:#fff; border:1px solid var(--line); border-radius:16px; overflow:hidden; }
+  .phead { display:flex; align-items:center; gap:14px; padding:16px 18px; border-bottom:1px solid #EDF0EB; }
+  .thumb { width:56px; height:56px; border-radius:10px; overflow:hidden; background:var(--green-bg); flex-shrink:0; }
+  .thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+  .pmeta { display:flex; flex-direction:column; min-width:0; flex:1; }
+  .pnum { font-size:12px; font-weight:600; letter-spacing:.06em; color:var(--muted); }
+  .pname { font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .pstat { color:var(--muted); font-size:14px; display:inline-flex; align-items:center; gap:8px; }
+  .pstat .spin { width:16px; height:16px; border-width:2.5px; }
+  .layers { padding:6px 18px 4px; }
+  .layer { display:grid; grid-template-columns:32px minmax(0,1fr); gap:12px; padding:14px 0; border-bottom:1px solid #EDF0EB; }
+  .lnum { width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:600; background:var(--green-bg); color:#14512F; }
+  .lnum.pass { background:var(--green); color:#fff; } .lnum.failc { background:#A8432A; color:#fff; } .lnum.skip { background:#EDF0EB; color:#6B756F; }
+  .lbody { display:flex; flex-direction:column; gap:8px; min-width:0; }
+  .lhead { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 12px; }
+  .lname { font-weight:600; } .lwhat { color:var(--muted); font-size:13px; }
+  .crow { display:grid; grid-template-columns:minmax(0,1fr) minmax(80px,200px) 60px; align-items:center; gap:10px; font-size:14px; }
+  .crow .lab { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#3E4C46; }
+  .crow.top .lab, .crow.top .val { font-weight:600; color:var(--ink); }
+  .crow .val { text-align:right; font-variant-numeric:tabular-nums; color:var(--muted); }
+  .pbar { height:8px; border-radius:4px; background:#EDF0EB; overflow:hidden; display:block; }
+  .pbar i { display:block; height:100%; border-radius:4px; background:#9DB8A7; }
+  .crow.top .pbar i { background:var(--green); }
+  .dist { position:relative; height:8px; border-radius:4px; background:#EDF0EB; }
+  .dist i { position:absolute; left:0; top:0; bottom:0; border-radius:4px; }
+  .dist b { position:absolute; top:-4px; bottom:-4px; width:2px; background:var(--ink); }
+  .dtext { color:#3E4C46; font-size:14px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .chip { display:inline-flex; align-items:center; gap:8px; border:1px solid #C9D9CF; background:#F3F8F5; border-radius:999px; padding:4px 12px; font-size:14px; }
+  .chip span { color:var(--muted); font-variant-numeric:tabular-nums; }
+  .skipped { color:#6B756F; font-size:14px; }
+  .final { display:flex; gap:14px; align-items:flex-start; padding:18px; margin:12px 18px 18px; border-radius:12px; }
+  .final .ficon { width:38px; height:38px; border-radius:11px; flex-shrink:0; display:flex; align-items:center; justify-content:center; }
+  .final .fbody { display:flex; flex-direction:column; gap:2px; min-width:0; }
+  .final .feye { font-size:12px; font-weight:600; letter-spacing:.06em; }
+  .final .ftitle { font-family:'Space Grotesk', Inter, sans-serif; font-weight:600; font-size:24px; line-height:1.25; }
+  .final .fnote { font-size:14px; color:#3E4C46; }
+  .final.ok { background:var(--green-bg); } .final.ok .ficon { background:var(--green); } .final.ok .feye { color:#14512F; }
+  .final.unsure { background:var(--amber-bg); } .final.unsure .ficon { background:var(--amber); } .final.unsure .feye { color:#6B4600; }
+  .final.unfamiliar { background:var(--blue-bg); } .final.unfamiliar .ficon { background:var(--blue); } .final.unfamiliar .feye { color:#243C66; }
+  .ferr { margin:12px 18px 18px; }
+  .ptag { font-size:11px; font-weight:600; color:#6B4600; background:var(--amber-bg); border-radius:6px; padding:2px 8px; }
   [hidden] { display:none !important; }
 </style>
 </head>
@@ -89,58 +139,28 @@
   </nav>
 </div></header>
 
-<main id="v-classify" role="tabpanel" aria-labelledby="t-classify">
+<main id="v-classify" class="mid" role="tabpanel" aria-labelledby="t-classify">
   <div class="intro">
-    <h1>Classify a leaf</h1>
-    <p>Upload a photo of a leaf to identify its condition.</p>
+    <h1>Classify leaves</h1>
+    <p>Add one or more leaf photos. Each one is checked layer by layer before a prediction is given.</p>
   </div>
 
-  <section class="card" aria-label="Image">
-    <div class="frame" id="frame">
-      <span id="placeholder">Drop a leaf photo here</span>
-      <img id="preview" alt="Uploaded leaf photo" hidden>
-    </div>
-    <div>
-      <input class="file" type="file" id="file" accept="image/*">
-      <label class="upload" for="file">
+  <section class="card" aria-label="Add photos">
+    <input class="file" type="file" id="file" accept="image/*" multiple>
+    <div class="drop" id="drop">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1E6B47" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg>
+      <span style="font-weight:500">Drop leaf photos here</span>
+      <span class="hint">JPG, PNG or WebP. Several at once is fine; they are classified one after another.</span>
+      <label class="pick" for="file">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
-        Upload photo
+        Choose photos
       </label>
     </div>
     <p class="error" id="error" role="alert" hidden></p>
+    <p class="qline" id="qline">No photos yet</p>
   </section>
 
-  <section aria-label="Result" aria-live="polite">
-    <div class="working" id="working" hidden><span class="spin"></span>Classifying…</div>
-
-    <div class="result ok" id="r-predicted" hidden>
-      <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
-      <div class="body"><span class="eyebrow">PREDICTION</span><span class="title" id="label"></span><span class="note">Calibrated confidence <strong id="conf"></strong>.</span></div>
-      <span class="tag demo-tag" hidden>Demo model</span>
-    </div>
-
-    <div class="result unsure" id="r-unsure" hidden>
-      <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 18h.01"/></svg></span>
-      <div class="body"><span class="eyebrow">NOT CLASSIFIED</span><span class="title">Not confident enough</span><span class="note">Please consult an expert for this leaf.</span>
-        <span class="note" id="cand-head"></span><ul class="cands" id="cands"></ul></div>
-      <span class="tag demo-tag" hidden>Demo model</span>
-    </div>
-
-    <div class="result unfamiliar" id="r-unfamiliar" hidden>
-      <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/><path d="M9 9l4 4M13 9l-4 4"/></svg></span>
-      <div class="body"><span class="eyebrow">NOT CLASSIFIED</span><span class="title">Unrecognised image</span><span class="note">This doesn't look like a leaf CropTrust can classify.</span></div>
-      <span class="tag demo-tag" hidden>Demo model</span>
-    </div>
-
-    <div class="checks" id="checks" hidden>
-      <h3>Trust checks</h3>
-      <ol>
-        <li><span class="dot" id="c1-dot"></span><div><div class="what" id="c1-what"></div><div class="detail" id="c1-detail"></div></div></li>
-        <li><span class="dot" id="c2-dot"></span><div><div class="what" id="c2-what"></div><div class="detail" id="c2-detail"></div></div></li>
-        <li><span class="dot" id="c3-dot"></span><div><div class="what" id="c3-what"></div><div class="detail" id="c3-detail"></div></div></li>
-      </ol>
-    </div>
-  </section>
+  <section id="cards" aria-label="Results" aria-live="polite"></section>
 </main>
 
 <main id="v-report" class="wide" role="tabpanel" aria-labelledby="t-report" hidden>
@@ -164,70 +184,147 @@
 <script>
 const $ = (id) => document.getElementById(id);
 const pct = (x, d = 1) => (100 * x).toFixed(d) + "%";
-const results = ["r-predicted", "r-unsure", "r-unfamiliar"];
-function show(id) { ["working", ...results].forEach((x) => ($(x).hidden = x !== id)); $("checks").hidden = !results.includes(id); }
-function fail(msg) { show(null); $("error").textContent = msg; $("error").hidden = false; }
-function check(n, state, what, detail) {
-  const dot = $("c" + n + "-dot");
-  dot.className = "dot " + (state === true ? "pass" : state === false ? "failc" : "skip");
-  dot.textContent = state === true ? "✓" : state === false ? "✕" : "–";
-  dot.setAttribute("aria-label", state === true ? "passed" : state === false ? "failed" : "not reached");
-  $("c" + n + "-what").textContent = what; $("c" + n + "-detail").textContent = detail;
-}
+const prob = (p) => (p >= 0.9995 ? ">99.9%" : pct(p));
 const label = (c) => c.crop + " · " + c.condition;
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+const ICON = {
+  ok: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>',
+  unsure: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 18h.01"/></svg>',
+  unfamiliar: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/><path d="M9 9l4 4M13 9l-4 4"/></svg>',
+};
 
-function renderChecks(d) {
-  const c = d.checks;
-  check(1, c.familiar, c.familiar ? "Familiar image" : "Unfamiliar image",
-    `Distance to the closest training images ${c.knn_distance.toFixed(2)}, limit ${c.knn_limit.toFixed(2)}. 95% of known leaf photos fall within this limit.`);
-  if (!c.familiar) {
-    check(2, null, "Single confident condition", "Not checked: the image was not familiar.");
-    check(3, null, "Calibrated confidence", "Not reported for unfamiliar images.");
-    return;
+// ---- queue: photos are sent one at a time to the existing /api/classify ----
+const queue = [];          // {num, file, url, status: waiting|running|done|failed, card, data}
+let running = false, counter = 0;
+
+function addFiles(list) {
+  const files = Array.from(list || []);
+  if (!files.length) return;
+  const images = files.filter((f) => f.type.startsWith("image/"));
+  const skipped = files.length - images.length;
+  $("error").hidden = !skipped;
+  if (skipped) $("error").textContent = skipped + (skipped === 1 ? " file was" : " files were") + " not an image and skipped.";
+  for (const f of images) {
+    const item = { num: ++counter, file: f, url: URL.createObjectURL(f), status: "waiting" };
+    item.card = buildCard(item);
+    $("cards").appendChild(item.card);
+    queue.push(item);
   }
-  const n = c.conformal_set_size;
-  check(2, n === 1, n === 1 ? "Single confident condition" : "No single confident condition",
-    n === 1 ? "The 95% prediction set contains exactly one condition."
-            : n === 0 ? "No condition reached the 95% certainty level."
-                      : `The 95% prediction set contains ${n} conditions, so the model can't choose between them.`);
-  if (d.status === "predicted") check(3, true, "Calibrated confidence", "Temperature-scaled so that the stated confidence matches observed accuracy on held-out data.");
-  else check(3, null, "Calibrated confidence", "No label is given, so no confidence is reported.");
+  updateLine(); pump();
 }
 
-async function classify(file) {
-  if (!file) return;
-  $("error").hidden = true;
-  if (!file.type.startsWith("image/")) return fail("Please choose an image file (JPG, PNG or WebP).");
-  $("preview").src = URL.createObjectURL(file);
-  $("preview").hidden = false; $("placeholder").hidden = true;
-  show("working");
-  const body = new FormData(); body.append("file", file);
+async function pump() {
+  if (running) return;
+  const item = queue.find((q) => q.status === "waiting");
+  if (!item) return;
+  running = true; item.status = "running"; setStatus(item); updateLine();
   try {
+    const body = new FormData(); body.append("file", item.file);
     const res = await fetch("/api/classify", { method: "POST", body });
     const data = await res.json();
-    if (!res.ok) return fail(data.detail || "Something went wrong. Please try again.");
-    document.querySelectorAll(".demo-tag").forEach((t) => (t.hidden = !data.demo));
-    if (data.status === "predicted") {
-      $("label").textContent = label(data);
-      $("conf").textContent = data.confidence >= 0.9995 ? ">99.9%" : pct(data.confidence);
-    }
-    if (data.status === "unsure") {
-      const cs = data.candidates || [];
-      $("cand-head").textContent = cs.length ? (data.candidates_in_set ? "Possible conditions to check:" : "Closest matches (below the certainty level):") : "";
-      $("cands").replaceChildren(...cs.map((c) => { const li = document.createElement("li"); const b = document.createElement("b"); b.textContent = label(c); li.append(b, " (" + pct(c.probability) + ")"); return li; }));
-    }
-    show("r-" + data.status);
-    if (data.checks) renderChecks(data);
+    if (!res.ok) throw new Error(data.detail || "Something went wrong.");
+    item.status = "done"; item.data = data; renderResult(item);
   } catch (e) {
-    fail("Could not reach the CropTrust server. Is it still running?");
+    item.status = "failed";
+    renderError(item, e instanceof TypeError ? "Could not reach the CropTrust server. Is it still running?" : e.message);
   }
+  setStatus(item); running = false; updateLine(); pump();
 }
 
-$("file").addEventListener("change", (e) => { classify(e.target.files[0]); e.target.value = ""; });
-const frame = $("frame");
-frame.addEventListener("dragover", (e) => { e.preventDefault(); frame.classList.add("drag"); });
-frame.addEventListener("dragleave", () => frame.classList.remove("drag"));
-frame.addEventListener("drop", (e) => { e.preventDefault(); frame.classList.remove("drag"); classify(e.dataTransfer.files[0]); });
+function updateLine() {
+  const n = queue.length, c = (s) => queue.filter((q) => q.status === s).length;
+  if (!n) { $("qline").textContent = "No photos yet"; return; }
+  const parts = [c("done") + " classified"];
+  if (c("running")) parts.push(c("running") + " in progress");
+  if (c("waiting")) parts.push(c("waiting") + " waiting");
+  if (c("failed")) parts.push(c("failed") + " failed");
+  $("qline").textContent = n + (n === 1 ? " photo · " : " photos · ") + parts.join(" · ");
+}
+
+// ---- one card per photo ----
+function buildCard(item) {
+  const card = el("article", "pcard");
+  const head = el("div", "phead");
+  const thumb = el("div", "thumb"); const img = el("img"); img.src = item.url; img.alt = item.file.name; thumb.append(img);
+  const meta = el("div", "pmeta"); meta.append(el("span", "pnum", "INPUT " + item.num), el("span", "pname", item.file.name));
+  item.statusEl = el("span", "pstat");
+  item.demoEl = el("span", "ptag", "Demo model"); item.demoEl.hidden = true;
+  head.append(thumb, meta, item.demoEl, item.statusEl);
+  card.append(head);
+  setStatus(item);
+  return card;
+}
+function setStatus(item) {
+  const s = item.statusEl; s.replaceChildren();
+  if (item.status === "waiting") s.textContent = "Waiting";
+  else if (item.status === "running") { s.append(el("span", "spin"), "Classifying"); }
+}
+function layer(n, state, name, what) {
+  const row = el("div", "layer");
+  const num = el("span", "lnum" + (state ? " " + state : ""), String(n));
+  num.setAttribute("aria-label", "Layer " + n + (state === "pass" ? ", passed" : state === "failc" ? ", failed" : state === "skip" ? ", not reached" : ""));
+  const body = el("div", "lbody");
+  const h = el("div", "lhead"); h.append(el("span", "lname", name), el("span", "lwhat", what));
+  body.append(h); row.append(num, body);
+  return { row, body };
+}
+function classRows(top) {
+  const box = el("div"); box.style.cssText = "display:flex;flex-direction:column;gap:6px";
+  top.forEach((c, i) => {
+    const r = el("div", "crow" + (i === 0 ? " top" : ""));
+    const bar = el("span", "pbar"); const fill = el("i"); fill.style.width = Math.max(c.probability * 100, 1.5).toFixed(1) + "%"; bar.append(fill);
+    r.append(el("span", "lab", label(c)), bar, el("span", "val", prob(c.probability)));
+    box.append(r);
+  });
+  return box;
+}
+function renderResult(item) {
+  const d = item.data, L = d.layers;
+  item.demoEl.hidden = !d.demo;
+  const wrap = el("div", "layers");
+  // Layer 1: backbone
+  let l = layer(1, "", "ConvNeXt-Tiny", "Raw class probabilities");
+  l.body.append(classRows(L.backbone.top)); wrap.append(l.row);
+  // Layer 2: familiarity
+  const fam = L.familiarity, scale = Math.max(fam.limit * 2.4, fam.distance * 1.1);
+  l = layer(2, fam.passed ? "pass" : "failc", "Familiarity check (k-NN)", fam.passed ? "Familiar image" : "Unfamiliar image");
+  const bar = el("div", "dist"); const fill = el("i"); const mark = el("b");
+  fill.style.width = Math.min(100, fam.distance / scale * 100).toFixed(1) + "%"; fill.style.background = fam.passed ? "var(--green)" : "#A8432A";
+  mark.style.left = (fam.limit / scale * 100).toFixed(1) + "%"; bar.append(fill, mark);
+  l.body.append(bar, el("span", "dtext", "Distance to nearest training images " + fam.distance.toFixed(2) + " · certified limit " + fam.limit.toFixed(2)));
+  wrap.append(l.row);
+  // Layer 3: temperature scaling
+  l = layer(3, L.calibrated.reached ? "" : "skip", "Temperature scaling", "Calibrated probabilities");
+  l.body.append(L.calibrated.reached ? classRows(L.calibrated.top) : el("span", "skipped", "Not reached: the image did not pass the familiarity check."));
+  wrap.append(l.row);
+  // Layer 4: conformal set
+  const cs = L.conformal, k = cs.set.length;
+  l = layer(4, !cs.reached ? "skip" : cs.passed ? "pass" : "failc", "Conformal prediction (95%)",
+            !cs.reached ? "Conditions in the set" : k === 1 ? "1 condition in the set" : k + " conditions in the set");
+  if (!cs.reached) l.body.append(el("span", "skipped", "Not reached: the image did not pass the familiarity check."));
+  else if (!k) l.body.append(el("span", "skipped", "No condition reached the 95% certainty level."));
+  else { const chips = el("div", "chips"); cs.set.forEach((c) => { const ch = el("span", "chip", label(c)); ch.append(el("span", null, prob(c.probability))); chips.append(ch); }); l.body.append(chips); }
+  wrap.append(l.row);
+  // Final prediction
+  const kind = d.status === "predicted" ? "ok" : d.status;
+  const fin = el("div", "final " + kind);
+  const icon = el("span", "ficon"); icon.innerHTML = ICON[kind];
+  const fb = el("div", "fbody"); fb.append(el("span", "feye", "FINAL PREDICTION"));
+  if (d.status === "predicted") fb.append(el("span", "ftitle", d.crop + " · " + d.condition), el("span", "fnote", "Calibrated confidence " + prob(d.confidence) + "."));
+  else if (d.status === "unsure") fb.append(el("span", "ftitle", "Not confident enough"), el("span", "fnote", "More than one condition is still possible. Please consult an expert."));
+  else fb.append(el("span", "ftitle", "Unrecognised image"), el("span", "fnote", "This doesn't look like a leaf CropTrust can classify."));
+  fin.append(icon, fb);
+  item.card.append(wrap, fin);
+}
+function renderError(item, msg) {
+  const p = el("p", "error ferr", msg); p.setAttribute("role", "alert"); item.card.append(p);
+}
+
+$("file").addEventListener("change", (e) => { addFiles(e.target.files); e.target.value = ""; });
+const drop = $("drop");
+drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("drag"); });
+drop.addEventListener("dragleave", () => drop.classList.remove("drag"));
+drop.addEventListener("drop", (e) => { e.preventDefault(); drop.classList.remove("drag"); addFiles(e.dataTransfer.files); });
 
 // ---- report ----
 let reportLoaded = false;
