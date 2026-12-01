@@ -207,3 +207,26 @@ def test_cache_without_fit_val(tmp_path):
     s = run("convnext", pv2, field, {"temperature": base.temperature, "knn_threshold": base.knn_threshold,
                                      "conformal_qhat": base.qhat}, tmp_path / "o")
     assert "selection" in s["temperature_fitted_on"] and s["lofo"]["adapted"]["trained"]["accuracy_answered"] > 0.9
+
+
+def test_extract_leaves_out_damaged_images(tmp_path):
+    torch = pytest.importorskip("torch")
+    timm = pytest.importorskip("timm")
+    from croptrust.phase9_unseen_farms import extract_field
+    m = timm.create_model("convnext_tiny.fb_in22k_ft_in1k", pretrained=False, num_classes=3)
+    torch.save({"model_state_dict": m.state_dict(), "class_to_idx": {"a": 0, "b": 1, "c": 2}}, tmp_path / "ck.pt")
+    paths = []
+    for i in range(3):
+        p = tmp_path / f"C1SS5-1_01_24-{i}.jpg"
+        Image.fromarray((np.random.default_rng(i).random((300, 300, 3)) * 255).astype("uint8")).save(p, quality=90)
+        paths.append(str(p))
+    data = open(paths[1], "rb").read()
+    open(paths[1], "wb").write(data[: len(data) - 40])          # truncated, like the real damaged file
+    man = pd.DataFrame({"path": paths, "dataset": "cm_corn", "label_raw": "healthy", "role": "trained",
+                        "pv_label": CORN_H, "site": "cm:C1", "site_source": "file_name"})
+    c = extract_field("convnext", tmp_path / "ck.pt", man, tmp_path / "ff", batch_size=2, device="cpu")
+    assert list(c.rows["path"]) == [paths[0], paths[2]] and c.feats.shape == (2, 768)
+    bad = pd.read_csv(tmp_path / "ff" / "unreadable_images.csv")
+    assert list(bad["path"]) == [paths[1]] and "truncated" in bad["error"][0]
+    again = extract_field("convnext", tmp_path / "ck.pt", man, tmp_path / "ff", batch_size=2, device="cpu")
+    assert list(again.rows["path"]) == [paths[0], paths[2]]   # cache re-used, damaged file still left out
