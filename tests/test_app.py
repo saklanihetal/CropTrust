@@ -108,12 +108,17 @@ def test_report_matches_measured_results(arch):
 
     r = build_report(arch, REPORTS)
     assert [c["key"] for c in r["criteria"]] == ["accuracy", "errors", "calibration", "farms"]
-    assert [c["status"] for c in r["criteria"]] == ["met", "met", "met", "substitute"]
+    farms_measured = (REPORTS / "phase9" / arch / "summary.json").exists()
+    assert [c["status"] for c in r["criteria"]] == ["met", "met", "met", "met" if farms_measured else "substitute"]
     s = json.loads((REPORTS / "phase4" / arch / "summary.json").read_text())
     cert = json.loads((REPORTS / "phase5" / f"fixed_rule_certification_{arch}.json").read_text())
     assert r["criteria"][0]["headline"] == s["accuracy"]["id_test"]
     assert r["criteria"][1]["headline"] == cert["risk_upper_bound"]
-    assert r["criteria"][3]["headline"] == s["accuracy"]["external_plant_pathology"]
+    if farms_measured:
+        p9 = json.loads((REPORTS / "phase9" / arch / "summary.json").read_text())
+        assert r["criteria"][3]["headline"] == p9["lofo"]["adapted"]["trained"]["accuracy_answered"]
+    else:
+        assert r["criteria"][3]["headline"] == s["accuracy"]["external_plant_pathology"]
     ev = pd.read_csv(REPORTS / "phase5" / f"fixed_rule_evaluation_{arch}.csv").set_index("ood_group")
     for g in r["groups"]:
         assert g["answered"] == ev.loc[g["group"], "n_answered"]

@@ -320,6 +320,29 @@ python -m croptrust.app --arch convnext --checkpoint <path>\best.pt `
 
 `--phase3-cache` is the same folder as the app's `--feature-bank`, and must contain `logits.npy` as well as `rows.csv` and `features.npy`. Outputs go to `reports/phase9/<arch>/`: `report.md`, `summary.json`, `zero_shot_by_site.csv`, `lofo_by_site.csv`, `lofo_certification.csv`, `lofo_plantvillage_check.csv`, `field_inventory.csv` and `adapted_rule.npz` (fitted on all farms, for the app). Once `summary.json` exists, the app's Model report shows the farm-level numbers instead of the substitute. If a dataset yields only one identifiable farm, it is still scored zero-shot, but it cannot be held out.
 
+### Phase 9 results (Kaggle, Tesla T4, 2026-12-01)
+
+4,204 field photos: Cameroon 1,261 from 9 farms identified by field code (47 damaged files left out), Bangladesh 2,943 grouped into 5 held-out groups (one GPS location, four capture months) plus 126 undated photos that are never held out. 14 leave-one-farm-out folds. Full outputs: `reports/phase9/<arch>/`.
+
+| | ConvNeXt-Tiny | ViT-Small |
+|---|---|---|
+| **Deployed rule, unchanged:** photos of trained conditions answered | 1.4% (42 of 3,092; 4 wrong) | 5.6% (173; 80 wrong) |
+| Deployed rule: photos of untrained conditions answered | 0.1% | 0.2% |
+| **Adapted on the other farms:** trained conditions answered on the held-out farm | 82.8% | 83.7% |
+| Adapted: accuracy when answered | **92.6%** | 88.7% |
+| Adapted: untrained conditions (pests, unseen diseases) answered | **75.2%** | 72.3% |
+| Folds certified (PlantVillage + field split) / field split alone | 14/14 / 14/14 | 14/14 / 3/14 |
+| PlantVillage check: test answered, near-OOD answered, Cassava answered | 99.5%, 52.4%, 0.8% | 99.2%, 47.6%, 50.1% |
+
+What this shows:
+
+- **The deployed system is safe on unseen farms but not useful there.** It withholds about 99% of farm photos. ConvNeXt's few answers are 90% correct; ViT's are only 54% correct, which is another reason ConvNeXt is the deployed model.
+- **Field photos from other farms make it useful on new farms**: ConvNeXt answers 83% of photos of trained conditions on a farm it never saw, 92.6% correctly (Bangladesh 96.3%, Cameroon 73.8%), and every fold certifies.
+- **But adaptation breaks withholding on farms.** Once farm photos are in the familiarity bank, field photos of *untrained* conditions (pests, bacterial leaf streak, MCMV) look familiar too, and 70-75% of them get an answer, which is always wrong. Near-OOD on PlantVillage rises from 29% to about 52%, and ViT starts answering half of Cassava. The certificate still holds because it only covers trained conditions: this is the blind spot of a risk certificate, not a violation of it.
+- **Blight farm C3**: 112 of the 114 blight photos come from C3, so when C3 is held out the model has seen 2 blight photos; it answers 94 of 127 photos there and gets 15 right. Zero-shot it recognises 1 of 127 as Northern Leaf Blight, so the M2 to Northern Leaf Blight mapping (decisions.md) may also be wrong; `--m2-as-novel` tests that.
+
+Decision: the app stays on the certified Phase 5 rule by default. The adapted ConvNeXt rule (`--adapted`) is a known-conditions mode only, documented with the untrained-condition answer rate above. ViT's adapted rule is not used.
+
 ## Dataset citations
 
 - Mohanty, Hughes & Salathé (2016). Using deep learning for image-based plant disease detection. *Front. Plant Sci.* 7:1419. PlantVillage, CC-BY-SA-3.0 as stated on the HF card.
