@@ -214,12 +214,19 @@ class PVData:
         self.classes = sorted(pv.rows.loc[pv.mask("ood_group", "fit_train"), "label"].unique())
         self.cls = {c: i for i, c in enumerate(self.classes)}
         self.tr = np.flatnonzero(pv.mask("ood_group", "fit_train"))
-        self.val = np.flatnonzero(pv.mask("ood_group", "fit_val"))
         cal = np.flatnonzero(pv.mask("ood_group", "fit_calib"))
+        if len(self.tr) == 0 or len(cal) == 0:
+            raise ValueError("the Phase 3 cache needs fit_train and fit_calib rows")
         s, c = _stratified_half_split(pv.rows.loc[cal, "label"].to_numpy(), seed=SEED)
         self.sel, self.cert = cal[s], cal[c]
-        if len(self.val) == 0 or len(cal) == 0:
-            raise ValueError("the Phase 3 cache needs fit_train, fit_val and fit_calib rows")
+        # Temperature data: fit_val if the cache has it (Phase 4 protocol). Phase 3 caches made
+        # before fit_val was added have none; then T is fitted on the selection half, the same
+        # held-out data the threshold and q-hat are fitted on. Certification stays on the
+        # disjoint certification half either way.
+        self.val = np.flatnonzero(pv.mask("ood_group", "fit_val"))
+        self.temperature_data = "fit_val"
+        if len(self.val) == 0:
+            self.val, self.temperature_data = self.sel, "fit_calib selection half (cache has no fit_val)"
 
     def y(self, idx):
         return self.c.rows.loc[idx, "label"].map(self.cls).to_numpy()
@@ -287,11 +294,25 @@ def score_pv(rule: Rule, pv: PVData) -> dict:
 
 
 # ----------------------------------------------------------------------------- run
-def run(arch: str, pv_cache: Cache, field: Cache, cert: dict, out_dir: Path) -> dict:
+def checkpoint_head(checkpoint: Path, dim: int) -> tuple[np.ndarray, np.ndarray] | None:
+    """The classifier's exact weights from the checkpoint (ConvNeXt head.fc, ViT head)."""
+    import torch
+
+    sd = torch.load(checkpoint, map_location="cpu", weights_only=False)["model_state_dict"]
+    for wk in ("head.fc.weight", "head.weight"):
+        if wk in sd and tuple(sd[wk].shape)[1:] == (dim,):
+            return sd[wk].float().numpy(), sd[wk.replace("weight", "bias")].float().numpy()
+    return None
+
+
+def run(arch: str, pv_cache: Cache, field: Cache, cert: dict, out_dir: Path,
+        head: tuple[np.ndarray, np.ndarray] | None = None) -> dict:
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     pv = PVData(pv_cache)
-    W0, b0 = recover_head(pv_cache.feats[pv.tr], pv_cache.logits[pv.tr])
+    W0, b0 = recover_head(pv_cache.feats[pv.tr], pv_cache.logits[pv.tr])  # also checks the cache
+    if head is not None:
+        W0, b0 = head
     rows, Xf = field.rows.reset_index(drop=True), field.feats
     bad = sorted(set(rows.loc[rows["role"] == "trained", "pv_label"]) - set(pv.cls))
     if bad:
@@ -395,7 +416,8 @@ def _summarise(arch, rows, zero, lofo, certs, regs, cert, pv, deploy) -> dict:
                       for ds, d in rows.groupby("dataset")},
          "zero_shot": {r: _pool(zero, r) for r in ("trained", "heldout", "novel") if _pool(zero, r)},
          "lofo": None, "deployed_rule": deploy,
-         "phase5_rule": {k: cert[k] for k in ("temperature", "knn_threshold", "conformal_qhat")}}
+         "phase5_rule": {k: cert[k] for k in ("temperature", "knn_threshold", "conformal_qhat")},
+         "temperature_fitted_on": pv.temperature_data}
     if len(lofo):
         s["lofo"] = {
             "n_folds": int(lofo["held_out_site"].nunique()),
@@ -470,7 +492,8 @@ def main(argv=None) -> int:
     cert = json.loads((a.reports / "phase5" / f"fixed_rule_certification_{a.arch}.json").read_text())
     field = extract_field(a.arch, a.checkpoint, manifest, out / "field_features", a.batch_size)
     print("  loading Phase 3 cache ...")
-    s = run(a.arch, load_cache(a.phase3_cache), field, cert, out)
+    pvc = load_cache(a.phase3_cache)
+    s = run(a.arch, pvc, field, cert, out, head=checkpoint_head(a.checkpoint, pvc.feats.shape[1]))
     print((out / "report.md").read_text(encoding="utf-8"))
     print(f"Wrote {out}")
     return 0 if s else 1
