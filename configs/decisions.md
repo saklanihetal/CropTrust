@@ -95,3 +95,15 @@ Decisions, recorded before the run:
 - Segmented and augmented copies are excluded (derived from originals; would leak held-out farms).
 - Adaptation fold: held-out farm fully excluded; other farms' trained-class photos split 50/25/25 per class into head + k-NN bank / selection (T, threshold, q̂) / certification. k-NN threshold = min of the PlantVillage and field 5th percentiles; q̂ = max of the two domains' LAC quantiles (per-domain 95% coverage). Head re-fit: Adam, 300 full-batch steps, lr 1e-3, L2 anchor 1e-3 to the original head, equal weight on the PlantVillage and field cross-entropy. These values were fixed before seeing any field result and must not be tuned on held-out farms.
 - Reported per farm and pooled: zero-shot vs adapted answer rate and accuracy on trained conditions; answer rate on untrained conditions; certification per fold; PlantVillage re-check per fold.
+
+## 2026-12-01: Phase 9 results, and the adapted rule is not the default
+
+Run as pre-registered above (no setting changed after seeing results; one fix to skip 47 damaged image files, which does not touch any setting). Results in `reports/phase9/` and the README.
+
+- Deployed rule on unseen farms: withholds ~99% of farm photos (ConvNeXt answers 42 of 3,092 photos of trained conditions, 4 wrong). Safe, not useful.
+- Leave-one-farm-out adaptation (ConvNeXt): 82.8% of trained-condition photos on the held-out farm answered, 92.6% correct; all 14 folds certify, also on the field split alone. But 75.2% of photos of untrained conditions on the held-out farm are answered, near-OOD on PlantVillage rises from 29% to ~52%.
+- ViT adaptation: field-only certification fails in 11 of 14 folds and Cassava acceptance rises to ~50%; not used.
+
+Decision: the app keeps the certified Phase 5 rule by default. `--adapted` (ConvNeXt only) is a known-conditions mode. Any change to recover withholding after adaptation (for example training a reject option on other farms' untrained conditions) is post-hoc relative to these results and must be reported as such.
+
+The M2 (Helminthosporium leaf blight) -> Northern Leaf Blight mapping is now doubtful: zero-shot, ConvNeXt labels 1 of 127 farm-C3 photos as Northern Leaf Blight. A run with `--m2-as-novel` is the check; its result would be reported alongside, not instead of, this one.

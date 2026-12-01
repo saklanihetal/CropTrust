@@ -105,10 +105,11 @@ def _farms_card(r: Path, arch: str, p4: dict, rule: dict, pp: str, adapted: bool
     f9 = r / "phase9" / arch / "summary.json"
     if f9.exists():
         s = json.loads(f9.read_text(encoding="utf-8"))
-        n_sites = sum(d["sites"] for d in s["datasets"].values())
+        lo_ = s.get("lofo")
+        n_sites = lo_["n_folds"] if lo_ else sum(d["sites"] for d in s["datasets"].values())
         zs = s["zero_shot"].get("trained", {})
         lo = s.get("lofo")
-        facts = [["Field photos / farms", f"{s['n_images']:,} / {n_sites}"],
+        facts = [["Field photos / held-out farms", f"{s['n_images']:,} / {n_sites}"],
                  ["Deployed model: answered, accuracy", f"{_pct(zs.get('answer_rate', 0))}, "
                   + (_pct(zs['accuracy_answered']) if zs.get("accuracy_answered") is not None else "n/a")]]
         if lo:
@@ -120,9 +121,13 @@ def _farms_card(r: Path, arch: str, p4: dict, rule: dict, pp: str, adapted: bool
                       ["Untrained conditions answered", _pct(nov.get("answer_rate", 0)) if nov else "n/a"],
                       ["Folds certified", f"{lo['folds_certified']} / {lo['n_folds']}"]]
             head = ad.get("accuracy_answered")
+            nov_rate = nov.get("answer_rate") if nov else None
             summary = (f"Leave-one-farm-out over {lo['n_folds']} farms: each farm is scored by a model adapted "
                        "only on the other farms' photos (re-fitted head and re-certified trust rule, same "
-                       "backbone), and compared with the deployed model.")
+                       "backbone). The deployed model withholds almost every farm photo; the adapted one answers "
+                       "most photos of trained conditions correctly"
+                       + (f", but also answers {_pct(nov_rate, 0)} of photos of conditions it was never trained "
+                          "on, so it is not the default." if nov_rate is not None and nov_rate > 0.1 else "."))
             status, kind = "met", "percent"
         else:
             head, summary = zs.get("accuracy_answered"), ("Deployed model scored per farm. Only one farm was "
