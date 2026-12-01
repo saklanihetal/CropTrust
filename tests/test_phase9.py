@@ -230,6 +230,10 @@ def test_extract_leaves_out_damaged_images(tmp_path):
     assert list(bad["path"]) == [paths[1]] and "truncated" in bad["error"][0]
     again = extract_field("convnext", tmp_path / "ck.pt", man, tmp_path / "ff", batch_size=2, device="cpu")
     assert list(again.rows["path"]) == [paths[0], paths[2]]   # cache re-used, damaged file still left out
+    # re-using the cache must take roles from the CURRENT manifest (bug: --m2-as-novel was ignored)
+    man2 = man.assign(role="novel", pv_label="")
+    third = extract_field("convnext", tmp_path / "ck.pt", man2, tmp_path / "ff", batch_size=2, device="cpu")
+    assert (third.rows["role"] == "novel").all() and np.allclose(third.feats, again.feats)
 
 
 def test_merged_knn_equals_full_bank():
