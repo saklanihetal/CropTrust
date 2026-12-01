@@ -157,6 +157,7 @@ class CropTrustService:
             "confident": familiar and set_size == 1,
         }
         out = {"arch": self.arch, "demo": self.demo, "adapted": self.adapted is not None, "checks": checks,
+               "layers": self._layers(logits, p, pred_set, familiar, -knn_score, -th.knn),
                "scores": {"knn_distance": -knn_score, "knn_limit": -th.knn,
                           "conformal_set_size": set_size, "temperature": th.temperature}}
         if not familiar:
@@ -171,6 +172,35 @@ class CropTrustService:
         crop, cond = pretty_label(self.idx_to_class[k])
         return {**out, "status": "predicted", "class": self.idx_to_class[k], "crop": crop,
                 "condition": cond, "confidence": float(p[k])}
+
+
+    def _top(self, probs: np.ndarray, idx) -> list[dict]:
+        out = []
+        for i in idx:
+            crop, cond = pretty_label(self.idx_to_class[int(i)])
+            out.append({"class": self.idx_to_class[int(i)], "crop": crop, "condition": cond,
+                        "probability": float(probs[int(i)])})
+        return out
+
+    def _layers(self, logits, p_cal, pred_set, familiar, distance, limit, top: int = 3) -> dict:
+        """What each stage of the pipeline saw, for the page's layer-by-layer view. Uses the same
+        numbers as the decision above; nothing is re-computed differently.
+          backbone:     softmax of the raw logits (no temperature), top classes
+          familiarity:  k-NN distance vs the certified limit
+          calibrated:   temperature-scaled probabilities, top classes
+          conformal:    every class in the 95% LAC prediction set, most probable first
+        Stages after a failed familiarity check are marked reached=False: the rule stops there."""
+        p_raw = softmax(np.asarray(logits)[None, :], 1.0)[0]
+        members = np.flatnonzero(pred_set)
+        members = members[np.argsort(-p_cal[members])]
+        return {
+            "backbone": {"reached": True, "top": self._top(p_raw, np.argsort(-p_raw)[:top])},
+            "familiarity": {"reached": True, "passed": bool(familiar), "distance": float(distance),
+                            "limit": float(limit)},
+            "calibrated": {"reached": bool(familiar), "top": self._top(p_cal, np.argsort(-p_cal)[:top])},
+            "conformal": {"reached": bool(familiar), "passed": bool(familiar and len(members) == 1),
+                          "set": self._top(p_cal, members)},
+        }
 
 
 def _demo_classes() -> list[str]:

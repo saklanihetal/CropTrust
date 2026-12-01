@@ -77,7 +77,7 @@ def test_three_outcomes(setup):
 def test_http_api(setup):
     d, cache = setup
     client = TestClient(create_app(CropTrustService("convnext", d / "best.pt", cache, REPORTS, device="cpu")))
-    assert client.get("/").status_code == 200 and "Classify a leaf" in client.get("/").text
+    assert client.get("/").status_code == 200 and "Classify leaves" in client.get("/").text
     assert client.get("/api/health").json()["feature_bank"] == 8
     b = io.BytesIO(); _img(5).save(b, "PNG")
     r = client.post("/api/classify", files={"file": ("leaf.png", b.getvalue(), "image/png")})
@@ -170,3 +170,28 @@ def test_report_uses_phase9_when_present(tmp_path):
     assert farms["status"] == "met" and farms["headline"] == 0.95
     assert dict(farms["facts"])["Folds certified"] == "6 / 6"
     assert build_report("vit", rep)["criteria"][3]["status"] == "substitute"   # no ViT run yet
+
+
+def test_layers_explain_each_outcome(setup):
+    """The page's layer-by-layer view: every stage reported, consistent with the decision."""
+    d, cache = setup
+    svc = CropTrustService("convnext", d / "best.pt", cache, REPORTS, device="cpu")
+    r = svc.classify(_img(3))
+    L = r["layers"]
+    assert r["status"] == "predicted"
+    assert L["backbone"]["top"][0]["class"] == r["class"] and len(L["backbone"]["top"]) == 3
+    assert L["familiarity"]["passed"] and L["familiarity"]["distance"] <= L["familiarity"]["limit"]
+    assert L["calibrated"]["reached"] and L["calibrated"]["top"][0]["probability"] == pytest.approx(r["confidence"])
+    assert L["conformal"]["passed"] and [c["class"] for c in L["conformal"]["set"]] == [r["class"]]
+    probs = [c["probability"] for c in L["backbone"]["top"]]
+    assert probs == sorted(probs, reverse=True) and all(0 <= p <= 1 for p in probs)
+    with torch.no_grad():
+        svc.model.head.fc.bias.zero_()
+    u = svc.classify(_img(3))
+    assert u["status"] == "unsure" and u["layers"]["calibrated"]["reached"] and not u["layers"]["conformal"]["passed"]
+    assert len(u["layers"]["conformal"]["set"]) != 1
+    svc.knn.fit(-np.ones((8, svc.model.num_features), dtype=np.float32))
+    f = svc.classify(_img(3))
+    assert f["status"] == "unfamiliar" and not f["layers"]["familiarity"]["passed"]
+    assert not f["layers"]["calibrated"]["reached"] and not f["layers"]["conformal"]["reached"]
+    assert len(f["layers"]["backbone"]["top"]) == 3                     # the backbone always runs
