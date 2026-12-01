@@ -7,17 +7,23 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
 <style>
-  :root { --ink:#16201B; --muted:#56615B; --line:#E2E6E0; --ground:#F5F6F3; --green:#1E6B47; --green-bg:#E7F2EC; }
+  :root { --ink:#16201B; --muted:#56615B; --line:#E2E6E0; --ground:#F5F6F3; --green:#1E6B47; --green-bg:#E7F2EC; --amber:#8A5A00; --amber-bg:#FFF3DE; --blue:#2F4B7C; --blue-bg:#E9EEF7; }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--ground); color:var(--ink); font:15px/1.5 Inter, system-ui, sans-serif; }
   header { background:#fff; border-bottom:1px solid var(--line); }
-  .bar { max-width:1200px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; gap:12px; }
+  .bar { max-width:1200px; margin:0 auto; padding:12px 24px; display:flex; align-items:center; gap:12px; }
   .mark { width:36px; height:36px; border-radius:10px; background:var(--green); display:flex; align-items:center; justify-content:center; }
-  .brand, h1, .title { font-family:'Space Grotesk', Inter, sans-serif; font-weight:600; }
+  .brand, h1, h2, .title, .big { font-family:'Space Grotesk', Inter, sans-serif; font-weight:600; }
   .brand { font-size:19px; letter-spacing:-.01em; }
+  nav { margin-left:auto; display:flex; gap:4px; background:var(--ground); border-radius:10px; padding:4px; }
+  nav button { border:0; background:none; font:inherit; font-weight:500; color:var(--muted); padding:7px 14px; border-radius:7px; cursor:pointer; min-height:36px; }
+  nav button[aria-selected="true"] { background:#fff; color:var(--ink); box-shadow:0 1px 2px rgba(0,0,0,.08); }
+  nav button:focus-visible { outline:2px solid var(--green); outline-offset:1px; }
   main { max-width:640px; margin:0 auto; padding:40px 24px 56px; display:flex; flex-direction:column; gap:24px; }
+  main.wide { max-width:1040px; }
   .intro { text-align:center; }
   h1 { margin:0 0 6px; font-size:30px; letter-spacing:-.02em; line-height:1.2; }
+  h2 { margin:0; font-size:20px; letter-spacing:-.01em; }
   .intro p { margin:0; color:var(--muted); }
   .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px; display:flex; flex-direction:column; gap:14px; }
   .frame { border-radius:12px; overflow:hidden; aspect-ratio:4/3; background:#EEF1EC; display:flex; align-items:center; justify-content:center; text-align:center; color:var(--muted); }
@@ -32,14 +38,44 @@
   .eyebrow { font-size:12px; font-weight:600; letter-spacing:.06em; }
   .title { font-size:28px; line-height:1.2; }
   .note { font-size:14px; }
-  .tag { font-size:11px; font-weight:600; color:#6B4600; background:#FFF3DE; border-radius:6px; padding:2px 8px; flex-shrink:0; }
+  .tag { font-size:11px; font-weight:600; color:#6B4600; background:var(--amber-bg); border-radius:6px; padding:2px 8px; flex-shrink:0; }
   .ok { background:var(--green-bg); } .ok .icon { background:var(--green); } .ok .eyebrow { color:#14512F; } .ok .note { color:#2D4A3A; }
-  .unsure { background:#FFF3DE; } .unsure .icon { background:#8A5A00; } .unsure .eyebrow { color:#6B4600; } .unsure .note { color:#5A4416; } .unsure .tag { background:#fff; }
-  .unfamiliar { background:#E9EEF7; } .unfamiliar .icon { background:#2F4B7C; } .unfamiliar .eyebrow { color:#243C66; } .unfamiliar .note { color:#2E3E5A; }
+  .unsure { background:var(--amber-bg); } .unsure .icon { background:var(--amber); } .unsure .eyebrow { color:#6B4600; } .unsure .note { color:#5A4416; } .unsure .tag { background:#fff; }
+  .unfamiliar { background:var(--blue-bg); } .unfamiliar .icon { background:var(--blue); } .unfamiliar .eyebrow { color:#243C66; } .unfamiliar .note { color:#2E3E5A; }
+  .cands { margin:6px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:2px; font-size:14px; color:#5A4416; }
+  .cands b { font-weight:600; color:var(--ink); }
+  .checks { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-top:12px; }
+  .checks h3 { margin:0 0 10px; font-size:13px; font-weight:600; letter-spacing:.04em; color:var(--muted); text-transform:uppercase; }
+  .checks ol { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:10px; }
+  .checks li { display:flex; gap:12px; align-items:flex-start; }
+  .dot { width:22px; height:22px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; color:#fff; margin-top:1px; }
+  .pass { background:var(--green); } .failc { background:#A8432A; } .skip { background:#C9CEC8; }
+  .checks .what { font-weight:500; }
+  .checks .detail { font-size:13px; color:var(--muted); }
   .working { background:#fff; border:1px solid var(--line); border-radius:14px; padding:22px; display:flex; align-items:center; gap:14px; font-weight:500; }
   .spin { width:24px; height:24px; border-radius:50%; border:3px solid #D5E8DC; border-top-color:var(--green); animation:spin .8s linear infinite; flex-shrink:0; }
   @keyframes spin { to { transform:rotate(360deg); } }
   .error { margin:0; color:#8A3B12; background:#FCEDE4; border-radius:10px; padding:10px 12px; font-size:14px; }
+  /* report */
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:16px; }
+  .crit { gap:10px; }
+  .crit .top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .crit .name { font-weight:600; font-size:14px; }
+  .badge { font-size:11px; font-weight:600; border-radius:6px; padding:2px 8px; white-space:nowrap; }
+  .b-met { background:var(--green-bg); color:#14512F; } .b-sub { background:var(--amber-bg); color:#6B4600; }
+  .big { font-size:34px; line-height:1.1; letter-spacing:-.02em; }
+  .crit .sum { font-size:13px; color:var(--muted); margin:0; }
+  .facts { margin:0; display:flex; flex-direction:column; gap:6px; border-top:1px solid var(--line); padding-top:10px; }
+  .facts div { display:flex; justify-content:space-between; gap:12px; font-size:13px; }
+  .facts dt { color:var(--muted); } .facts dd { margin:0; font-weight:500; text-align:right; font-variant-numeric:tabular-nums; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); }
+  th { font-size:12px; font-weight:600; color:var(--muted); letter-spacing:.03em; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  .meter { display:inline-block; width:80px; height:6px; border-radius:3px; background:#EEF1EC; vertical-align:middle; margin-right:8px; overflow:hidden; }
+  .meter i { display:block; height:100%; }
+  .scroll { overflow-x:auto; }
+  .foot { font-size:13px; color:var(--muted); margin:0; }
   [hidden] { display:none !important; }
 </style>
 </head>
@@ -47,9 +83,13 @@
 <header><div class="bar">
   <div class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l7-7"/></svg></div>
   <div class="brand">CropTrust</div>
+  <nav role="tablist" aria-label="Views">
+    <button role="tab" id="t-classify" aria-selected="true" aria-controls="v-classify">Classify</button>
+    <button role="tab" id="t-report" aria-selected="false" aria-controls="v-report">Model report</button>
+  </nav>
 </div></header>
 
-<main>
+<main id="v-classify" role="tabpanel" aria-labelledby="t-classify">
   <div class="intro">
     <h1>Classify a leaf</h1>
     <p>Upload a photo of a leaf to identify its condition.</p>
@@ -81,7 +121,8 @@
 
     <div class="result unsure" id="r-unsure" hidden>
       <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 18h.01"/></svg></span>
-      <div class="body"><span class="eyebrow">NOT CLASSIFIED</span><span class="title">Not confident enough</span><span class="note">Please consult an expert for this leaf.</span></div>
+      <div class="body"><span class="eyebrow">NOT CLASSIFIED</span><span class="title">Not confident enough</span><span class="note">Please consult an expert for this leaf.</span>
+        <span class="note" id="cand-head"></span><ul class="cands" id="cands"></ul></div>
       <span class="tag demo-tag" hidden>Demo model</span>
     </div>
 
@@ -90,14 +131,68 @@
       <div class="body"><span class="eyebrow">NOT CLASSIFIED</span><span class="title">Unrecognised image</span><span class="note">This doesn't look like a leaf CropTrust can classify.</span></div>
       <span class="tag demo-tag" hidden>Demo model</span>
     </div>
+
+    <div class="checks" id="checks" hidden>
+      <h3>Trust checks</h3>
+      <ol>
+        <li><span class="dot" id="c1-dot"></span><div><div class="what" id="c1-what"></div><div class="detail" id="c1-detail"></div></div></li>
+        <li><span class="dot" id="c2-dot"></span><div><div class="what" id="c2-what"></div><div class="detail" id="c2-detail"></div></div></li>
+        <li><span class="dot" id="c3-dot"></span><div><div class="what" id="c3-what"></div><div class="detail" id="c3-detail"></div></div></li>
+      </ol>
+    </div>
   </section>
+</main>
+
+<main id="v-report" class="wide" role="tabpanel" aria-labelledby="t-report" hidden>
+  <div class="intro">
+    <h1>Model report</h1>
+    <p id="rep-sub">How the deployed model performs on each evaluation criterion. Every number is read from the project's measured results.</p>
+  </div>
+  <p class="error" id="rep-error" role="alert" hidden></p>
+  <div class="grid" id="crit"></div>
+  <section class="card">
+    <h2>Answer rate by dataset</h2>
+    <p class="foot">Only the familiar test set should be answered. Every other row is data the model was never trained on, so a low answer rate there means the model correctly withholds.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Dataset</th><th class="num">Images</th><th>Answered</th><th class="num">Accuracy when answered</th><th class="num">Detection AUROC</th></tr></thead>
+      <tbody id="groups"></tbody>
+    </table></div>
+  </section>
+  <p class="foot" id="rep-rule"></p>
 </main>
 
 <script>
 const $ = (id) => document.getElementById(id);
+const pct = (x, d = 1) => (100 * x).toFixed(d) + "%";
 const results = ["r-predicted", "r-unsure", "r-unfamiliar"];
-function show(id) { ["working", ...results].forEach((x) => ($(x).hidden = x !== id)); }
+function show(id) { ["working", ...results].forEach((x) => ($(x).hidden = x !== id)); $("checks").hidden = !results.includes(id); }
 function fail(msg) { show(null); $("error").textContent = msg; $("error").hidden = false; }
+function check(n, state, what, detail) {
+  const dot = $("c" + n + "-dot");
+  dot.className = "dot " + (state === true ? "pass" : state === false ? "failc" : "skip");
+  dot.textContent = state === true ? "✓" : state === false ? "✕" : "–";
+  dot.setAttribute("aria-label", state === true ? "passed" : state === false ? "failed" : "not reached");
+  $("c" + n + "-what").textContent = what; $("c" + n + "-detail").textContent = detail;
+}
+const label = (c) => c.crop + " · " + c.condition;
+
+function renderChecks(d) {
+  const c = d.checks;
+  check(1, c.familiar, c.familiar ? "Familiar image" : "Unfamiliar image",
+    `Distance to the closest training images ${c.knn_distance.toFixed(2)}, limit ${c.knn_limit.toFixed(2)}. 95% of known leaf photos fall within this limit.`);
+  if (!c.familiar) {
+    check(2, null, "Single confident condition", "Not checked: the image was not familiar.");
+    check(3, null, "Calibrated confidence", "Not reported for unfamiliar images.");
+    return;
+  }
+  const n = c.conformal_set_size;
+  check(2, n === 1, n === 1 ? "Single confident condition" : "No single confident condition",
+    n === 1 ? "The 95% prediction set contains exactly one condition."
+            : n === 0 ? "No condition reached the 95% certainty level."
+                      : `The 95% prediction set contains ${n} conditions, so the model can't choose between them.`);
+  if (d.status === "predicted") check(3, true, "Calibrated confidence", "Temperature-scaled so that the stated confidence matches observed accuracy on held-out data.");
+  else check(3, null, "Calibrated confidence", "No label is given, so no confidence is reported.");
+}
 
 async function classify(file) {
   if (!file) return;
@@ -113,10 +208,16 @@ async function classify(file) {
     if (!res.ok) return fail(data.detail || "Something went wrong. Please try again.");
     document.querySelectorAll(".demo-tag").forEach((t) => (t.hidden = !data.demo));
     if (data.status === "predicted") {
-      $("label").textContent = data.crop + " · " + data.condition;
-      $("conf").textContent = data.confidence >= 0.9995 ? ">99.9%" : (data.confidence * 100).toFixed(1) + "%";
+      $("label").textContent = label(data);
+      $("conf").textContent = data.confidence >= 0.9995 ? ">99.9%" : pct(data.confidence);
+    }
+    if (data.status === "unsure") {
+      const cs = data.candidates || [];
+      $("cand-head").textContent = cs.length ? (data.candidates_in_set ? "Possible conditions to check:" : "Closest matches (below the certainty level):") : "";
+      $("cands").replaceChildren(...cs.map((c) => { const li = document.createElement("li"); const b = document.createElement("b"); b.textContent = label(c); li.append(b, " (" + pct(c.probability) + ")"); return li; }));
     }
     show("r-" + data.status);
+    if (data.checks) renderChecks(data);
   } catch (e) {
     fail("Could not reach the CropTrust server. Is it still running?");
   }
@@ -127,6 +228,64 @@ const frame = $("frame");
 frame.addEventListener("dragover", (e) => { e.preventDefault(); frame.classList.add("drag"); });
 frame.addEventListener("dragleave", () => frame.classList.remove("drag"));
 frame.addEventListener("drop", (e) => { e.preventDefault(); frame.classList.remove("drag"); classify(e.dataTransfer.files[0]); });
+
+// ---- report ----
+let reportLoaded = false;
+function headline(c) {
+  if (c.headline_kind === "percent") return pct(c.headline);
+  if (c.headline_kind === "bound") return "≤ " + pct(c.headline, 2);
+  if (c.headline_kind === "ece") return c.headline.toFixed(4);
+  return String(c.headline);
+}
+const CAPTION = { accuracy: "test accuracy", errors: "certified error rate", calibration: "ECE after scaling", farms: "field accuracy, model alone" };
+async function loadReport() {
+  if (reportLoaded) return;
+  try {
+    const res = await fetch("/api/report");
+    if (!res.ok) throw new Error();
+    const r = await res.json();
+    reportLoaded = true;
+    $("rep-sub").textContent = `How the deployed ${r.arch === "vit" ? "ViT-Small" : "ConvNeXt-Tiny"} model performs on each evaluation criterion. Every number is read from the project's measured results.`;
+    $("crit").replaceChildren(...r.criteria.map((c) => {
+      const el = document.createElement("section"); el.className = "card crit";
+      el.innerHTML = `<div class="top"><span class="name"></span><span class="badge ${c.status === "met" ? "b-met" : "b-sub"}">${c.status === "met" ? "Met" : "By substitute"}</span></div>
+        <div><div class="big"></div><div class="foot"></div></div><p class="sum"></p><dl class="facts"></dl>`;
+      el.querySelector(".name").textContent = c.title;
+      el.querySelector(".big").textContent = headline(c);
+      el.querySelector(".foot").textContent = CAPTION[c.key] || "";
+      el.querySelector(".sum").textContent = c.summary;
+      el.querySelector(".facts").replaceChildren(...c.facts.map(([k, v]) => { const d = document.createElement("div"); const dt = document.createElement("dt"); const dd = document.createElement("dd"); dt.textContent = k; dd.textContent = v; d.append(dt, dd); return d; }));
+      return el;
+    }));
+    $("groups").replaceChildren(...r.groups.map((g) => {
+      const tr = document.createElement("tr");
+      const color = g.familiar ? "var(--green)" : g.answer_rate > 0.05 ? "var(--amber)" : "var(--blue)";
+      tr.innerHTML = `<td></td><td class="num"></td><td><span class="meter"><i></i></span><span class="rate"></span></td><td class="num"></td><td class="num"></td>`;
+      const td = tr.children;
+      td[0].textContent = g.name;
+      td[1].textContent = g.n.toLocaleString();
+      td[2].querySelector("i").style.cssText = `width:${Math.max(g.answer_rate * 100, g.answer_rate > 0 ? 2 : 0)}%;background:${color}`;
+      td[2].querySelector(".rate").textContent = `${pct(g.answer_rate)} (${g.answered.toLocaleString()})`;
+      td[3].textContent = g.accuracy_answered == null ? "—" : pct(g.accuracy_answered, 2);
+      td[4].textContent = g.auroc == null ? "—" : g.auroc.toFixed(3);
+      return tr;
+    }));
+    $("rep-rule").textContent = `Rule: answer only if the image is within the familiarity limit (keeps ${100 - r.rule.knn_quantile}% of known photos) and the ${Math.round(100 * (1 - r.rule.alpha))}% conformal prediction set has exactly one condition. Accuracy is shown only for familiar data, since other datasets have no matching labels. Detection AUROC is for the k-NN familiarity score.`;
+  } catch (e) {
+    $("rep-error").textContent = "Could not load the model report from the server.";
+    $("rep-error").hidden = false;
+  }
+}
+
+function tab(name) {
+  for (const n of ["classify", "report"]) {
+    $("t-" + n).setAttribute("aria-selected", String(n === name));
+    $("v-" + n).hidden = n !== name;
+  }
+  if (name === "report") loadReport();
+}
+$("t-classify").addEventListener("click", () => tab("classify"));
+$("t-report").addEventListener("click", () => tab("report"));
 </script>
 </body>
 </html>

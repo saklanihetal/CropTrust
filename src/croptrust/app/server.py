@@ -32,6 +32,12 @@ def create_app(service):
     def health():
         return {"ok": True, "arch": service.arch, "demo": service.demo, "feature_bank": service.bank_size}
 
+    @app.get("/api/report")
+    def report():
+        from croptrust.app.report import build_report
+
+        return build_report(service.arch, service.reports_dir)
+
     @app.post("/api/classify")
     async def classify(file: UploadFile = File(...)):
         data = await file.read()

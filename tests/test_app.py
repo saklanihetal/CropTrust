@@ -84,3 +84,45 @@ def test_http_api(setup):
     assert r.status_code == 200 and r.json()["status"] == "predicted" and r.json()["demo"] is False
     bad = client.post("/api/classify", files={"file": ("a.txt", b"not an image", "text/plain")})
     assert bad.status_code == 400
+
+
+def test_checks_explain_each_outcome(setup):
+    d, cache = setup
+    svc = CropTrustService("convnext", d / "best.pt", cache, REPORTS, device="cpu")
+    r = svc.classify(_img(3))
+    assert r["checks"]["familiar"] and r["checks"]["conformal_set_size"] == 1 and r["checks"]["confident"]
+    assert r["checks"]["knn_limit"] == pytest.approx(0.656529, rel=1e-5)
+    with torch.no_grad():
+        svc.model.head.fc.bias.zero_()
+    u = svc.classify(_img(3))
+    assert u["status"] == "unsure" and not u["checks"]["confident"]
+    assert 1 <= len(u["candidates"]) <= 3 and all({"crop", "condition", "probability"} <= set(c) for c in u["candidates"])
+    svc.knn.fit(-np.ones((8, svc.model.num_features), dtype=np.float32))
+    f = svc.classify(_img(3))
+    assert f["status"] == "unfamiliar" and not f["checks"]["familiar"] and "candidates" not in f
+
+
+@pytest.mark.parametrize("arch", ["convnext", "vit"])
+def test_report_matches_measured_results(arch):
+    from croptrust.app.report import build_report
+
+    r = build_report(arch, REPORTS)
+    assert [c["key"] for c in r["criteria"]] == ["accuracy", "errors", "calibration", "farms"]
+    assert [c["status"] for c in r["criteria"]] == ["met", "met", "met", "substitute"]
+    s = json.loads((REPORTS / "phase4" / arch / "summary.json").read_text())
+    cert = json.loads((REPORTS / "phase5" / f"fixed_rule_certification_{arch}.json").read_text())
+    assert r["criteria"][0]["headline"] == s["accuracy"]["id_test"]
+    assert r["criteria"][1]["headline"] == cert["risk_upper_bound"]
+    assert r["criteria"][3]["headline"] == s["accuracy"]["external_plant_pathology"]
+    ev = pd.read_csv(REPORTS / "phase5" / f"fixed_rule_evaluation_{arch}.csv").set_index("ood_group")
+    for g in r["groups"]:
+        assert g["answered"] == ev.loc[g["group"], "n_answered"]
+    assert len(r["groups"]) == 6 and r["groups"][0]["familiar"]
+
+
+def test_report_endpoint(setup):
+    d, cache = setup
+    client = TestClient(create_app(CropTrustService("convnext", d / "best.pt", cache, REPORTS, device="cpu")))
+    rep = client.get("/api/report").json()
+    assert rep["arch"] == "convnext" and rep["criteria"][1]["facts"][2][1] == "0 of 25,757"
+    assert "Model report" in client.get("/").text

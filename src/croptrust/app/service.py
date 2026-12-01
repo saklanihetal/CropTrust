@@ -88,6 +88,7 @@ class CropTrustService:
         from croptrust.dataset import build_transforms
 
         self.arch, self.demo = arch, demo
+        self.reports_dir = Path(reports_dir)
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
         self.thresholds = Thresholds.from_reports(arch, Path(reports_dir))
         if demo:
@@ -132,13 +133,27 @@ class CropTrustService:
         pred_set = lac_sets(p[None, :], th.qhat)[0]
         set_size = int(pred_set.sum())
         k = int(p.argmax())
-        out = {"arch": self.arch, "demo": self.demo,
+        familiar = knn_score >= th.knn
+        # The checks behind the answer, for the page's "why" panel.
+        checks = {
+            "familiar": familiar,
+            "knn_distance": -knn_score,          # distance to the 10th-nearest training image
+            "knn_limit": -th.knn,                # certified limit (95% of familiar images are within it)
+            "conformal_set_size": set_size,      # classes in the 95% prediction set
+            "confident": familiar and set_size == 1,
+        }
+        out = {"arch": self.arch, "demo": self.demo, "checks": checks,
                "scores": {"knn_distance": -knn_score, "knn_limit": -th.knn,
                           "conformal_set_size": set_size, "temperature": th.temperature}}
-        if knn_score < th.knn:
+        if not familiar:
             return {**out, "status": "unfamiliar"}
         if set_size != 1:
-            return {**out, "status": "unsure"}
+            # No label is returned, but the classes still in the 95% set are useful to an expert.
+            members = np.flatnonzero(pred_set)
+            members = members[np.argsort(-p[members])][:3] if len(members) else np.argsort(-p)[:2]
+            cands = [dict(zip(("crop", "condition"), pretty_label(self.idx_to_class[int(i)])),
+                          probability=float(p[int(i)])) for i in members]
+            return {**out, "status": "unsure", "candidates": cands, "candidates_in_set": bool(set_size)}
         crop, cond = pretty_label(self.idx_to_class[k])
         return {**out, "status": "predicted", "class": self.idx_to_class[k], "crop": crop,
                 "condition": cond, "confidence": float(p[k])}
