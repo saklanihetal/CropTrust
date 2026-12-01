@@ -91,7 +91,10 @@ def extract_field(arch: str, checkpoint: Path, manifest: pd.DataFrame, out_dir: 
         if set(old["path"]) | set(skipped["path"]) == set(manifest["path"]):
             print(f"  re-using field features in {out_dir}")
             c = load_cache(out_dir)
-            return Cache(old.reset_index(drop=True), c.feats, c.logits)
+            # Only the features are re-used. Labels, roles and sites always come from the current
+            # manifest (e.g. --m2-as-novel changes roles without changing any image).
+            rows = manifest.set_index("path").loc[old["path"]].reset_index()
+            return Cache(rows, c.feats, c.logits)
     import timm
     import torch
 
