@@ -1,0 +1,123 @@
+{
+  "arch": "convnext",
+  "n_images": 4204,
+  "datasets": {
+    "bd_corn": {
+      "images": 2943,
+      "sites": 6,
+      "site_source": [
+        "exif_capture_month",
+        "exif_gps",
+        "file_name_capture_month",
+        "none"
+      ]
+    },
+    "cm_corn": {
+      "images": 1261,
+      "sites": 9,
+      "site_source": [
+        "file_name"
+      ]
+    }
+  },
+  "zero_shot": {
+    "trained": {
+      "n": 2980,
+      "answered": 42,
+      "answer_rate": 0.014093959731543624,
+      "accuracy_answered": 0.9047619047619048,
+      "accuracy_raw": 0.4697986577181208,
+      "correct_answered": 38
+    },
+    "heldout": {
+      "n": 129,
+      "answered": 0,
+      "answer_rate": 0.0
+    },
+    "novel": {
+      "n": 1095,
+      "answered": 1,
+      "answer_rate": 0.0009132420091324201
+    }
+  },
+  "lofo": {
+    "n_folds": 14,
+    "adapted": {
+      "trained": {
+        "n": 2856,
+        "answered": 2318,
+        "answer_rate": 0.811624649859944,
+        "accuracy_answered": 0.9797238999137188,
+        "accuracy_raw": 0.9492296918767507,
+        "correct_answered": 2271
+      },
+      "heldout": {
+        "n": 127,
+        "answered": 31,
+        "answer_rate": 0.2440944881889764
+      },
+      "novel": {
+        "n": 1095,
+        "answered": 819,
+        "answer_rate": 0.7479452054794521
+      }
+    },
+    "zero_shot_same_farms": {
+      "trained": {
+        "n": 2856,
+        "answered": 31,
+        "answer_rate": 0.010854341736694677,
+        "accuracy_answered": 0.8709677419354839,
+        "accuracy_raw": 0.4478291316526611,
+        "correct_answered": 27
+      },
+      "heldout": {
+        "n": 127,
+        "answered": 0,
+        "answer_rate": 0.0
+      },
+      "novel": {
+        "n": 1095,
+        "answered": 1,
+        "answer_rate": 0.0009132420091324201
+      }
+    },
+    "folds_certified": 14,
+    "max_risk_upper_bound": 0.006221370350127719,
+    "plantvillage_check_mean": {
+      "id_test_answer_rate": 0.9936661484424485,
+      "id_test_accuracy_answered": 0.9986528071819828,
+      "near_ood_answer_rate": 0.5135714285714287,
+      "external_plant_pathology_answer_rate": 0.021593316074370445,
+      "far_ood_cassava_answer_rate": 0.0036954446217427016,
+      "far_ood_digigreen_answer_rate": 0.0023211648027009917,
+      "far_ood_coco_answer_rate": 0.0
+    }
+  },
+  "deployed_rule": {
+    "file": "adapted_rule.npz",
+    "n_field_photos_used": 2236,
+    "temperature": 0.9976367638669427,
+    "knn_threshold": -0.8212938159704208,
+    "qhat": 0.20611081776132922,
+    "cert_n": 3196,
+    "cert_answered": 3114,
+    "cert_errors": 9,
+    "cert_risk_upper_bound": 0.005037992591485849,
+    "cert_certified": true,
+    "id_test_answer_rate": 0.9943571140669085,
+    "id_test_accuracy_answered": 0.9985812728009729,
+    "near_ood_answer_rate": 0.5371739130434783,
+    "external_plant_pathology_answer_rate": 0.027182866556836903,
+    "far_ood_cassava_answer_rate": 0.008178716642519979,
+    "far_ood_digigreen_answer_rate": 0.0029542097488921715,
+    "far_ood_coco_answer_rate": 0.0
+  },
+  "phase5_rule": {
+    "temperature": 1.1544801596630052,
+    "knn_threshold": -0.6565291047096252,
+    "conformal_qhat": 0.006292501237577186
+  },
+  "temperature_fitted_on": "fit_calib selection half (cache has no fit_val)",
+  "unreadable_images_left_out": 47
+}

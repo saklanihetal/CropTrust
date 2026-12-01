@@ -341,6 +341,18 @@ What this shows:
 - **But adaptation breaks withholding on farms.** Once farm photos are in the familiarity bank, field photos of *untrained* conditions (pests, bacterial leaf streak, MCMV) look familiar too, and 70-75% of them get an answer, which is always wrong. Near-OOD on PlantVillage rises from 29% to about 52%, and ViT starts answering half of Cassava. The certificate still holds because it only covers trained conditions: this is the blind spot of a risk certificate, not a violation of it.
 - **Blight farm C3**: 112 of the 114 blight photos come from C3, so when C3 is held out the model has seen 2 blight photos; it answers 94 of 127 photos there and gets 15 right. Zero-shot it recognises 1 of 127 as Northern Leaf Blight, so the M2 to Northern Leaf Blight mapping (decisions.md) may also be wrong; `--m2-as-novel` tests that.
 
+**Check of the blight label (`--m2-as-novel`, `reports/phase9_m2_novel/`).** The same run with Cameroon "Helminthosporium leaf blight" treated as a condition the model was never trained on, instead of Northern Leaf Blight (planned in `configs/decisions.md` before the first run, reported alongside it, not instead of it):
+
+| ConvNeXt-Tiny | Blight = Northern Leaf Blight (main run) | Blight = never trained |
+|---|---|---|
+| Trained-condition photos (held-out farms) | 2,968 | 2,856 |
+| Adapted: answered | 82.8% | 81.2% |
+| Adapted: accuracy when answered | 92.6% | **98.0%** (Cameroon 357 of 357, Bangladesh 97.6%) |
+| Adapted: untrained conditions answered | 75.2% | 74.8% (farm C3 blight: 79 of 112) |
+| Worst certified risk bound (field split alone certified) | 1.02% (14/14) | 0.62% (14/14) |
+
+Nearly all of the accuracy loss in the main run came from the blight photos: the model never matched them to its Northern Leaf Blight class. Either the label correspondence is wrong or the field symptoms differ too much from PlantVillage's; the data cannot tell which. Either way the conclusion stands: adaptation makes the model accurate on known conditions on new farms, and does not restore withholding of untrained ones.
+
 Decision: the app stays on the certified Phase 5 rule by default. The adapted ConvNeXt rule (`--adapted`) is a known-conditions mode only, documented with the untrained-condition answer rate above. ViT's adapted rule is not used.
 
 ## Dataset citations

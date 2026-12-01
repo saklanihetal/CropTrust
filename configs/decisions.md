@@ -107,3 +107,11 @@ Run as pre-registered above (no setting changed after seeing results; one fix to
 Decision: the app keeps the certified Phase 5 rule by default. `--adapted` (ConvNeXt only) is a known-conditions mode. Any change to recover withholding after adaptation (for example training a reject option on other farms' untrained conditions) is post-hoc relative to these results and must be reported as such.
 
 The M2 (Helminthosporium leaf blight) -> Northern Leaf Blight mapping is now doubtful: zero-shot, ConvNeXt labels 1 of 127 farm-C3 photos as Northern Leaf Blight. A run with `--m2-as-novel` is the check; its result would be reported alongside, not instead of, this one.
+
+## 2026-12-01: blight-label check (`--m2-as-novel`)
+
+Run as planned in the entry above, reported alongside the main run (`reports/phase9_m2_novel/`). The main run keeps the pre-registered mapping.
+
+With Cameroon M2 treated as never trained, ConvNeXt's adapted accuracy on held-out farms rises from 92.6% to 98.0% (Cameroon: 357 of 357 answered photos correct), answer rate 81.2%, worst risk bound 0.62%, field-only certification 14/14. Untrained conditions are still answered at 74.8%, including 79 of the 112 blight photos. ViT: 95.3% accuracy, field-only certification 13/14, Cassava acceptance still ~53%.
+
+Interpretation: the M2 -> Northern Leaf Blight correspondence is not supported by the model's behaviour (it essentially never predicted Northern Leaf Blight for these photos), so the main run's accuracy is a lower bound affected by a doubtful label. The decision above is unchanged: the default app rule stays on Phase 5.
