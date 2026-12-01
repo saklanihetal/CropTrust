@@ -230,3 +230,15 @@ def test_extract_leaves_out_damaged_images(tmp_path):
     assert list(bad["path"]) == [paths[1]] and "truncated" in bad["error"][0]
     again = extract_field("convnext", tmp_path / "ck.pt", man, tmp_path / "ff", batch_size=2, device="cpu")
     assert list(again.rows["path"]) == [paths[0], paths[2]]   # cache re-used, damaged file still left out
+
+
+def test_merged_knn_equals_full_bank():
+    from croptrust.ood_scores import KNNDistanceScorer
+    from croptrust.phase9_unseen_farms import MergedKNN
+    rng = np.random.default_rng(3)
+    pv, fb = rng.normal(size=(500, 16)).astype(np.float32), rng.normal(size=(40, 16)).astype(np.float32) + 1
+    q = np.vstack([rng.normal(size=(60, 16)), fb[:10] + 0.01]).astype(np.float32)   # some queries sit on field photos
+    ref = KNNDistanceScorer(k=10).fit(np.vstack([pv, fb])).score(q)
+    assert np.allclose(MergedKNN(pv, fb).score(q), ref, atol=1e-5)
+    assert np.allclose(MergedKNN(pv).score(q), KNNDistanceScorer(k=10).fit(pv).score(q), atol=1e-5)
+    assert np.allclose(MergedKNN(pv, fb).score(q), ref, atol=1e-5)                    # second call: cached PV part
