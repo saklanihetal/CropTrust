@@ -86,13 +86,14 @@ def extract_field(arch: str, checkpoint: Path, manifest: pd.DataFrame, out_dir: 
     out_dir = Path(out_dir)
     if (out_dir / "rows.csv").exists():
         old = pd.read_csv(out_dir / "rows.csv", keep_default_na=False)
-        if list(old["path"]) == list(manifest["path"]):
+        skipped = pd.read_csv(out_dir / "unreadable_images.csv") if (out_dir / "unreadable_images.csv").exists() \
+            else pd.DataFrame({"path": []})
+        if set(old["path"]) | set(skipped["path"]) == set(manifest["path"]):
             print(f"  re-using field features in {out_dir}")
             c = load_cache(out_dir)
-            return Cache(manifest.reset_index(drop=True), c.feats, c.logits)
+            return Cache(old.reset_index(drop=True), c.feats, c.logits)
     import timm
     import torch
-    from PIL import Image
 
     from croptrust.dataset import build_transforms
     from croptrust.extract_features import ARCH_MODEL_NAMES
@@ -103,22 +104,34 @@ def extract_field(arch: str, checkpoint: Path, manifest: pd.DataFrame, out_dir: 
     model.load_state_dict(ck["model_state_dict"])
     model = model.to(device).eval()
     tf = build_transforms(224, train=False)
-    feats, logits = [], []
+    feats, logits, ok, bad = [], [], [], []
     paths = list(manifest["path"])
     with torch.inference_mode():
         for i in range(0, len(paths), batch_size):
-            x = torch.stack([tf(_open(p)) for p in paths[i:i + batch_size]]).to(device)
+            batch = []
+            for j, p in enumerate(paths[i:i + batch_size], start=i):
+                try:
+                    batch.append(tf(_open(p)))
+                    ok.append(j)
+                except Exception as e:  # damaged / truncated file: left out and listed, never repaired
+                    bad.append({"path": p, "error": f"{type(e).__name__}: {e}"})
+            if not batch:
+                continue
+            x = torch.stack(batch).to(device)
             f = model.forward_features(x)
             logits.append(model.forward_head(f).float().cpu().numpy())
             feats.append(model.forward_head(f, pre_logits=True).float().cpu().numpy())
             print(f"\r  extracting field features ({device}): {min(i + batch_size, len(paths)):,}/{len(paths):,}",
                   end="", flush=True)
     print()
+    if bad:
+        print(f"  left out {len(bad)} unreadable image(s): " + "; ".join(b["path"].split("/")[-1] for b in bad[:10]))
     out_dir.mkdir(parents=True, exist_ok=True)
-    c = Cache(manifest.reset_index(drop=True), np.concatenate(feats), np.concatenate(logits))
+    c = Cache(manifest.iloc[ok].reset_index(drop=True), np.concatenate(feats), np.concatenate(logits))
     np.save(out_dir / "features.npy", c.feats)
     np.save(out_dir / "logits.npy", c.logits)
     c.rows.to_csv(out_dir / "rows.csv", index=False)
+    pd.DataFrame(bad, columns=["path", "error"]).to_csv(out_dir / "unreadable_images.csv", index=False)
     (out_dir / "class_to_idx.json").write_text(json.dumps(ck["class_to_idx"], indent=2), encoding="utf-8")
     return c
 
@@ -494,6 +507,16 @@ def main(argv=None) -> int:
     print("  loading Phase 3 cache ...")
     pvc = load_cache(a.phase3_cache)
     s = run(a.arch, pvc, field, cert, out, head=checkpoint_head(a.checkpoint, pvc.feats.shape[1]))
+    bad = out / "field_features" / "unreadable_images.csv"
+    if bad.exists():
+        n_bad = len(pd.read_csv(bad))
+        (out / "unreadable_images.csv").write_text(bad.read_text(encoding="utf-8"), encoding="utf-8")
+        s["unreadable_images_left_out"] = n_bad
+        (out / "summary.json").write_text(json.dumps(s, indent=2), encoding="utf-8")
+        if n_bad:
+            with open(out / "report.md", "a", encoding="utf-8") as fh:
+                fh.write(f"\n{n_bad} damaged image file(s) could not be read and were left out "
+                         "(listed in `unreadable_images.csv`).\n")
     print((out / "report.md").read_text(encoding="utf-8"))
     print(f"Wrote {out}")
     return 0 if s else 1
