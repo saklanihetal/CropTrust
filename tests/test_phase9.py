@@ -158,3 +158,17 @@ def test_held_out_farm_never_in_fit(tmp_path, monkeypatch):
         used = np.vstack([Xh, Xs])
         held = field.feats[farms == fold]
         assert not (used[:, None, :] == held[None, :, :]).all(-1).any()
+
+
+def test_cache_without_fit_val(tmp_path):
+    """Phase 3 caches made before fit_val existed: T falls back to the selection half."""
+    pv, field, W, b = _synthetic(tmp_path)
+    keep = (pv.rows["ood_group"] != "fit_val").to_numpy()
+    pv2 = Cache(pv.rows[keep].reset_index(drop=True), pv.feats[keep], pv.logits[keep])
+    from croptrust.phase9_unseen_farms import PVData, fit_rule
+    d = PVData(pv2)
+    assert "selection" in d.temperature_data and (d.val == d.sel).all()
+    base = fit_rule(d, W, b)
+    s = run("convnext", pv2, field, {"temperature": base.temperature, "knn_threshold": base.knn_threshold,
+                                     "conformal_qhat": base.qhat}, tmp_path / "o")
+    assert "selection" in s["temperature_fitted_on"] and s["lofo"]["adapted"]["trained"]["accuracy_answered"] > 0.9
