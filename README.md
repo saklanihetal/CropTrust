@@ -267,6 +267,11 @@ python -m croptrust.app --arch convnext --checkpoint <path>\best.pt --feature-ba
 # open http://127.0.0.1:8000
 ```
 
+The page has two tabs:
+
+- **Classify**: the answer, plus a *Trust checks* panel listing the checks behind it (familiar image: distance vs. the certified limit; single confident condition: size of the 95% conformal set; calibrated confidence). For "Not confident enough" it lists up to three conditions still in the 95% set, for an expert to check; no label is returned as the answer.
+- **Model report** (`GET /api/report`, `src/croptrust/app/report.py`): the problem statement's four criteria (accuracy on familiar data, error detection, calibration, unseen farms) and the answer rate on every evaluation set, read directly from `reports/phase3-5` for the running model. Unseen farms is labelled *By substitute* (unseen-domain field photos; no public farm IDs).
+
 `--feature-bank` is the Phase 3 feature cache folder for the same model (`rows.csv` + `features.npy`; only its `fit_train` rows are used). Use `--arch vit` with the ViT-Small checkpoint and cache. `--demo` starts an untrained stand-in model to try the page without a checkpoint; its results carry a "Demo model" tag.
 
 **Verified live** with the real ConvNeXt-Tiny checkpoint and feature bank on three real images:
