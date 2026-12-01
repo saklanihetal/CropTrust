@@ -21,10 +21,13 @@ Presets (the label mapping is recorded in the output, nothing is guessed silentl
   bd_corn   Seasonal Corn Leaf Disease, Natore, Bangladesh (Mendeley vy629dngm8, CC BY 4.0).
             Class from the folder name. Site from a metadata table if one names a site/field
             column, else from photo GPS (EXIF, rounded to ~1 km), else from capture month
-            (EXIF), else one group. The source used is recorded per image.
+            (EXIF, or an IMG_YYYYMMDD_hhmmss file name), else one group ("bd:all", never held
+            out). The source used is recorded per image. A capture month is a collection
+            session, a weaker proxy for a farm than a field code or GPS.
 
 Segmented / augmented copies (folder names containing aug, segment, mask, highlight, or
-"Dataset 2".."Dataset 8") are skipped by default: they are derived from the originals and
+"Dataset 2".."Dataset 8" / "Directory 2".."Directory 8"; the Cameroon archive ships the
+originals as "Directory 1") are skipped by default: they are derived from the originals and
 would leak the held-out farm into training.
 """
 from __future__ import annotations
@@ -35,7 +38,7 @@ from pathlib import Path
 import pandas as pd
 
 IMG_EXT = {".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff", ".webp"}
-SKIP_PART = re.compile(r"(aug|segment|mask|highlight|^dataset[ _-]?[2-8]$)", re.I)
+SKIP_PART = re.compile(r"(aug|segment|mask|highlight|^(dataset|directory)[ _-]?[2-8]$)", re.I)
 
 PV_CORN = {
     "healthy": "Corn_(maize)___healthy",
@@ -76,8 +79,16 @@ CM_CONDITIONS = {"s": "healthy", "m1": "pest_spodoptera_frugiperda",
                  "m2": "helminthosporium_leaf_blight", "m3": "pest_zonocerus_variegatus"}
 
 
+CM_COMPACT = re.compile(r"^(C\d+)(M[123]|S)(S\d+)[-_]", re.I)
+
+
 def parse_cm_name(name: str) -> tuple[str | None, str | None]:
-    """'F3-M2-V8-2023.05.12-017.jpg' -> ('F3', 'm2'). Returns (None, None) if no condition token."""
+    """'C1M1S5-5_03_24-203.jpg' -> ('C1', 'm1') (field C1, condition M1, growth stage S5, date,
+    sequence); 'C6SS9-18_04_21-1123.png' -> ('C6', 's'). Also accepts the separated form
+    'F3-M2-V8-2023.05.12-017.jpg' -> ('F3', 'm2'). (None, None) if no condition is found."""
+    m = CM_COMPACT.match(Path(name).name)
+    if m:
+        return m.group(1).upper(), m.group(2).lower()
     toks = [t for t in re.split(r"[\s_\-–—]+", Path(name).stem) if t]
     for i, t in enumerate(toks):
         if t.lower() in CM_CONDITIONS:
@@ -193,6 +204,10 @@ def index_bd_corn(root: Path, keep_derived: bool = False) -> pd.DataFrame:
             site, src = meta[p.name], "metadata"
         else:
             site, src = _exif_site(p)
+            if site is None:
+                m = re.search(r"(20\d{2})(\d{2})\d{2}[_-]?\d{6}", p.name)
+                if m:
+                    site, src = f"bd:{m.group(1)}-{m.group(2)}", "file_name_capture_month"
         rows.append({"path": str(p), "dataset": "bd_corn", "label_raw": key, "role": _role(pv),
                      "pv_label": pv, "site": site or "bd:all", "site_source": src or "none"})
     df = pd.DataFrame(rows, columns=COLUMNS)

@@ -26,10 +26,45 @@ def _img(path, exif_dt=None):
         im.save(path)
 
 
+def test_real_dataset_layouts(tmp_path):
+    """File and folder names exactly as listed from the real downloads on Kaggle."""
+    cm = tmp_path / "cm" / "A Dataset for Early Detection of Corn Leaf Pests in Precision Agriculture" / "Data" / "Data"
+    for d, names in {"Directory 1": ["C1M1S5-5_03_24-203.jpg", "C3M2S7-1_06_24-770.JPG", "C6SS9-18_04_21-1123.jpg",
+                                     "C6M3S9-18_04_21-9855.jpg"],
+                     "Directory 2": ["C1M1S5-5_03_24-89.png"], "Directory 4": ["C8M1S8-24_04_21-10896.jpg"],
+                     "Directory 7": ["C4M1S8-27_05_24-923.jpg"], "Directory 8": ["C3M2S7-1_06_24-6773.jpg"]}.items():
+        for n in names:
+            _img(cm / d / n)
+    bd = tmp_path / "bd" / "Seasonal Corn Leaf Disease Dataset A Multi-Year Collection for Robust Analysis" / \
+        "Corn leaf disease dataset" / "Final corn dataset"
+    _img(bd / "Healthy" / "IMG_20240210_161831.jpg")
+    _img(bd / "Gray_leaf_spot" / "DSC_1366.JPG", "2023:01:03 09:00:00")
+    _img(bd / "Gray_leaf_spot" / "image_256.JPG")
+    _img(bd / "Common_rust" / "IMG_20230429_181806.png")
+    _img(bd / "Maize Chlorotic Mottle Virus" / "DSC_1740.JPG")
+    _img(bd / "Bacterial Leaf Streak" / "DSC_1146.JPG")
+    m = build_field_manifest({"cm_corn": tmp_path / "cm", "bd_corn": tmp_path / "bd"})
+    c = m[m.dataset == "cm_corn"].set_index(m[m.dataset == "cm_corn"]["path"].map(lambda p: p.split("/")[-1]))
+    assert len(c) == 4                                     # only Directory 1 (originals)
+    assert c.loc["C1M1S5-5_03_24-203.jpg", ["site", "label_raw", "role"]].tolist() == ["cm:C1", "pest_spodoptera_frugiperda", "novel"]
+    assert c.loc["C3M2S7-1_06_24-770.JPG", "pv_label"] == CORN_NLB
+    assert c.loc["C6SS9-18_04_21-1123.jpg", ["site", "pv_label"]].tolist() == ["cm:C6", CORN_H]
+    b = m[m.dataset == "bd_corn"].set_index(m[m.dataset == "bd_corn"]["path"].map(lambda p: p.split("/")[-1]))
+    assert len(b) == 6
+    assert b.loc["IMG_20240210_161831.jpg", ["site", "site_source"]].tolist() == ["bd:2024-02", "file_name_capture_month"]
+    assert b.loc["DSC_1366.JPG", ["site", "site_source"]].tolist() == ["bd:2023-01", "exif_capture_month"]
+    assert b.loc["image_256.JPG", "site"] == "bd:all"
+    assert b.loc["IMG_20230429_181806.png", "role"] == "heldout"
+    assert set(b.loc[["DSC_1740.JPG", "DSC_1146.JPG"], "role"]) == {"novel"}
+
+
 def test_parse_cm_name():
     assert parse_cm_name("F3-M2-V8-2023.05.12-017.jpg") == ("F3", "m2")
     assert parse_cm_name("field12_S_stage2_20230101_4.png") == ("field12", "s")
     assert parse_cm_name("IMG_1234.jpg") == (None, None)
+    assert parse_cm_name("C1M1S5-5_03_24-203.jpg") == ("C1", "m1")
+    assert parse_cm_name("C6SS9-18_04_21-1123.png") == ("C6", "s")
+    assert parse_cm_name("C12M2S10-1_06_24-7.jpg") == ("C12", "m2")
 
 
 def test_index_presets(tmp_path):
