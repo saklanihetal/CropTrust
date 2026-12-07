@@ -1,0 +1,23 @@
+CropTrust - Model instructions
+==============================
+
+The trained checkpoints are not stored in the repository (ConvNeXt-Tiny best.pt and
+ViT-Small best_vit.pt, 100-260 MB each). Use either option.
+
+Option A - reproduce them (Kaggle notebook with a T4 GPU, about 30 minutes per model)
+   python training.py convnext --plantvillage-root data/plantvillage/raw/color
+   python training.py vit      --plantvillage-root data/plantvillage/raw/color
+   Expected: ConvNeXt best checkpoint at epoch 6, validation accuracy 99.56%.
+   Base weights are downloaded automatically by timm:
+     convnext_tiny.fb_in22k_ft_in1k, vit_small_patch16_224.augreg_in21k_ft_in1k
+
+Option B - download the team's checkpoints
+   Link: <TEAM TO ADD: Kaggle dataset or Google Drive link to best.pt and best_vit.pt>
+   Place them anywhere, e.g. models/best.pt and models/best_vit.pt.
+
+After you have a checkpoint, cache its outputs (needed by evaluation and the app):
+   python training.py extract --arch convnext --checkpoint models/best.pt \
+       --data-root data --out-dir cache/convnext
+
+Then run the app:
+   python main.py --arch convnext --checkpoint models/best.pt --feature-bank cache/convnext

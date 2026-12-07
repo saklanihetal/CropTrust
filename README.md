@@ -15,6 +15,27 @@ Advanced Algorithms course project. Built in phases. Every phase is run and chec
 
 Approved decisions: `configs/decisions.md`. Revised design and limitations: `docs/EXPERIMENTAL_DESIGN.md`.
 
+## Quick start (course submission layout)
+
+Four entry scripts at the repository root follow the CS355TBB submission guidelines; each
+runs the package modules without needing `pip install -e .`:
+
+| Script | Manual step | What it does |
+|---|---|---|
+| `preprocessing.py` | 3-5 | `download`, `audit`, `split --seed 42`, `manifest`, `val-manifest` |
+| `training.py` | 6 | `convnext`, `vit` (fine-tuning, GPU), `extract` (cache logits and features) |
+| `evaluation.py` | 7-9 | `calibrate`, `certify`, `ood`, `metrics`, `figures`, `farms` |
+| `main.py` | 10 | the web application (`--demo` runs without a checkpoint) |
+
+Run any script without arguments to list its commands. Also provided:
+
+- `notebooks/croptrust_results.ipynb`: the evaluation cells of the manual (Section 9), with their
+  outputs. Put the cached outputs of `training.py extract` in `notebooks/cache/<arch>/`; the small
+  files it reads are in `notebooks/results/`.
+- `docs/Dataset_Instructions.txt`, `docs/Model_Download_Instructions.txt`.
+- `reports/final_eval/`: every metric (`Evaluation_Results.csv`, per-class tables, confusion
+  matrices, figures).
+
 ## Project layout
 
 ```

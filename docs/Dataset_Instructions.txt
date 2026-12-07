@@ -1,0 +1,42 @@
+CropTrust - Dataset instructions
+================================
+
+The datasets are NOT included (about 13 GB; several licences forbid redistribution).
+Download them as below and place them under data/ in the repository root
+(or set the environment variable CROPTRUST_DATA to another folder).
+
+1. Automatic download (PlantVillage, Plant Pathology 2020, Cassava, Digital Green, COCO)
+   a) Sign in to kaggle.com and press "Late Submission" / "I Understand and Accept" on the
+      Rules tab of BOTH competitions:
+        https://www.kaggle.com/c/plant-pathology-2020-fgvc7
+        https://www.kaggle.com/c/cassava-leaf-disease-classification
+   b) kaggle auth login            (or put kaggle.json in ~/.kaggle/)
+   c) python preprocessing.py download
+      Files are verified against the publishers' hashes and listings. A dataset reported as
+      MISSING must be downloaded again; it is never replaced with substitute data.
+
+2. Manual download (corn field photographs for the unseen-farm study)
+   Press "Download All" on each Mendeley page and extract into data/field/:
+     Cameroon corn pests   https://data.mendeley.com/datasets/ymvghfcww7      -> data/field/cm_corn/
+     Seasonal corn (BD)    https://data.mendeley.com/datasets/vy629dngm8/1    -> data/field/bd_corn/
+
+3. Expected layout
+   data/
+     plantvillage/raw/color/<class>/*.jpg
+     plant_pathology_2020/{train.csv, images/}
+     cassava/{train.csv, label_num_to_disease_map.json, train_images/}
+     digigreen/{annotations.csv, images/}
+     coco_val2017/{val2017/*.jpg, annotations/instances_val2017.json}
+     field/cm_corn/...   field/bd_corn/...
+
+4. Licences and citations
+   PlantVillage (CC BY-SA 3.0), Hughes & Salathe / Mohanty et al. 2016
+   Plant Pathology 2020 and Cassava (Kaggle competition rules)
+   Digital Green Crop_Disease_Images (CC BY 4.0), COCO val2017 (CC BY 4.0)
+   Cameroon corn pests (CC BY 4.0, doi:10.17632/ymvghfcww7)
+   Seasonal corn leaf disease, Bangladesh (CC BY 4.0, doi:10.17632/vy629dngm8.1)
+
+5. Next steps
+   python preprocessing.py audit
+   python preprocessing.py split --seed 42
+   python preprocessing.py manifest

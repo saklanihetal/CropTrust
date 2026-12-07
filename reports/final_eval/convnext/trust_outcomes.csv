@@ -1,0 +1,7 @@
+set,n,answered_correct,answered_wrong,withheld_unrecognised,withheld_not_confident,answer_rate
+id_test,4962,4718,1,176,67,0.9510278113663845
+near_ood,4600,0,1342,3164,94,0.2917391304347826
+external_plant_pathology,1214,0,0,1214,0,0.0
+far_ood_cassava,21397,0,0,21397,0,0.0
+far_ood_digigreen,677,0,0,677,0,0.0
+far_ood_coco,2469,0,0,2469,0,0.0

@@ -1,0 +1,56 @@
+group,metric,ConvNeXt-Tiny,ViT-Small
+"PlantVillage test (4,962 images, no abstention)",accuracy,0.9975816203143894,0.9901249496170899
+"PlantVillage test (4,962 images, no abstention)",balanced accuracy,0.9966520951009886,0.9883188362637964
+"PlantVillage test (4,962 images, no abstention)",top-3 accuracy,1.0,0.9995969367190649
+"PlantVillage test (4,962 images, no abstention)",macro precision,0.9953299187667334,0.9848753367374532
+"PlantVillage test (4,962 images, no abstention)",macro recall,0.9966520951009886,0.9883188362637964
+"PlantVillage test (4,962 images, no abstention)",macro F1,0.9957604380029463,0.9853043434785007
+"PlantVillage test (4,962 images, no abstention)",weighted F1,0.9976068789030338,0.9902320286029352
+"PlantVillage test (4,962 images, no abstention)",Cohen's kappa,0.9974489140147266,0.9895835314766385
+"PlantVillage test (4,962 images, no abstention)",MCC,0.9974525893634952,0.9896095214507398
+"PlantVillage test (4,962 images, no abstention)",errors,12,49
+"Plant Pathology field photos (1,214)",accuracy,0.46210873146622733,0.4728171334431631
+"Plant Pathology field photos (1,214)",macro F1,0.5952811783641418,0.5462595796526016
+Calibration,PV test ECE before T,0.0010194424675239637,0.0027302991682448406
+Calibration,PV test ECE after T,0.0011100066793214645,0.002751325709477082
+Calibration,PV test NLL before T,0.008954937354586757,0.03366625573790623
+Calibration,PV test NLL after T,0.008999300497863306,0.03352931640478299
+Calibration,PV test Brier before T,0.004016885205353022,0.015767056688738165
+Calibration,PV test Brier after T,0.003978972907975648,0.01573414272817527
+Calibration,Plant Pathology ECE before T,0.11963265317481192,0.16560113072712995
+Calibration,Plant Pathology ECE after T,0.06317482997087034,0.17346715099243618
+Calibration,Plant Pathology NLL before T,1.6724126921576135,2.117951002532563
+Calibration,Plant Pathology NLL after T,1.6501638250890742,2.1362743316281
+Calibration,Plant Pathology Brier before T,0.6862760511696125,0.6891698363998146
+Calibration,Plant Pathology Brier after T,0.6713703410593154,0.6931591249250343
+Calibration,temperature T,1.1544801596630052,0.9787606110233386
+Certified rule (certification half),knn_threshold,-0.6565290689468384,-0.636394739151001
+Certified rule (certification half),qhat,0.006292501237577186,0.04530689605689253
+Certified rule (certification half),n_certification,2452,2452
+Certified rule (certification half),answered,2303,2287
+Certified rule (certification half),errors,0,2
+Certified rule (certification half),risk_upper_bound,0.0012999499350524854,0.002750276943202683
+Certified rule (certification half),certified,True,True
+Certified rule on test split,answer_rate,0.9510278113663845,0.9349052801289802
+Certified rule on test split,selective_accuracy,0.9997880906971816,0.9982754904074154
+Certified rule on test split,selective_macro_f1,0.999450338309474,0.9956270173239358
+Certified rule on test split,errors_without_rule,12,49
+Certified rule on test split,errors_caught,11,41
+Familiarity detection (k-NN),near_ood AUROC,0.9271328619245396,0.9600262210188738
+Familiarity detection (k-NN),near_ood FPR@95TPR,0.2852173913043478,0.21195652173913043
+Familiarity detection (k-NN),external_plant_pathology AUROC,0.9996246597701012,0.9960291294563559
+Familiarity detection (k-NN),external_plant_pathology FPR@95TPR,0.0,0.01070840197693575
+Familiarity detection (k-NN),far_ood_cassava AUROC,0.9999922484208017,0.9987392569752487
+Familiarity detection (k-NN),far_ood_cassava FPR@95TPR,0.0,4.673552367154274e-05
+Familiarity detection (k-NN),far_ood_digigreen AUROC,0.999971422396625,0.9996636177936066
+Familiarity detection (k-NN),far_ood_digigreen FPR@95TPR,0.0,0.0
+Familiarity detection (k-NN),far_ood_coco AUROC,1.0,0.999999673500785
+Familiarity detection (k-NN),far_ood_coco FPR@95TPR,0.0,0.0
+"Unseen farms (4,204 corn photos, 14 farms)",deployed: trained answered,0.013583441138421734,0.055950840879689524
+"Unseen farms (4,204 corn photos, 14 farms)",deployed: accuracy answered,0.9047619047619048,0.5375722543352601
+"Unseen farms (4,204 corn photos, 14 farms)",deployed: untrained answered,0.001017293997965412,0.002034587995930824
+"Unseen farms (4,204 corn photos, 14 farms)",adapted: trained answered,0.828167115902965,0.8372641509433962
+"Unseen farms (4,204 corn photos, 14 farms)",adapted: accuracy answered,0.9255492270138324,0.8865191146881287
+"Unseen farms (4,204 corn photos, 14 farms)",adapted: untrained answered,0.7517802644964394,0.7232960325534079
+"Unseen farms (4,204 corn photos, 14 farms)",folds certified (of 14),14,14
+"Unseen farms (4,204 corn photos, 14 farms)",worst risk bound,0.010217642209721921,0.017833565939491477

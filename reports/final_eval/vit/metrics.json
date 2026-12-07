@@ -1,0 +1,350 @@
+{
+ "arch": "vit",
+ "temperature": 0.9787606110233386,
+ "classes": [
+  "Apple___Apple_scab",
+  "Apple___Cedar_apple_rust",
+  "Apple___healthy",
+  "Blueberry___healthy",
+  "Cherry_(including_sour)___Powdery_mildew",
+  "Cherry_(including_sour)___healthy",
+  "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+  "Corn_(maize)___Northern_Leaf_Blight",
+  "Corn_(maize)___healthy",
+  "Grape___Black_rot",
+  "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+  "Grape___healthy",
+  "Orange___Haunglongbing_(Citrus_greening)",
+  "Peach___Bacterial_spot",
+  "Peach___healthy",
+  "Pepper,_bell___Bacterial_spot",
+  "Pepper,_bell___healthy",
+  "Potato___Early_blight",
+  "Potato___Late_blight",
+  "Potato___healthy",
+  "Raspberry___healthy",
+  "Soybean___healthy",
+  "Squash___Powdery_mildew",
+  "Strawberry___Leaf_scorch",
+  "Strawberry___healthy",
+  "Tomato___Bacterial_spot",
+  "Tomato___Early_blight",
+  "Tomato___Late_blight",
+  "Tomato___Leaf_Mold",
+  "Tomato___Septoria_leaf_spot",
+  "Tomato___Spider_mites Two-spotted_spider_mite",
+  "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+  "Tomato___Tomato_mosaic_virus",
+  "Tomato___healthy"
+ ],
+ "classification": {
+  "plantvillage_test": {
+   "n": 4962,
+   "accuracy": 0.9901249496170899,
+   "balanced_accuracy": 0.9883188362637964,
+   "top3_accuracy": 0.9995969367190649,
+   "top5_accuracy": 1.0,
+   "macro_precision": 0.9848753367374532,
+   "macro_recall": 0.9883188362637964,
+   "macro_f1": 0.9853043434785007,
+   "weighted_precision": 0.9916394025367675,
+   "weighted_recall": 0.9901249496170899,
+   "weighted_f1": 0.9902320286029352,
+   "cohen_kappa": 0.9895835314766385,
+   "mcc": 0.9896095214507398,
+   "errors": 49,
+   "macro_ovr_auroc": 0.999972993457724
+  },
+  "plant_pathology_field": {
+   "n": 1214,
+   "accuracy": 0.4728171334431631,
+   "balanced_accuracy": 0.4819050360650039,
+   "top3_accuracy": 0.6548599670510709,
+   "top5_accuracy": 0.728995057660626,
+   "macro_precision": 0.9579354076812487,
+   "macro_recall": 0.4819050360650039,
+   "macro_f1": 0.5462595796526016,
+   "weighted_precision": 0.9586316771235024,
+   "weighted_recall": 0.4728171334431631,
+   "weighted_f1": 0.5378168623055517,
+   "cohen_kappa": 0.299240579396432,
+   "mcc": 0.37603379234669243,
+   "errors": 640
+  }
+ },
+ "calibration": {
+  "plantvillage_test_before": {
+   "ece": 0.0027302991682448406,
+   "adaptive_ece": 0.002611935964470225,
+   "mce": 0.6086496073916311,
+   "nll": 0.03366625573790623,
+   "brier": 0.015767056688738165
+  },
+  "plantvillage_test_after": {
+   "ece": 0.002751325709477082,
+   "adaptive_ece": 0.002332279579173876,
+   "mce": 0.6026683954715731,
+   "nll": 0.03352931640478299,
+   "brier": 0.01573414272817527
+  },
+  "plant_pathology_field_before": {
+   "ece": 0.16560113072712995,
+   "adaptive_ece": 0.16621621299090325,
+   "mce": 0.3678865121462848,
+   "nll": 2.117951002532563,
+   "brier": 0.6891698363998146
+  },
+  "plant_pathology_field_after": {
+   "ece": 0.17346715099243618,
+   "adaptive_ece": 0.1739883237219295,
+   "mce": 0.40607522354335707,
+   "nll": 2.1362743316281,
+   "brier": 0.6931591249250343
+  }
+ },
+ "error_detection": {
+  "plantvillage_test": {
+   "msp": {
+    "auroc_correct_vs_wrong": 0.9712923231576368,
+    "aurc": 0.0003453420165241515
+   },
+   "energy": {
+    "auroc_correct_vs_wrong": 0.9453843821265528,
+    "aurc": 0.000615910798286662
+   },
+   "knn": {
+    "auroc_correct_vs_wrong": 0.925815308822491,
+    "aurc": 0.0008605790279203058
+   },
+   "mahalanobis": {
+    "auroc_correct_vs_wrong": 0.9211795444821527,
+    "aurc": 0.0009041248616441601
+   }
+  },
+  "plant_pathology_field": {
+   "msp": {
+    "auroc_correct_vs_wrong": 0.8449967334494775,
+    "aurc": 0.2576566510445295
+   },
+   "energy": {
+    "auroc_correct_vs_wrong": 0.8617623040069686,
+    "aurc": 0.2472146772582613
+   },
+   "knn": {
+    "auroc_correct_vs_wrong": 0.843981380662021,
+    "aurc": 0.2584746839715519
+   },
+   "mahalanobis": {
+    "auroc_correct_vs_wrong": 0.8181429660278745,
+    "aurc": 0.27440124851634023
+   }
+  }
+ },
+ "familiarity_detection": {
+  "near_ood": {
+   "msp": {
+    "auroc": 0.9476838099994742,
+    "aupr_in": 0.9560166877516506,
+    "aupr_out": 0.9368135791168044,
+    "fpr_at_95tpr": 0.2752173913043478
+   },
+   "energy": {
+    "auroc": 0.9453044880220106,
+    "aupr_in": 0.9458252774304959,
+    "aupr_out": 0.9445705855583519,
+    "fpr_at_95tpr": 0.24021739130434783
+   },
+   "knn": {
+    "auroc": 0.9600262210188738,
+    "aupr_in": 0.9657788497315795,
+    "aupr_out": 0.9554484000601081,
+    "fpr_at_95tpr": 0.21195652173913043
+   },
+   "mahalanobis": {
+    "auroc": 0.9664711809754132,
+    "aupr_in": 0.9714028407758845,
+    "aupr_out": 0.9609896324008724,
+    "fpr_at_95tpr": 0.18065217391304347
+   }
+  },
+  "external_plant_pathology": {
+   "msp": {
+    "auroc": 0.9734790835390152,
+    "aupr_in": 0.9935811930518201,
+    "aupr_out": 0.9020904512986817,
+    "fpr_at_95tpr": 0.1812191103789127
+   },
+   "energy": {
+    "auroc": 0.9842075722774801,
+    "aupr_in": 0.9960459315239722,
+    "aupr_out": 0.947473505762274,
+    "fpr_at_95tpr": 0.09555189456342669
+   },
+   "knn": {
+    "auroc": 0.9960291294563559,
+    "aupr_in": 0.9990552734368725,
+    "aupr_out": 0.9835320435288978,
+    "fpr_at_95tpr": 0.01070840197693575
+   },
+   "mahalanobis": {
+    "auroc": 0.9981910294183074,
+    "aupr_in": 0.9995698316936885,
+    "aupr_out": 0.9923246074792287,
+    "fpr_at_95tpr": 0.002471169686985173
+   }
+  },
+  "far_ood_cassava": {
+   "msp": {
+    "auroc": 0.9804472678151023,
+    "aupr_in": 0.9647765424677811,
+    "aupr_out": 0.9937011802686979,
+    "fpr_at_95tpr": 0.09398513810347245
+   },
+   "energy": {
+    "auroc": 0.995604835757223,
+    "aupr_in": 0.9896673089445794,
+    "aupr_out": 0.9987901413962378,
+    "fpr_at_95tpr": 0.005140907603869702
+   },
+   "knn": {
+    "auroc": 0.9987392569752487,
+    "aupr_in": 0.9967970632496821,
+    "aupr_out": 0.9996662342801439,
+    "fpr_at_95tpr": 4.673552367154274e-05
+   },
+   "mahalanobis": {
+    "auroc": 0.9999037504400646,
+    "aupr_in": 0.9996975521758841,
+    "aupr_out": 0.9999764157646434,
+    "fpr_at_95tpr": 0.0
+   }
+  },
+  "far_ood_digigreen": {
+   "msp": {
+    "auroc": 0.9934116716885851,
+    "aupr_in": 0.9991076840664119,
+    "aupr_out": 0.9555583640725174,
+    "fpr_at_95tpr": 0.019202363367799114
+   },
+   "energy": {
+    "auroc": 0.9985624870135629,
+    "aupr_in": 0.9998027733380126,
+    "aupr_out": 0.9906910396430216,
+    "fpr_at_95tpr": 0.0029542097488921715
+   },
+   "knn": {
+    "auroc": 0.9996636177936066,
+    "aupr_in": 0.9999542568079753,
+    "aupr_out": 0.9976044222844265,
+    "fpr_at_95tpr": 0.0
+   },
+   "mahalanobis": {
+    "auroc": 0.9999746969136785,
+    "aupr_in": 0.9999965508637804,
+    "aupr_out": 0.999816176143864,
+    "fpr_at_95tpr": 0.0
+   }
+  },
+  "far_ood_coco": {
+   "msp": {
+    "auroc": 0.999357449544852,
+    "aupr_in": 0.9996872861014706,
+    "aupr_out": 0.9986996575452404,
+    "fpr_at_95tpr": 0.0
+   },
+   "energy": {
+    "auroc": 0.999990041773942,
+    "aupr_in": 0.9999950415206309,
+    "aupr_out": 0.9999801425856963,
+    "fpr_at_95tpr": 0.0
+   },
+   "knn": {
+    "auroc": 0.999999673500785,
+    "aupr_in": 0.9999998376136139,
+    "aupr_out": 0.9999993440269043,
+    "fpr_at_95tpr": 0.0
+   },
+   "mahalanobis": {
+    "auroc": 1.0,
+    "aupr_in": 0.9999999999999999,
+    "aupr_out": 1.0,
+    "fpr_at_95tpr": 0.0
+   }
+  }
+ },
+ "certification": {
+  "knn_threshold": -0.636394739151001,
+  "qhat": 0.04530689605689253,
+  "n_certification": 2452,
+  "answered": 2287,
+  "errors": 2,
+  "risk_upper_bound": 0.002750276943202683,
+  "target": 0.05,
+  "certified": true
+ },
+ "selective_test": {
+  "answer_rate": 0.9349052801289802,
+  "answered": 4639,
+  "selective_accuracy": 0.9982754904074154,
+  "selective_macro_f1": 0.9956270173239358,
+  "selective_errors": 8,
+  "withheld_unfamiliar": 212,
+  "withheld_not_confident": 111,
+  "errors_without_rule": 49,
+  "errors_caught": 41
+ },
+ "withhold_decision": {
+  "precision": 0.9891403019197794,
+  "recall": 0.9691339723951642,
+  "f1": 0.9790349417637271,
+  "specificity": 0.9349052801289802,
+  "balanced_accuracy": 0.9520196262620721,
+  "tp_withheld_unfamiliar": 29420,
+  "fn_answered_unfamiliar": 937,
+  "fp_withheld_familiar": 323,
+  "tn_answered_familiar": 4639
+ },
+ "withhold_decision_near_ood": {
+  "precision": 0.9194513715710724,
+  "recall": 0.8015217391304348,
+  "f1": 0.8564459930313589
+ },
+ "conformal_test": {
+  "lac_alpha0.1": {
+   "coverage": 0.9089076985086658,
+   "target": 0.9,
+   "mean_size": 0.9099153567110037,
+   "singleton_rate": 0.9099153567110037
+  },
+  "aps_alpha0.1": {
+   "coverage": 0.9012494961708988,
+   "target": 0.9,
+   "mean_size": 11.203143893591294,
+   "singleton_rate": 0.05461507456670697
+  },
+  "aps_rand_alpha0.1": {
+   "coverage": 0.9008464328899637,
+   "target": 0.9,
+   "mean_size": 0.9316807738814994,
+   "singleton_rate": 0.8877468762595727
+  },
+  "lac_alpha0.05": {
+   "coverage": 0.9538492543329302,
+   "target": 0.95,
+   "mean_size": 0.9562676340185409,
+   "singleton_rate": 0.9562676340185409
+  },
+  "aps_alpha0.05": {
+   "coverage": 0.9590890769850866,
+   "target": 0.95,
+   "mean_size": 12.957879887142282,
+   "singleton_rate": 0.044135429262394194
+  },
+  "aps_rand_alpha0.05": {
+   "coverage": 0.9508262797259169,
+   "target": 0.95,
+   "mean_size": 1.0052398226521564,
+   "singleton_rate": 0.9260378879484079
+  }
+ }
+}
