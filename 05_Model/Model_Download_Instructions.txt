@@ -2,9 +2,9 @@ CropTrust - Model instructions
 ==============================
 
 The trained checkpoints are not stored in the repository (ConvNeXt-Tiny best.pt and
-ViT-Small best_vit.pt, 100-260 MB each). Use either option.
+ViT-Small best_vit.pt, 100-260 MB each). Use either option. Run every command from inside 03_Source_Code/.
 
-Option A - reproduce them (Kaggle notebook with a T4 GPU, about 30 minutes per model)
+Option A - reproduce them (Kaggle notebook with a T4 GPU; ConvNeXt-Tiny took about 35 minutes)
    python training.py convnext --plantvillage-root data/plantvillage/raw/color
    python training.py vit      --plantvillage-root data/plantvillage/raw/color
    Expected: ConvNeXt best checkpoint at epoch 6, validation accuracy 99.56%.
@@ -13,7 +13,7 @@ Option A - reproduce them (Kaggle notebook with a T4 GPU, about 30 minutes per m
 
 Option B - download the team's checkpoints
    Link: <TEAM TO ADD: Kaggle dataset or Google Drive link to best.pt and best_vit.pt>
-   Place them anywhere, e.g. models/best.pt and models/best_vit.pt.
+   Place them in 03_Source_Code/models/ (best.pt and best_vit.pt); that folder is ignored by git.
 
 After you have a checkpoint, cache its outputs (needed by evaluation and the app):
    python training.py extract --arch convnext --checkpoint models/best.pt \

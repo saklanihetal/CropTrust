@@ -1,5 +1,5 @@
 # Downloaded datasets and archives
-/data/
+/03_Source_Code/data/
 *.zip
 
 # Python environments
@@ -32,24 +32,31 @@ __pycache__/
 Thumbs.db
 
 # Large generated audit outputs (reproducible; do not commit)
-reports/audit/audited_manifest.csv
-reports/audit/unified_manifest.csv
-reports/audit/near_duplicate_pairs.csv
-reports/audit/cache/
-reports/audit/download_attempt_log.txt
+03_Source_Code/reports/audit/audited_manifest.csv
+03_Source_Code/reports/audit/unified_manifest.csv
+03_Source_Code/reports/audit/near_duplicate_pairs.csv
+03_Source_Code/reports/audit/cache/
+03_Source_Code/reports/audit/download_attempt_log.txt
 *.egg-info/
 
 # Model checkpoints (store outside GitHub)
-artifacts/**/*.pt
+03_Source_Code/artifacts/**/*.pt
 
 # Phase 3/4 generated files (reproducible; large)
-artifacts/features/
-reports/phase3/eval_sets.csv
-reports/phase3/*/scores.npz
+03_Source_Code/artifacts/features/
+03_Source_Code/reports/phase3/eval_sets.csv
+03_Source_Code/reports/phase3/*/scores.npz
 
 # Cached model outputs (large; kept as private Kaggle Datasets)
-reports/phase3/features/
-reports/phase4/features_val/
+03_Source_Code/reports/phase3/features/
+03_Source_Code/reports/phase4/features_val/
 
 # Phase 9 field-photo feature cache (regenerated from the images)
-reports/phase9/*/field_features/
+03_Source_Code/reports/phase9/*/field_features/
+
+
+# Working folders created when reproducing (data, checkpoints, caches, outputs)
+/03_Source_Code/cache/
+/03_Source_Code/models/
+/03_Source_Code/results/
+/03_Source_Code/notebooks/cache/

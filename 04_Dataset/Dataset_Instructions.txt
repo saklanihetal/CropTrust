@@ -2,8 +2,9 @@ CropTrust - Dataset instructions
 ================================
 
 The datasets are NOT included (about 13 GB; several licences forbid redistribution).
-Download them as below and place them under data/ in the repository root
+Download them as below and place them under 03_Source_Code/data/
 (or set the environment variable CROPTRUST_DATA to another folder).
+Run every command below from inside 03_Source_Code/.
 
 1. Automatic download (PlantVillage, Plant Pathology 2020, Cassava, Digital Green, COCO)
    a) Sign in to kaggle.com and press "Late Submission" / "I Understand and Accept" on the

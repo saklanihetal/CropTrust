@@ -1,0 +1,20 @@
+# Phase 1 - dataset download and audit
+numpy>=2.0          # np.bitwise_count is used for Hamming distances
+pandas>=2.1
+pyarrow>=14
+pillow>=10
+imagehash>=4.3
+matplotlib>=3.8
+kaggle>=1.6         # Kaggle competition downloads (needs your own kaggle.json)
+huggingface_hub>=0.23
+pytest>=8
+
+# Phase 2-4 (training, feature extraction). Phases 3-4 analysis itself needs only numpy/pandas/matplotlib.
+torch>=2.1
+torchvision>=0.16
+timm>=1.0
+
+# Phase 7 (web app)
+fastapi>=0.110
+uvicorn>=0.29
+python-multipart>=0.0.9
