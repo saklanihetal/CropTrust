@@ -554,7 +554,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="python -m croptrust.phase9_unseen_farms")
     ap.add_argument("--arch", choices=("convnext", "vit"), required=True)
     ap.add_argument("--checkpoint", type=Path, required=True, help="Phase 2 best.pt for --arch")
-    ap.add_argument("--phase3-cache", type=Path, required=True,
+    ap.add_argument("--phase3-cache", "--feature-cache", dest="phase3_cache", type=Path, required=True,
                     help="Phase 3 feature cache for --arch (rows.csv, features.npy, logits.npy)")
     ap.add_argument("--field", action="append", required=True, metavar="PRESET=FOLDER",
                     help="field dataset: cm_corn=<folder> and/or bd_corn=<folder> (repeat the flag)")

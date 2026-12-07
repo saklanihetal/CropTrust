@@ -246,9 +246,12 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--arch", required=True)
     ap.add_argument("--features-dir", type=Path, required=True)
-    ap.add_argument("--phase4-dir", type=Path, required=True)
+    ap.add_argument("--phase4-dir", "--calibration-dir", dest="phase4_dir", type=Path, default=None,
+                    help="folder with temperature.json (default: reports/phase4/<arch>)")
     ap.add_argument("--out-dir", type=Path, required=True)
     a = ap.parse_args(argv)
+    if a.phase4_dir is None:
+        a.phase4_dir = Path("reports/phase4") / a.arch
     r = run(a.features_dir, a.arch, a.phase4_dir, a.out_dir)
     print(json.dumps({k: r[k] for k in ("classification", "certification", "selective_test", "withhold_decision")}, indent=1))
 
